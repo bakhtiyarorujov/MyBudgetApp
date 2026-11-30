@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <h1 class="font-headline-lg text-headline-lg-mobile desk:text-headline-lg uppercase tracking-wider">{{ title }}</h1>
+  <div class="card p-6 max-w-lg">{% include "treasury/_form.html" %}</div>
+{% endblock %}

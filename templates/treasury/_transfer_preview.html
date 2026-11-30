@@ -1,0 +1,5 @@
+{% load i18n %}
+<div class="rounded-xl bg-secondary-fixed text-on-surface px-4 py-3 text-body-md">
+  {% if got %}{% translate "The receiving pot gets" %} <strong class="money">{{ got|pot_money:to_currency }}</strong>
+  {% else %}<span class="text-on-surface-variant">{% translate "Enter the amount and the rate to see what arrives." %}</span>{% endif %}
+</div>

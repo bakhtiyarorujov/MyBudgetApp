@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Treasury" %}{% endblock %}
+{% block page_action %}
+  {% url 'treasury:investment' as inv_url %}{% url 'treasury:cash_out' as out_url %}{% url 'treasury:transfer' as tr_url %}
+  {% translate "Cash out" as out_label %}{% translate "Transfer" as tr_label %}{% translate "Add investment" as inv_label %}
+  {% include "components/button.html" with label=out_label variant="ghost" icon="price_check" extra='hx-get="'|add:out_url|add:'" hx-target="#modal-root"' %}
+  {% include "components/button.html" with label=tr_label variant="secondary" icon="swap_horiz" extra='hx-get="'|add:tr_url|add:'" hx-target="#modal-root"' %}
+  {% include "components/button.html" with label=inv_label icon="trending_up" extra='hx-get="'|add:inv_url|add:'" hx-target="#modal-root"' %}
+{% endblock %}
+{% block fab %}
+  <button type="button" hx-get="{% url 'treasury:investment' %}" hx-target="#modal-root" aria-label="{% translate 'Add investment' %}" class="desk:hidden fixed right-4 bottom-20 z-30 w-14 h-14 rounded-full bg-primary-container text-on-action shadow-glow-lg flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">add</span></button>
+{% endblock %}
+
+{% block content %}
+  <h1 class="font-headline-lg text-headline-lg-mobile desk:text-headline-lg uppercase tracking-wider">{% translate "Treasury" %}</h1>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 desk:grid-cols-4 gap-4">
+    {% for p in pots %}
+    <div class="card p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span class="font-label-md text-label-md text-on-surface-variant">{{ p.label }}</span>
+        <span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm {% if p.currency == 'USD' %}bg-tertiary-container/20 text-tertiary{% elif p.currency == 'EUR' %}bg-secondary-fixed text-secondary{% else %}bg-primary/10 text-primary{% endif %}">{{ p.currency }}</span>
+      </div>
+      <div class="font-headline-lg text-headline-lg-mobile desk:text-headline-lg money uppercase {% if p.negative %}text-error{% elif p.account == 'LENDING' %}text-primary-container{% else %}text-on-surface{% endif %}">{{ p.balance|pot_money:p.account }}</div>
+      <div class="font-body-sm text-body-sm text-on-surface-variant money">
+        {% if p.currency != "AZN" %}{% if p.azn_value is not None %}≈ {{ p.azn_value|azn }}{% else %}{% translate "No rate yet" %}{% endif %}
+        {% elif p.account == "LENDING" %}{% translate "Ready to lend" %}{% else %}{% translate "Savings" %}{% endif %}
+        {% if p.negative %}<span class="text-error font-semibold"> · {% translate "below zero" %}</span>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <section class="card p-5 flex flex-col gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h2 class="font-headline-sm text-headline-sm">{% translate "Exchange rates" %}</h2>
+      <form method="post" action="{% url 'treasury:refresh_rates' %}">{% csrf_token %}
+        {% translate "Refresh rates" as rl %}{% include "components/button.html" with label=rl variant="ghost" icon="refresh" type="submit" %}
+      </form>
+    </div>
+    <div class="grid grid-cols-1 desk:grid-cols-2 gap-4">
+      {% for cur, r in rate_rows %}
+      <div class="rounded-xl bg-surface-container-low px-4 py-3">
+        <p class="text-label-md text-on-surface-variant">1 {{ cur }} =</p>
+        {% if r %}<p class="font-headline-sm text-headline-sm money">{{ r.azn_per_unit|rate }} AZN</p>
+          <p class="text-body-sm text-on-surface-variant">{{ r.date|date:"SHORT_DATE_FORMAT" }} · {{ r.get_source_display }}{% if r.date != today %} · {% translate "older than today" %}{% endif %}</p>
+        {% else %}<p class="text-body-md text-on-surface-variant">{% translate "No rate yet. Refresh or enter one below." %}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <form method="post" action="{% url 'treasury:manual_rate' %}" class="flex flex-wrap items-end gap-3">
+      {% csrf_token %}
+      <div class="w-28"><label for="{{ manual_form.currency.id_for_label }}" class="field-label">{{ manual_form.currency.label }}</label>{{ manual_form.currency }}</div>
+      <div class="w-40"><label for="{{ manual_form.azn_per_unit.id_for_label }}" class="field-label">{{ manual_form.azn_per_unit.label }}</label>{{ manual_form.azn_per_unit }}</div>
+      <div class="w-44"><label for="{{ manual_form.date.id_for_label }}" class="field-label">{{ manual_form.date.label }}</label>{{ manual_form.date }}</div>
+      {% translate "Save rate" as sl %}{% include "components/button.html" with label=sl variant="secondary" type="submit" %}
+    </form>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h2 class="font-headline-sm text-headline-sm">{% translate "Ledger" %}</h2>
+      <div class="flex items-center gap-1 p-1 bg-surface-container-low rounded-xl overflow-x-auto max-w-full">
+        <a href="{% querystring pot=None page=None %}" {% if not pot %}aria-current="true"{% endif %} class="px-3 py-1 rounded-lg font-label-md text-label-md whitespace-nowrap {% if not pot %}bg-surface-container-lowest text-on-surface shadow-sm{% else %}text-on-surface-variant hover:text-on-surface{% endif %}">{% translate "All" %}</a>
+        {% for key, label in accounts %}<a href="{% querystring pot=key page=None %}" {% if pot == key %}aria-current="true"{% endif %} class="px-3 py-1 rounded-lg font-label-md text-label-md whitespace-nowrap {% if pot == key %}bg-surface-container-lowest text-on-surface shadow-sm{% else %}text-on-surface-variant hover:text-on-surface{% endif %}">{{ label }}</a>{% endfor %}
+      </div>
+    </div>
+    {% if page.object_list %}
+    <div class="hidden desk:block card overflow-hidden">
+      <table class="w-full text-left border-collapse">
+        <thead><tr class="bg-surface-container-low/70 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+          <th scope="col" class="py-3.5 px-5">{% translate "Date" %}</th><th scope="col" class="py-3.5 px-4">{% translate "Pot" %}</th>
+          <th scope="col" class="py-3.5 px-4">{% translate "Type" %}</th><th scope="col" class="py-3.5 px-4">{% translate "Details" %}</th>
+          <th scope="col" class="py-3.5 px-4 text-right">{% translate "Amount" %}</th><th scope="col" class="py-3.5 px-5 text-right">{% translate "Balance" %}</th></tr></thead>
+        <tbody class="divide-y divide-[var(--card-border)]">
+          {% for e in page %}
+          <tr class="hover:bg-surface-container-low/60">
+            <td class="py-3 px-5 money">{{ e.date|date:"SHORT_DATE_FORMAT" }}</td>
+            <td class="py-3 px-4">{{ e.get_account_display }}</td>
+            <td class="py-3 px-4">{{ e.get_kind_display }}</td>
+            <td class="py-3 px-4 text-on-surface-variant">{% include "treasury/_entry_ref.html" %}</td>
+            <td class="py-3 px-4 text-right money font-semibold {% if e.amount < 0 %}text-error{% else %}text-success{% endif %}">{{ e.amount|signed_pot_money:e.account }}</td>
+            <td class="py-3 px-5 text-right money {% if e.running < 0 %}text-error{% endif %}">{{ e.running|pot_money:e.account }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="desk:hidden flex flex-col gap-3">
+      {% for e in page %}
+      <div class="card p-4 flex items-center justify-between gap-3">
+        <span class="flex flex-col min-w-0"><span class="font-semibold">{{ e.get_kind_display }} · {{ e.get_account_display }}</span>
+          <span class="text-body-sm text-on-surface-variant">{{ e.date|date:"SHORT_DATE_FORMAT" }} · {% include "treasury/_entry_ref.html" %}</span></span>
+        <span class="flex flex-col items-end"><span class="money font-semibold {% if e.amount < 0 %}text-error{% else %}text-success{% endif %}">{{ e.amount|signed_pot_money:e.account }}</span>
+          <span class="text-body-sm money {% if e.running < 0 %}text-error{% else %}text-on-surface-variant{% endif %}">{{ e.running|pot_money:e.account }}</span></span>
+      </div>
+      {% endfor %}
+    </div>
+    {% include "components/pagination.html" %}
+    {% else %}
+      {% include "components/empty_state.html" with icon="savings" text=_("No cash movements yet. Add an investment to start.") %}
+    {% endif %}
+  </section>
+{% endblock %}

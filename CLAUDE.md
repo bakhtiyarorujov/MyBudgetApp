@@ -36,7 +36,7 @@ Settings: `config/settings/{base,dev,prod}.py` (default `dev`; the WSGI file def
 - Don't invent features that aren't in the spec. If unclear, take the smallest reasonable choice and note it.
 
 ## Build plan
-1 Skeleton (done) · 2 Customers (done) · 3 Loans and payments (+PDF) (done) · 4 Treasury and rates (`fetch_rates`) · 5 Dashboard and reports · 6 Polish and AZ translations · 7 `import_legacy`, PythonAnywhere files, `backup_db`. One phase at a time; commit and summarise at the end of each.
+1 Skeleton (done) · 2 Customers (done) · 3 Loans and payments (+PDF) (done) · 4 Treasury and rates (`fetch_rates`) (done) · 5 Dashboard and reports · 6 Polish and AZ translations · 7 `import_legacy`, PythonAnywhere files, `backup_db`. One phase at a time; commit and summarise at the end of each.
 
 ## Spec choices made so far (Phase 1)
 - Nav links for pages not built yet render disabled (see `apps/core/context_processors.py`) and light up automatically when their URL names exist.
@@ -63,3 +63,10 @@ Settings: `config/settings/{base,dev,prod}.py` (default `dev`; the WSGI file def
 - "Due this month" = installments due this month on non-cancelled loans (unpaid ones only while active); "received" = those with a payment. The Phase 5 dashboard card reuses `loans.selectors.monthly_due`.
 - Record-payment modal is an htmx-loaded `<dialog>`; without JS `/payments/new/` renders a normal page. Choosing a loan in the picker reloads the modal for that loan.
 - PDF statement uses bundled DejaVu fonts (`apps/loans/fonts/`) so Azerbaijani letters print; amounts say "AZN" because DejaVu has no ₼ glyph.
+
+## Spec choices made in Phase 4 (Treasury and exchange rates)
+- Investments and cash outs only target the three reserves (AZN, USD, EUR); Available AZN changes only through loans, payments and transfers (and the import adjustment in Phase 7). Pots may go negative and show in red.
+- Transfer form: amount sent + rate + a "Flip rate" button (`1 FROM = x TO` or `1 TO = x FROM`). The received amount is computed (rounded half-up to cents) and shown live; the stored `rate` is always `to_amount ÷ from_amount`. Changing a pot or flipping reloads the modal and pre-fills today's rate (through AZN) when one is stored. Transfers have no edit or delete (not in the spec); use the admin for corrections.
+- Rates: `treasury/rates.py`. CBAR first (Value ÷ Nominal), then open.er-api.com (inverted), else the last stored rate stays in use. A fetch saves both currencies or neither. One row per currency per day (`update_or_create`). `manage.py fetch_rates` exits with an error (visible in the PythonAnywhere task log) when both sources fail.
+- Manual rate entry is on the Treasury page (`treasury:manual_rate`, POST). It is not in the spec's URL map; the spec only says rates can be entered by hand there.
+- The ledger's running balance is a window sum per pot over (date, id); the pot filter keeps it correct. Selectors for Phase 5: `treasury.selectors.pots()`, `reserves_in_azn()`, `azn_per_unit()`.

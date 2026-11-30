@@ -1,0 +1,43 @@
+{% load i18n %}
+<form method="post" action="{{ action }}" class="flex flex-col gap-4" novalidate {% if htmx %}hx-post="{{ action }}" hx-target="#modal-root"{% endif %}>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% if form.non_field_errors %}<div class="p-3 rounded-xl bg-error-container text-on-error-container text-body-sm" role="alert">{{ form.non_field_errors.0 }}</div>{% endif %}
+  {% if is_transfer %}
+    {% url 'treasury:transfer' as reload_url %}
+    {% with sync='[name=from_account],[name=to_account],[name=from_amount],[name=date],[name=note]' %}
+    <div class="grid grid-cols-2 gap-4">
+      <div><label for="{{ form.from_account.id_for_label }}" class="field-label">{{ form.from_account.label }}</label>
+        <select name="from_account" id="{{ form.from_account.id_for_label }}" class="field-input" hx-get="{{ reload_url }}" hx-trigger="change" hx-target="#modal-root" hx-include="{{ sync }},[name=rate_direction]">
+          {% for v, l in form.fields.from_account.choices %}<option value="{{ v }}" {% if form.from_account.value == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+      <div><label for="{{ form.to_account.id_for_label }}" class="field-label">{{ form.to_account.label }}</label>
+        <select name="to_account" id="{{ form.to_account.id_for_label }}" class="field-input" hx-get="{{ reload_url }}" hx-trigger="change" hx-target="#modal-root" hx-include="{{ sync }},[name=rate_direction]">
+          {% for v, l in form.fields.to_account.choices %}<option value="{{ v }}" {% if form.to_account.value == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+        {% for e in form.to_account.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}</div>
+    </div>
+    {% include "components/form_field.html" with field=form.from_amount %}
+    <input type="hidden" name="rate_direction" value="{{ direction }}">
+    <div>
+      <div class="flex items-center justify-between mb-1">
+        <label for="{{ form.rate.id_for_label }}" class="field-label !mb-0">{% if direction == "inverse" %}1 {{ to_cur }} = … {{ from_cur }}{% else %}1 {{ from_cur }} = … {{ to_cur }}{% endif %}</label>
+        <button type="button" hx-get="{{ reload_url }}" hx-target="#modal-root" hx-include="{{ sync }}" hx-vals='{"rate_direction": "{% if direction == "inverse" %}forward{% else %}inverse{% endif %}"}' class="inline-flex items-center gap-1 text-label-md text-secondary hover:underline"><span class="material-symbols-outlined text-base" aria-hidden="true">swap_horiz</span>{% translate "Flip rate" %}</button>
+      </div>
+      {{ form.rate }}
+      {% for e in form.rate.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}
+    </div>
+    <div id="transfer-preview" hx-get="{{ reload_url }}?preview=1" hx-trigger="input from:#{{ form.from_amount.id_for_label }} delay:200ms, input from:#{{ form.rate.id_for_label }} delay:200ms" hx-include="[name=from_amount],[name=rate],[name=rate_direction],[name=to_account]" hx-target="this">
+      {% include "treasury/_transfer_preview.html" with to_currency=to_cur %}
+    </div>
+    {% endwith %}
+  {% else %}
+    {% include "components/form_field.html" with field=form.account %}
+    {% include "components/form_field.html" with field=form.amount %}
+  {% endif %}
+  {% include "components/form_field.html" with field=form.date %}
+  {% include "components/form_field.html" with field=form.note %}
+  <div class="flex justify-end gap-2">
+    {% translate "Cancel" as cancel_label %}
+    {% include "components/button.html" with label=cancel_label variant="ghost" extra="data-modal-close" %}
+    {% include "components/button.html" with label=submit type="submit" %}
+  </div>
+</form>
