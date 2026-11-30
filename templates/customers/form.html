@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if customer %}{% translate "Edit customer" %}{% else %}{% translate "Add customer" %}{% endif %}{% endblock %}
+{% block content %}
+  <h1 class="font-headline-lg text-headline-lg-mobile desk:text-headline-lg uppercase tracking-wider">{% if customer %}{% translate "Edit customer" %}{% else %}{% translate "Add customer" %}{% endif %}</h1>
+  <form method="post" class="card p-6 flex flex-col gap-5 max-w-2xl" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="p-3 rounded-xl bg-error-container text-on-error-container text-body-sm" role="alert">{{ form.non_field_errors.0 }}</div>{% endif %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {% include "components/form_field.html" with field=form.first_name %}
+      {% include "components/form_field.html" with field=form.last_name %}
+      {% include "components/form_field.html" with field=form.fin %}
+      {% include "components/form_field.html" with field=form.phone %}
+      {% include "components/form_field.html" with field=form.city %}
+    </div>
+    {% include "components/form_field.html" with field=form.notes %}
+    {% if form.is_archived %}{% include "components/form_field.html" with field=form.is_archived %}{% endif %}
+    <div class="flex justify-end gap-2">
+      {% translate "Cancel" as cancel_label %}{% translate "Save" as save_label %}
+      {% if customer %}{% include "components/button.html" with label=cancel_label variant="ghost" href=customer.get_absolute_url %}
+      {% else %}{% url 'customers:list' as back %}{% include "components/button.html" with label=cancel_label variant="ghost" href=back %}{% endif %}
+      {% include "components/button.html" with label=save_label type="submit" %}
+    </div>
+  </form>
+{% endblock %}

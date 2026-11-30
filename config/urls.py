@@ -13,6 +13,8 @@ urlpatterns = [
     path("logout/", LogoutView.as_view(), name="logout"),
     path("i18n/setlang/", account_views.set_language, name="set_language"),
     path("", report_views.dashboard, name="dashboard"),
+    path("", include("apps.core.urls")),
+    path("customers/", include("apps.customers.urls")),
     path("", include("apps.accounts.urls")),
 ]
 if settings.DEBUG:

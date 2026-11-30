@@ -45,3 +45,12 @@
     b.querySelector(".material-symbols-outlined").textContent = show ? "visibility_off" : "visibility";
   });
 })();
+
+// Close the global search dropdown on outside click / Escape.
+(function () {
+  var box = document.getElementById("search-results");
+  if (!box) return;
+  function clear() { box.innerHTML = ""; }
+  document.addEventListener("click", function (e) { if (!e.target.closest("#global-search")) clear(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") clear(); });
+})();

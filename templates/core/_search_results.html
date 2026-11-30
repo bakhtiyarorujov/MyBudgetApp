@@ -1,0 +1,17 @@
+{% load i18n %}
+{% if q %}
+<div class="rounded-xl bg-surface-container-lowest shadow-flyout ring-1 ring-[var(--card-border)] p-1.5">
+  {% if customers %}
+    <p class="px-3 pt-2 pb-1 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">{% translate "Customers" %}</p>
+    {% for c in customers %}
+      <a href="{{ c.get_absolute_url }}" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-surface-container">
+        {% include "components/avatar.html" with name=c.full_name size="sm" %}
+        <span class="flex flex-col min-w-0"><span class="text-body-md text-on-surface truncate">{{ c.full_name }}</span>
+          <span class="text-body-sm text-on-surface-variant truncate">{{ c.fin|default:c.phone }}</span></span>
+      </a>
+    {% endfor %}
+  {% else %}
+    <p class="px-3 py-3 text-body-md text-on-surface-variant">{% translate "No results." %}</p>
+  {% endif %}
+</div>
+{% endif %}

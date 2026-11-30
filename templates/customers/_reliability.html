@@ -1,0 +1,4 @@
+{% load i18n %}
+{% if state == "reliable" %}<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-current"></span>{% translate "Reliable" %}</span>
+{% elif state == "delays" %}<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-current"></span>{% translate "Has delays" %}</span>
+{% else %}<span class="text-on-surface-variant">–</span>{% endif %}

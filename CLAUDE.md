@@ -36,7 +36,7 @@ Settings: `config/settings/{base,dev,prod}.py` (default `dev`; the WSGI file def
 - Don't invent features that aren't in the spec. If unclear, take the smallest reasonable choice and note it.
 
 ## Build plan
-1 Skeleton (done) · 2 Customers · 3 Loans and payments (+PDF) · 4 Treasury and rates (`fetch_rates`) · 5 Dashboard and reports · 6 Polish and AZ translations · 7 `import_legacy`, PythonAnywhere files, `backup_db`. One phase at a time; commit and summarise at the end of each.
+1 Skeleton (done) · 2 Customers (done) · 3 Loans and payments (+PDF) · 4 Treasury and rates (`fetch_rates`) · 5 Dashboard and reports · 6 Polish and AZ translations · 7 `import_legacy`, PythonAnywhere files, `backup_db`. One phase at a time; commit and summarise at the end of each.
 
 ## Spec choices made so far (Phase 1)
 - Nav links for pages not built yet render disabled (see `apps/core/context_processors.py`) and light up automatically when their URL names exist.
@@ -44,3 +44,10 @@ Settings: `config/settings/{base,dev,prod}.py` (default `dev`; the WSGI file def
 - Extra tokens beyond Stitch: `success`, `info` (+ `-container` / `on-*-container`) and `on-action` (text on the orange button: white in light, dark in dark mode).
 - Settings page has language, theme and password change. "Default term" is added with the loan form (needs a User field).
 - Top-bar search is the visual shell only; the htmx search endpoint (`core:search`) comes with Customers/Loans.
+
+## Spec choices made in Phase 2 (Customers)
+- Loan-derived customer columns (active loans, totals, delayed, revenue, reliability, collection rate) come from `customers/selectors.with_loan_stats`, which returns zeros until the Loan model exists. Phase 3 replaces that one function with real aggregates; the tabs (Active / Delayed / Paid off / No loans) already filter on those columns.
+- Archiving is a checkbox on the edit form (no separate URL in the spec). Archived customers are hidden from the list, summary and search but their profile URL still works.
+- FIN: 7 letters/digits, upper-cased; unique only when set (conditional constraint).
+- Search is case-insensitive for ASCII only (SQLite `icontains`); Azerbaijani letters such as ə, ı match by exact case.
+- Status tabs and pagination are normal links; the search box and sort use htmx and update the URL. CSV export follows the current filters and neutralises spreadsheet formulas.

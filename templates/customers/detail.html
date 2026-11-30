@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ customer.full_name }}{% endblock %}
+{% block page_action %}
+  {% url 'customers:edit' customer.pk as edit_url %}
+  {% translate "Edit" as edit_label %}{% translate "New loan" as new_loan_label %}
+  {% include "components/button.html" with label=edit_label variant="ghost" icon="edit" href=edit_url %}
+  {% if new_loan_url %}{% include "components/button.html" with label=new_loan_label icon="add" href=new_loan_url %}{% endif %}
+{% endblock %}
+{% block content %}
+  <a href="{% url 'customers:list' %}" class="inline-flex items-center gap-1 text-label-md text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>{% translate "Customers" %}</a>
+
+  <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+    {% include "components/avatar.html" with name=customer.full_name size="lg" %}
+    <div class="flex flex-col gap-1 flex-1">
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="font-headline-lg text-headline-lg-mobile desk:text-headline-lg uppercase tracking-wider">{{ customer.full_name }}</h1>
+        {% if reliability %}{% include "customers/_reliability.html" with state=reliability %}{% endif %}
+        {% if customer.is_archived %}<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">{% translate "Archived" %}</span>{% endif %}
+      </div>
+      <p class="text-body-md text-on-surface-variant flex flex-wrap gap-x-4 gap-y-1">
+        <span>{% blocktranslate with d=customer.created_at|date:"M Y" %}Customer since {{ d }}{% endblocktranslate %}</span>
+        {% if customer.phone %}<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-base" aria-hidden="true">call</span>{{ customer.phone }}</span>{% endif %}
+        {% if customer.city %}<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-base" aria-hidden="true">location_on</span>{{ customer.city }}</span>{% endif %}
+        {% if customer.fin %}<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-base" aria-hidden="true">badge</span>{{ customer.fin }}</span>{% endif %}
+      </p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 desk:grid-cols-4 gap-4">
+    {% translate "Active loans" as l1 %}{% translate "Active monthly payment" as l2 %}{% translate "Total loaned" as l3 %}{% translate "Revenue earned" as l4 %}
+    {% include "components/stat_card.html" with label=l1 value=customer.active_loans icon="payments" %}
+    {% include "components/stat_card.html" with label=l2 value=customer.monthly_active|azn icon="schedule" %}
+    {% include "components/stat_card.html" with label=l3 value=customer.total_loaned|azn icon="account_balance" %}
+    {% include "components/stat_card.html" with label=l4 value=customer.revenue|azn icon="trending_up" %}
+  </div>
+
+  <div class="grid grid-cols-1 desk:grid-cols-3 gap-6">
+    <section class="desk:col-span-2 flex flex-col gap-3">
+      <h2 class="font-headline-sm text-headline-sm">{% translate "Loans" %}</h2>
+      {% if new_loan_url %}
+        {% include "components/empty_state.html" with icon="request_quote" text=_("No loans yet. Create the first loan for this customer.") action_label=_("New loan") action_url=new_loan_url %}
+      {% else %}
+        {% include "components/empty_state.html" with icon="request_quote" text=_("No loans yet.") %}
+      {% endif %}
+    </section>
+    <section class="card p-6 flex flex-col gap-3 self-start">
+      <h2 class="font-headline-sm text-headline-sm">{% translate "Notes" %}</h2>
+      {% if customer.notes %}<p class="text-body-md text-on-surface whitespace-pre-line">{{ customer.notes }}</p>
+      {% else %}<p class="text-body-md text-on-surface-variant">{% translate "No notes." %}</p>{% endif %}
+    </section>
+  </div>
+{% endblock %}

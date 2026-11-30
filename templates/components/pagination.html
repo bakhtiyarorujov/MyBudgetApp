@@ -1,0 +1,10 @@
+{% load i18n %}{# page: Django Page object; keeps the other query parameters #}
+{% if page.paginator.num_pages > 1 %}
+<nav class="flex items-center justify-between gap-3 px-1 pt-2" aria-label="{% translate 'Pagination' %}">
+  <span class="text-body-sm text-on-surface-variant">{% blocktranslate with start=page.start_index end=page.end_index total=page.paginator.count %}{{ start }}–{{ end }} of {{ total }}{% endblocktranslate %}</span>
+  <div class="flex gap-2">
+    {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}" class="px-3 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-label-lg">{% translate "Previous" %}</a>{% endif %}
+    {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}" class="px-3 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-label-lg">{% translate "Next" %}</a>{% endif %}
+  </div>
+</nav>
+{% endif %}

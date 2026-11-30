@@ -1,0 +1,73 @@
+{% load i18n %}
+<div class="flex items-center gap-1 p-1 bg-surface-container-low rounded-xl overflow-x-auto self-start max-w-full">
+  {% for key, label, count in tabs %}
+    <a href="{% querystring status=key page=None %}" {% if filters.tab == key %}aria-current="true"{% endif %}
+       class="px-3.5 py-1.5 rounded-lg font-label-md text-label-md whitespace-nowrap transition-all {% if filters.tab == key %}bg-surface-container-lowest text-on-surface shadow-sm{% else %}text-on-surface-variant hover:text-on-surface{% endif %}">
+      {{ label }} <span class="font-normal opacity-70 money">{{ count }}</span>
+    </a>
+  {% endfor %}
+</div>
+
+{% if page.object_list %}
+  {# Table (desktop) #}
+  <div class="hidden desk:block card overflow-hidden">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-surface-container-low/70 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+          <th scope="col" class="py-3.5 px-5">{% translate "Customer" %}</th>
+          <th scope="col" class="py-3.5 px-4 text-center">{% translate "Active loans" %}</th>
+          <th scope="col" class="py-3.5 px-4 text-right">{% translate "Total loaned" %}</th>
+          <th scope="col" class="py-3.5 px-4 text-right">{% translate "Paid" %}</th>
+          <th scope="col" class="py-3.5 px-4 text-right">{% translate "Remaining" %}</th>
+          <th scope="col" class="py-3.5 px-4 text-right">{% translate "Monthly" %}</th>
+          <th scope="col" class="py-3.5 px-4 text-right">{% translate "Revenue" %}</th>
+          <th scope="col" class="py-3.5 px-5">{% translate "Reliability" %}</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[var(--card-border)]">
+        {% for c in page %}
+        <tr class="hover:bg-surface-container-low/60 transition-colors">
+          <td class="py-3 px-5">
+            <a href="{{ c.get_absolute_url }}" class="flex items-center gap-3">
+              {% include "components/avatar.html" with name=c.full_name %}
+              <span class="flex flex-col"><span class="font-semibold text-on-surface">{{ c.full_name }}</span>
+                <span class="text-body-sm text-on-surface-variant">{% blocktranslate with d=c.created_at|date:"M Y" %}Since {{ d }}{% endblocktranslate %}{% if c.fin %} · {{ c.fin }}{% endif %}</span></span>
+            </a>
+          </td>
+          <td class="py-3 px-4 text-center money">{{ c.active_loans }}</td>
+          <td class="py-3 px-4 text-right money">{{ c.total_loaned|azn }}</td>
+          <td class="py-3 px-4 text-right money text-success">{{ c.total_paid|azn }}</td>
+          <td class="py-3 px-4 text-right money font-semibold">{{ c.remaining|azn }}</td>
+          <td class="py-3 px-4 text-right money">{{ c.monthly_active|azn }}</td>
+          <td class="py-3 px-4 text-right money">{{ c.revenue|azn }}</td>
+          <td class="py-3 px-5">{% include "customers/_reliability.html" with state=c.reliability_state %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {# Cards (mobile) #}
+  <div class="desk:hidden flex flex-col gap-3">
+    {% for c in page %}
+    <a href="{{ c.get_absolute_url }}" class="card p-4 flex flex-col gap-3">
+      <div class="flex items-center gap-3">
+        {% include "components/avatar.html" with name=c.full_name %}
+        <span class="flex flex-col flex-1 min-w-0"><span class="font-semibold text-on-surface truncate">{{ c.full_name }}</span>
+          <span class="text-body-sm text-on-surface-variant">{% if c.fin %}{{ c.fin }}{% else %}{{ c.phone }}{% endif %}</span></span>
+        {% include "customers/_reliability.html" with state=c.reliability_state %}
+      </div>
+      <dl class="grid grid-cols-3 gap-2 text-body-sm">
+        <div><dt class="text-on-surface-variant">{% translate "Loaned" %}</dt><dd class="money font-semibold">{{ c.total_loaned|azn }}</dd></div>
+        <div><dt class="text-on-surface-variant">{% translate "Remaining" %}</dt><dd class="money font-semibold">{{ c.remaining|azn }}</dd></div>
+        <div><dt class="text-on-surface-variant">{% translate "Monthly" %}</dt><dd class="money font-semibold">{{ c.monthly_active|azn }}</dd></div>
+      </dl>
+    </a>
+    {% endfor %}
+  </div>
+  {% include "components/pagination.html" %}
+{% elif filters.q or filters.tab != "all" %}
+  {% include "components/empty_state.html" with icon="search_off" text=_("No customers match these filters.") %}
+{% else %}
+  {% url 'customers:create' as create_url %}
+  {% include "components/empty_state.html" with icon="group" text=_("No customers yet. Add your first customer.") action_label=_("Add customer") action_url=create_url %}
+{% endif %}

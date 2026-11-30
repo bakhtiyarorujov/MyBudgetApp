@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Customers" %}{% endblock %}
+
+{% block page_action %}
+  {% url 'customers:export' as export_base %}{% url 'customers:create' as create_url %}
+  {% translate "Export CSV" as export_label %}{% translate "Add customer" as add_label %}
+  {% include "components/button.html" with label=export_label variant="ghost" icon="file_download" href=export_base|add:"?"|add:request.GET.urlencode %}
+  {% include "components/button.html" with label=add_label icon="person_add" href=create_url %}
+{% endblock %}
+{% block fab %}
+  <a href="{% url 'customers:create' %}" aria-label="{% translate 'Add customer' %}" class="desk:hidden fixed right-4 bottom-20 z-30 w-14 h-14 rounded-full bg-primary-container text-on-action shadow-glow-lg flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">person_add</span></a>
+{% endblock %}
+
+{% block content %}
+  <div class="flex flex-col gap-1">
+    <h1 class="font-headline-lg text-headline-lg-mobile desk:text-headline-lg uppercase tracking-wider">{% translate "Customers" %}</h1>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 desk:grid-cols-4 gap-4">
+    {% translate "Total customers" as l1 %}{% translate "Total monthly inflow" as l2 %}{% translate "Collection rate" as l3 %}{% translate "New this month" as l4 %}
+    {% blocktranslate with n=summary.active asvar h1 %}{{ n }} active borrowers{% endblocktranslate %}
+    {% include "components/stat_card.html" with label=l1 value=summary.total icon="group" hint=h1 %}
+    {% include "components/stat_card.html" with label=l2 value=summary.inflow|azn icon="schedule" %}
+    {% if summary.collection_rate is None %}{% include "components/stat_card.html" with label=l3 value="–" icon="verified" hint=_("No payments yet") %}
+    {% else %}{% include "components/stat_card.html" with label=l3 value=summary.collection_rate icon="verified" %}{% endif %}
+    {% include "components/stat_card.html" with label=l4 value=summary.new_this_month icon="trending_up" %}
+  </div>
+
+  <form method="get" id="customer-filters" class="card p-4 flex flex-col desk:flex-row desk:items-center gap-3"
+        hx-get="{% url 'customers:list' %}" hx-trigger="input changed delay:300ms from:#id_q, change from:#id_sort" hx-target="#customer-results" hx-push-url="true">
+    <input type="hidden" name="status" value="{{ filters.tab }}">
+    <div class="relative flex-1 max-w-md">
+      <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg pointer-events-none" aria-hidden="true">search</span>
+      <input id="id_q" type="search" name="q" value="{{ filters.q }}" autocomplete="off" aria-label="{% translate 'Search customers' %}" placeholder="{% translate 'Search by name, phone or FIN…' %}"
+             class="w-full h-11 pl-10 pr-4 rounded-xl bg-surface-container-low text-on-surface text-body-sm placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary-container">
+    </div>
+    <label class="flex items-center gap-2 text-label-md text-on-surface-variant">{% translate "Sort" %}
+      <select id="id_sort" name="sort" class="h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-label-md">
+        <option value="name" {% if filters.sort == "name" %}selected{% endif %}>{% translate "Name" %}</option>
+        <option value="newest" {% if filters.sort == "newest" %}selected{% endif %}>{% translate "Newest" %}</option>
+        <option value="loaned" {% if filters.sort == "loaned" %}selected{% endif %}>{% translate "Total loaned (high to low)" %}</option>
+        <option value="remaining" {% if filters.sort == "remaining" %}selected{% endif %}>{% translate "Remaining (high to low)" %}</option>
+      </select>
+    </label>
+    <noscript><button type="submit" class="px-3 py-2 rounded-xl bg-surface-container-low">{% translate "Apply" %}</button></noscript>
+  </form>
+
+  <div id="customer-results" class="flex flex-col gap-4">{% include "customers/_results.html" %}</div>
+{% endblock %}

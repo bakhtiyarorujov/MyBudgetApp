@@ -1,0 +1,12 @@
+{% load i18n %}
+{# field: a bound form field #}
+<div>
+  {% if field.field.widget.input_type == "checkbox" %}
+    <label class="flex items-center gap-2 cursor-pointer text-body-md text-on-surface">{{ field }} {{ field.label }}</label>
+  {% else %}
+    <label for="{{ field.id_for_label }}" class="field-label">{{ field.label }}{% if not field.field.required %} <span class="font-normal text-on-surface-variant/70">· {% translate "optional" %}</span>{% endif %}</label>
+    {{ field }}
+  {% endif %}
+  {% if field.help_text %}<p class="mt-1 text-body-sm text-on-surface-variant">{{ field.help_text }}</p>{% endif %}
+  {% for e in field.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}
+</div>
