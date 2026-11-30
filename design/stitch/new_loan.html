@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#ff6b00","tertiary-container":"#d58800","secondary-container":"#894ff7","on-primary-fixed-variant":"#7a3000","surface-bright":"#faf9ff","tertiary-fixed":"#ffddb8","on-secondary-fixed-variant":"#5900c7","surface-variant":"#dce2f9","error":"#ba1a1a","on-error-container":"#93000a","on-secondary-fixed":"#25005a","secondary":"#6f30dc","on-tertiary-container":"#482b00","surface":"#faf9ff","surface-container-highest":"#dce2f9","on-surface-variant":"#5a4136","tertiary":"#855300","on-surface":"#141b2b","inverse-on-surface":"#edf0ff","surface-container":"#e9edff","on-primary-container":"#572000","secondary-fixed":"#eaddff","outline":"#8e7164","on-error":"#ffffff","primary":"#a04100","secondary-fixed-dim":"#d2bcff","on-secondary-container":"#fffbff","surface-container-lowest":"#ffffff","on-secondary":"#ffffff","surface-container-low":"#f1f3ff","outline-variant":"#e2bfb0","inverse-surface":"#293041","on-primary-fixed":"#351000","background":"#faf9ff","on-tertiary-fixed":"#2a1700","error-container":"#ffdad6","on-background":"#141b2b","inverse-primary":"#ffb693","surface-container-high":"#e1e8fe","surface-tint":"#a04100","on-tertiary":"#ffffff","on-tertiary-fixed-variant":"#653e00","tertiary-fixed-dim":"#ffb95f","surface-dim":"#d3d9f0","on-primary":"#ffffff","primary-fixed":"#ffdbcc","primary-fixed-dim":"#ffb693"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin-mobile":"1rem","space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem",margin:"2rem","space-sm":"0.5rem","gutter-mobile":"1rem","space-xl":"2.5rem",gutter:"1.5rem"},fontFamily:{"label-lg":["Outfit"],"body-lg":["Outfit"],"label-md":["Outfit"],"headline-sm":["Outfit"],"headline-lg-mobile":["Anton"],"label-sm":["Outfit"],"headline-lg":["Anton"],"body-md":["Outfit"],"body-sm":["Outfit"],"headline-md":["Outfit"],"display-hero-mobile":["Anton"],"display-hero":["Anton"]},fontSize:{"label-lg":["14px",{lineHeight:"20px",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg-mobile":["26px",{lineHeight:"32px",letterSpacing:"0.03em",fontWeight:"400"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"700"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"0.03em",fontWeight:"400"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["22px",{lineHeight:"28px",fontWeight:"700"}],"display-hero-mobile":["38px",{lineHeight:"44px",letterSpacing:"0.02em",fontWeight:"400"}],"display-hero":["56px",{lineHeight:"64px",letterSpacing:"0.02em",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest z-50 flex flex-col justify-between p-5 shadow-[0_1px_8px_rgba(20,27,43,0.04)]"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-2 py-1"><img alt="Budget App Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAwa44FpXwVEa9tq1oSZaippc-RlTB7xD3df4lnw8wQJ8uSCVeI_qs3dRFE7tnk28Lf35MPeAnAHlRv65tUjSfUEFukH0xFFiwkfeIrKyplGidiG5htJGy9IMRadJG0ZWuEraLLxxRB_THadEJ_weaysN-lArG19k0dQ7LBjc1sUaJMuf4JaGVijqh7OUUKT-vWFYihwQ_7HsjBpZdlON5XJgWk0o8LLiuup14gOLFbLQ"/><div class="flex flex-col"><span class="font-headline-md text-headline-md tracking-tight text-on-surface uppercase leading-none">Budget</span><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Wealth &amp; Lending</span></div></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-[0_4px_14px_rgba(255,107,0,0.35)]"><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#"><span class="material-symbols-outlined text-xl">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="customers" href="#"><span class="material-symbols-outlined text-xl">group</span><span>Customers</span></a><a aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all bg-primary-container text-on-primary-container font-semibold shadow-[0_4px_14px_rgba(255,107,0,0.35)]" data-path="loans" href="#"><span class="material-symbols-outlined text-xl">payments</span><span>Loans</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="payments" href="#"><span class="material-symbols-outlined text-xl">account_balance_wallet</span><span>Payments</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="reports" href="#"><span class="material-symbols-outlined text-xl">bar_chart</span><span>Reports</span></a></nav></div><div class="flex flex-col gap-4 pt-4 bg-surface-container-lowest"><div class="flex items-center justify-between px-2"><div class="inline-flex items-center p-0.5 rounded-full bg-surface-container-low"><button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-on-surface shadow-sm" type="button">EN</button><button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" type="button">AZ</button></div><button aria-label="Toggle dark mode" class="p-1.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">dark_mode</span></button></div><div class="flex items-center gap-3 p-2 rounded-xl bg-surface-container-low"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiKGbZievdWIRhKeFoMZVUp2iaOTVzq188V42VzSEi9KrbQLXgmXmnA5Ne8eSy47vtaeoKrYBJSvdaGSK21j0B-lsEksuPaEIcbwgoPaxXs-im4B69FwmCu_pQGcFaq9Gq-5tMOTcYS4E-17Fmnp7qBJlWWOqS4QY7-XkBGZ2dlVcMdskyxuSCnXmCvYvYugN8WS9b2hSZrzwZZl84oaxJwCTJF8DbOVOoMyKYzceh"/><div class="flex flex-col min-w-0 flex-1"><span class="font-label-md text-label-md text-on-surface truncate">Rashad Aliyev</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Portfolio Manager</span></div><button aria-label="Profile settings" class="text-on-surface-variant hover:text-on-surface" type="button"><span class="material-symbols-outlined text-lg">more_vert</span></button></div></div></aside><div class="pl-[240px]"><header class="fixed top-0 left-[240px] right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(20,27,43,0.04)] z-40 flex items-center justify-between px-8"><div class="flex items-center gap-4"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-lg pointer-events-none">search</span><input class="w-80 h-10 pl-9 pr-14 rounded-xl bg-surface-container-lowest text-on-surface font-body-sm text-body-sm placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary-container shadow-[0_1px_4px_rgba(20,27,43,0.04)]" placeholder="Search loan, customer, transaction..." type="text"/><kbd class="absolute right-2.5 px-1.5 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">⌘K</kbd></div></div><div class="flex items-center gap-3"><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span><span>AZN ₼</span></div><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm"><span>USD $</span></div><button aria-label="Notifications" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span></button><button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-container text-on-secondary-container font-label-lg text-label-lg shadow-[0_4px_14px_rgba(255,107,0,0.35)] hover:shadow-[0_6px_20px_rgba(255,107,0,0.45)] transition-all" type="button"><span class="material-symbols-outlined text-base">add</span><span>New Loan</span></button></div></header><main class="w-full pt-16 bg-surface px-8 py-8 min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Navigation & Page Context -->
+<div class="flex flex-col gap-2 mb-6">
+<div class="flex items-center gap-2">
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-base">arrow_back</span>
+<span>Back to Loans</span>
+</a>
+<span class="text-on-surface-variant/40 font-label-sm text-label-sm">/</span>
+<span class="font-label-md text-label-md text-on-surface">New Loan Facility</span>
+</div>
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mt-1">
+<div>
+<div class="font-label-sm text-label-sm text-primary uppercase tracking-widest font-bold mb-1">
+          PORTFOLIO ORIGINATION · LOAN UNDERWRITING &amp; DISBURSEMENT
+        </div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-none uppercase">
+          NEW LOAN
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1.5 max-w-2xl">
+          Configure principal, term, and markup to automatically project monthly installments, amortized schedule, and profit yield.
+        </p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-base text-primary">account_balance</span>
+<span>AZN Reserve: <strong class="text-on-surface font-semibold font-tabular">₼ 41,850</strong></span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span>Ledger Ready</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main 2-Column Application Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- LEFT COLUMN: Form Facility Card (7 of 12 cols / ~60%) -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<form class="bg-surface-container-lowest rounded-2xl p-7 shadow-sm flex flex-col gap-8" id="new-loan-form" onsubmit="event.preventDefault();">
+<!-- SECTION 1: Borrower Selection -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold">1</span>
+<label class="font-headline-sm text-headline-sm text-on-surface">Borrower &amp; Credit Headroom</label>
+</div>
+<button class="inline-flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md font-semibold transition-colors" type="button">
+<span class="material-symbols-outlined text-base">person_add</span>
+<span>Need a new customer? Add one</span>
+</button>
+</div>
+<!-- Pre-selected Borrower Card / Selector -->
+<div class="relative bg-surface-container-low hover:bg-surface-container rounded-xl p-3.5 transition-all">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-headline-sm text-headline-sm font-bold shadow-sm">
+                  EM
+                </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Elvin Mammadov</span>
+<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm flex items-center gap-1 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                      100% Reliable
+                    </span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono">FIN: 5X89KA1 · Verified Baku ID</span>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm shadow-sm transition-colors" type="button">
+                Change
+              </button>
+</div>
+<!-- Borrower Micro Metrics Bar -->
+<div class="mt-3 pt-3 flex flex-wrap items-center justify-between gap-2 text-on-surface-variant">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">history_toggle_off</span>
+<span>Active Exposure: <strong class="text-on-surface font-semibold">₼ 1,800.00</strong></span>
+</div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">credit_score</span>
+<span>Credit Limit: <strong class="text-on-surface font-semibold">₼ 15,000.00</strong></span>
+</div>
+<div class="px-2 py-0.5 rounded-md bg-primary/10 text-primary font-label-sm text-label-sm font-semibold">
+                ₼ 9,000 headroom
+              </div>
+</div>
+</div>
+</div>
+<!-- SECTION 2: Loan Parameters & Terms -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold">2</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Loan Parameters &amp; Amortization Terms</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Loan Principal Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center justify-between" for="loan-principal">
+<span>Loan Principal (AZN)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-normal">Min ₼100 · Max ₼9,000</span>
+</label>
+<div class="relative flex items-center">
+<span class="absolute left-3.5 font-headline-sm text-headline-sm text-on-surface font-bold">₼</span>
+<input class="w-full h-12 pl-9 pr-14 rounded-xl bg-surface text-on-surface font-headline-sm text-headline-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner transition-all" id="loan-principal" max="9000" min="100" step="100" type="number" value="6000"/>
+<span class="absolute right-3.5 font-label-md text-label-md text-on-surface-variant font-bold">AZN</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-xs text-emerald-600">check_circle</span>
+                Disbursed from AZN Cash Reserve (<span class="font-semibold text-on-surface">₼ 41,850 available</span>)
+              </p>
+</div>
+<!-- Loan Term Input & Quick Selectors -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="loan-term">
+                Facility Duration
+              </label>
+<div class="relative flex items-center">
+<input class="w-full h-12 pl-3.5 pr-20 rounded-xl bg-surface text-on-surface font-headline-sm text-headline-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner transition-all" id="loan-term" max="48" min="1" type="number" value="12"/>
+<span class="absolute right-3.5 font-label-md text-label-md text-on-surface-variant font-semibold">Months</span>
+</div>
+<!-- Quick Term Presets -->
+<div class="flex items-center gap-1.5 mt-0.5">
+<button class="term-pill px-2.5 py-1 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-semibold transition-all" onclick="setTerm(6)" type="button">6 mo</button>
+<button class="term-pill px-2.5 py-1 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-semibold transition-all" onclick="setTerm(10)" type="button">10 mo</button>
+<button class="term-pill px-2.5 py-1 rounded-lg bg-primary-container text-on-secondary-container font-label-sm text-label-sm font-bold shadow-sm" onclick="setTerm(12)" type="button">12 mo</button>
+<button class="term-pill px-2.5 py-1 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-semibold transition-all" onclick="setTerm(18)" type="button">18 mo</button>
+<button class="term-pill px-2.5 py-1 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-semibold transition-all" onclick="setTerm(24)" type="button">24 mo</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+<!-- Markup Rate -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center justify-between" for="markup-rate">
+<span>Total Markup Rate</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Yield: Flat Amortized</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-12 pl-3.5 pr-28 rounded-xl bg-surface text-on-surface font-headline-sm text-headline-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner transition-all" id="markup-rate" max="100" min="0" step="0.5" type="number" value="20.0"/>
+<span class="absolute right-3.5 font-label-md text-label-md text-on-surface-variant font-semibold">% total fee</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center justify-between mt-0.5">
+<span>Expected Gross Profit:</span>
+<strong class="text-primary font-bold" id="profit-calc-preview">₼ 1,200.00</strong>
+</p>
+</div>
+<!-- Disbursement / Start Date -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="start-date">
+                Disbursement Date
+              </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-lg">calendar_today</span>
+<input class="w-full h-12 pl-10 pr-4 rounded-xl bg-surface text-on-surface font-label-lg text-label-lg font-semibold focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner transition-all" id="start-date" type="date" value="2024-10-15"/>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                First due date: <span class="font-semibold text-on-surface" id="first-payment-date">Nov 15, 2024</span> (in 31 days)
+              </p>
+</div>
+</div>
+</div>
+<!-- SECTION 3: Disbursement Channel & Method -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold">3</span>
+<label class="font-headline-sm text-headline-sm text-on-surface">Disbursement Channel</label>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<!-- Channel Option 1 -->
+<label class="disbursement-option relative flex flex-col p-3.5 rounded-xl cursor-pointer bg-primary-container/5 ring-2 ring-primary-container transition-all">
+<input checked="" class="sr-only" name="disbursement" type="radio" value="kapital"/>
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-xl text-primary-container">account_balance</span>
+<span class="w-4 h-4 rounded-full bg-primary-container flex items-center justify-center text-white text-[10px]">✓</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-bold mt-2">Kapital Bank Transfer</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Instant Direct Payout</span>
+</label>
+<!-- Channel Option 2 -->
+<label class="disbursement-option relative flex flex-col p-3.5 rounded-xl cursor-pointer bg-surface hover:bg-surface-container-low transition-all">
+<input class="sr-only" name="disbursement" type="radio" value="cash"/>
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-xl text-on-surface-variant">payments</span>
+<span class="w-4 h-4 rounded-full bg-surface-container"></span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-bold mt-2">Cash Desk Payout</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Baku Main Branch #04</span>
+</label>
+<!-- Channel Option 3 -->
+<label class="disbursement-option relative flex flex-col p-3.5 rounded-xl cursor-pointer bg-surface hover:bg-surface-container-low transition-all">
+<input class="sr-only" name="disbursement" type="radio" value="abb"/>
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-xl text-on-surface-variant">credit_card</span>
+<span class="w-4 h-4 rounded-full bg-surface-container"></span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-bold mt-2">ABB Bank Transfer</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Settlement Account</span>
+</label>
+</div>
+</div>
+<!-- SECTION 4: Agreement & Security / Internal Notes -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold">4</span>
+<label class="font-headline-sm text-headline-sm text-on-surface">Agreement Security &amp; Ledger Notes</label>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Agreement Reference</label>
+<div class="h-12 px-3.5 rounded-xl bg-surface-container-low text-on-surface font-mono font-bold flex items-center justify-between">
+<span>#L-2024-049</span>
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wide">Auto-assigned</span>
+</div>
+</div>
+<div class="md:col-span-2 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="collateral">Collateral &amp; Purpose</label>
+<input class="w-full h-12 px-3.5 rounded-xl bg-surface text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner transition-all" id="collateral" type="text" value="Auto diagnostic scanner &amp; shop tooling equipment"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="internal-notes">
+              Internal Underwriting Notes (Confidential)
+            </label>
+<textarea class="w-full p-3.5 rounded-xl bg-surface text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner transition-all" id="internal-notes" rows="3">Borrower requested 12-month facility. Guaranteed with business diagnostic inventory pledge. SMS reminders enabled for 3-day pre-due alerts.</textarea>
+</div>
+</div>
+<!-- FORM ACTION BUTTONS -->
+<div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm order-2 sm:order-1">
+<span class="material-symbols-outlined text-base text-primary">info</span>
+<span>Disbursement deducts <strong class="text-on-surface">₼ 6,000.00</strong> from AZN Cash.</span>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto order-1 sm:order-2 justify-end">
+<button class="px-5 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+              Cancel
+            </button>
+<button class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary-container text-on-secondary-container font-label-lg text-label-lg font-bold shadow-[0_4px_14px_rgba(255,107,0,0.35)] hover:shadow-[0_6px_22px_rgba(255,107,0,0.5)] active:scale-[0.98] transition-all" id="create-loan-btn" onclick="triggerCreateNotification()" type="button">
+<span class="material-symbols-outlined text-xl">payments</span>
+<span>Create &amp; Disburse Loan</span>
+</button>
+</div>
+</div>
+</form>
+</div>
+<!-- RIGHT COLUMN: Sticky Live Financial Summary Card (5 of 12 cols / ~40%) -->
+<div class="lg:col-span-5 sticky top-24 flex flex-col gap-4">
+<!-- Primary Purple Summary Vessel -->
+<div class="bg-secondary rounded-2xl p-6 text-on-secondary shadow-xl relative overflow-hidden">
+<!-- Background Ambient Glow & Patterns -->
+<div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-secondary-container/40 blur-3xl pointer-events-none"></div>
+<div class="absolute right-4 bottom-4 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-9xl">calculate</span>
+</div>
+<!-- Header Ribbon -->
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/10 text-white backdrop-blur-md">
+<span class="material-symbols-outlined text-base">bolt</span>
+</span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase font-bold text-white/80">Live Loan Projection</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-label-sm text-label-sm font-semibold flex items-center gap-1.5 backdrop-blur-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Dynamic AZN Model
+          </span>
+</div>
+<!-- Hero Monthly Installment Number -->
+<div class="mt-6 flex flex-col relative z-10">
+<span class="font-label-sm text-label-sm text-white/70 uppercase tracking-widest font-semibold">Monthly Installment</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-display-hero text-display-hero text-white tracking-tight leading-none uppercase font-bold" id="hero-monthly-number">
+              ₼ 600.00
+            </span>
+<span class="font-label-lg text-label-lg text-white/60">/ month</span>
+</div>
+<div class="font-label-sm text-label-sm text-primary-fixed font-semibold mt-1" id="hero-tenor-text">
+            12 EQUAL MONTHLY INSTALLMENTS
+          </div>
+</div>
+<!-- Core Financial Metrics Grid -->
+<div class="grid grid-cols-3 gap-3 mt-6 pt-5 bg-white/5 rounded-xl p-3.5 backdrop-blur-sm relative z-10">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-white/60">Total Repayable</span>
+<span class="font-headline-sm text-headline-sm text-white font-bold mt-1" id="summary-total-repay">₼ 7,200.00</span>
+<span class="font-body-sm text-body-sm text-white/50 text-[11px]">Principal + Profit</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-emerald-300">Net Profit Yield</span>
+<span class="font-headline-sm text-headline-sm text-emerald-400 font-bold mt-1" id="summary-profit">+₼ 1,200.00</span>
+<span class="font-body-sm text-body-sm text-emerald-200/60 text-[11px]">20.0% Flat</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-white/60">Effective IRR</span>
+<span class="font-headline-sm text-headline-sm text-white font-bold mt-1" id="summary-irr">36.9%</span>
+<span class="font-body-sm text-body-sm text-white/50 text-[11px]">Annualized</span>
+</div>
+</div>
+<!-- Repayment Timeline Highlights -->
+<div class="mt-4 flex flex-col gap-2 relative z-10">
+<div class="flex items-center justify-between text-white/80 font-body-sm text-body-sm py-1 border-b border-white/10">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-primary-fixed">schedule</span>
+              First Installment Due
+            </span>
+<span class="font-label-md text-label-md text-white font-semibold" id="summary-first-due">Nov 15, 2024</span>
+</div>
+<div class="flex items-center justify-between text-white/80 font-body-sm text-body-sm py-1 border-b border-white/10">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-primary-fixed">event_available</span>
+              Facility Maturity Date
+            </span>
+<span class="font-label-md text-label-md text-white font-semibold" id="summary-maturity-date">Oct 15, 2025</span>
+</div>
+</div>
+<!-- Repayment Amortization Schedule Preview -->
+<div class="mt-5 relative z-10">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-white/80 uppercase tracking-wider font-bold">Schedule Preview</span>
+<span class="font-label-sm text-label-sm text-white/50">Next 4 Installments</span>
+</div>
+<div class="flex flex-col gap-1.5 bg-black/15 rounded-xl p-2.5">
+<div class="flex items-center justify-between font-body-sm text-body-sm text-white/90 py-1 px-2 rounded-lg bg-white/5">
+<span class="flex items-center gap-2">
+<span class="font-mono text-white/50 text-xs">#01</span>
+<span>Nov 15, 2024</span>
+</span>
+<span class="font-label-md text-label-md font-bold text-white">₼ 600.00 <span class="text-[11px] font-normal text-white/60">(500+100)</span></span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-white/90 py-1 px-2">
+<span class="flex items-center gap-2">
+<span class="font-mono text-white/50 text-xs">#02</span>
+<span>Dec 15, 2024</span>
+</span>
+<span class="font-label-md text-label-md font-bold text-white">₼ 600.00</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-white/90 py-1 px-2">
+<span class="flex items-center gap-2">
+<span class="font-mono text-white/50 text-xs">#03</span>
+<span>Jan 15, 2025</span>
+</span>
+<span class="font-label-md text-label-md font-bold text-white">₼ 600.00</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-white/50 py-1 px-2">
+<span class="flex items-center gap-2">
+<span class="font-mono text-white/30 text-xs">#12</span>
+<span>Oct 15, 2025 (Final)</span>
+</span>
+<span class="font-label-md text-label-md font-bold text-white/70">₼ 600.00</span>
+</div>
+</div>
+</div>
+<!-- Verification Risk Check -->
+<div class="mt-4 pt-3 border-t border-white/10 flex items-center gap-2 text-emerald-300 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-base">verified_user</span>
+<span>Verified against credit limit (₼ 9,000 available headroom).</span>
+</div>
+</div>
+<!-- Quick Guidance / Risk Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex items-start gap-3">
+<div class="w-8 h-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">gavel</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold">Standard Azerbaijan Notary Clause</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Agreement complies with Civil Code of Azerbaijan Republic Art. 739 (Lending contracts). Electronic stamp auto-attaches upon submission.
+          </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Notification Banner Modal Placeholder -->
+<div class="fixed bottom-6 right-6 hidden transform transition-all duration-300 translate-y-2 z-50" id="success-toast">
+<div class="bg-inverse-surface text-inverse-on-surface px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold">Loan #L-2024-049 Created Successfully</span>
+<span class="font-body-sm text-body-sm text-white/70">Disbursed ₼ 6,000.00 via Kapital Bank. 12 installments queued.</span>
+</div>
+<button class="ml-4 text-white/50 hover:text-white" onclick="document.getElementById('success-toast').classList.add('hidden')">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  function formatAZN(amount) {
+    return '₼ ' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function recalculateLoan() {
+    const principalInput = document.getElementById('loan-principal');
+    const termInput = document.getElementById('loan-term');
+    const markupInput = document.getElementById('markup-rate');
+    const startDateInput = document.getElementById('start-date');
+
+    const principal = parseFloat(principalInput.value) || 0;
+    const term = parseInt(termInput.value, 10) || 1;
+    const markupRate = parseFloat(markupInput.value) || 0;
+
+    // Financial formulas
+    const profit = principal * (markupRate / 100);
+    const totalRepayable = principal + profit;
+    const monthlyPayment = term > 0 ? totalRepayable / term : totalRepayable;
+
+    // Update displays
+    document.getElementById('profit-calc-preview').textContent = formatAZN(profit);
+    document.getElementById('hero-monthly-number').textContent = formatAZN(monthlyPayment);
+    document.getElementById('hero-tenor-text').textContent = term + ' EQUAL MONTHLY INSTALLMENTS';
+    document.getElementById('summary-total-repay').textContent = formatAZN(totalRepayable);
+    document.getElementById('summary-profit').textContent = '+' + formatAZN(profit);
+
+    // Approximate Annualized IRR for flat personal loans:
+    const annualIrr = term > 0 ? ((profit / principal) / (term / 12) * 1.84).toFixed(1) : 0;
+    document.getElementById('summary-irr').textContent = (term > 0 && principal > 0) ? (annualIrr + '%') : '0.0%';
+
+    // Dates calculations
+    const startDateVal = startDateInput.value ? new Date(startDateInput.value) : new Date();
+    if (!isNaN(startDateVal.getTime())) {
+      const firstDue = new Date(startDateVal);
+      firstDue.setMonth(firstDue.getMonth() + 1);
+
+      const maturity = new Date(startDateVal);
+      maturity.setMonth(maturity.getMonth() + term);
+
+      const options = { month: 'short', day: 'numeric', year: 'numeric' };
+      const formattedFirstDue = firstDue.toLocaleDateString('en-US', options);
+      const formattedMaturity = maturity.toLocaleDateString('en-US', options);
+
+      document.getElementById('first-payment-date').textContent = formattedFirstDue;
+      document.getElementById('summary-first-due').textContent = formattedFirstDue;
+      document.getElementById('summary-maturity-date').textContent = formattedMaturity;
+    }
+  }
+
+  function setTerm(months) {
+    document.getElementById('loan-term').value = months;
+    
+    // Update visual active states on pills
+    document.querySelectorAll('.term-pill').forEach(btn => {
+      btn.className = 'term-pill px-2.5 py-1 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-semibold transition-all';
+    });
+    event.target.className = 'term-pill px-2.5 py-1 rounded-lg bg-primary-container text-on-secondary-container font-label-sm text-label-sm font-bold shadow-sm';
+
+    recalculateLoan();
+  }
+
+  // Bind change events to dynamic calculator
+  ['loan-principal', 'loan-term', 'markup-rate', 'start-date'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', recalculateLoan);
+      el.addEventListener('change', recalculateLoan);
+    }
+  });
+
+  // Disbursement channel style toggle
+  document.querySelectorAll('.disbursement-option').forEach(option => {
+    option.addEventListener('click', function() {
+      document.querySelectorAll('.disbursement-option').forEach(el => {
+        el.className = 'disbursement-option relative flex flex-col p-3.5 rounded-xl cursor-pointer bg-surface hover:bg-surface-container-low transition-all';
+        const indicator = el.querySelector('span:last-child');
+        if (indicator) {
+          indicator.className = 'w-4 h-4 rounded-full bg-surface-container';
+          indicator.textContent = '';
+        }
+      });
+      this.className = 'disbursement-option relative flex flex-col p-3.5 rounded-xl cursor-pointer bg-primary-container/5 ring-2 ring-primary-container transition-all';
+      const activeIndicator = this.querySelector('span:last-child');
+      if (activeIndicator) {
+        activeIndicator.className = 'w-4 h-4 rounded-full bg-primary-container flex items-center justify-center text-white text-[10px]';
+        activeIndicator.textContent = '✓';
+      }
+    });
+  });
+
+  function triggerCreateNotification() {
+    const toast = document.getElementById('success-toast');
+    toast.classList.remove('hidden');
+    toast.classList.remove('translate-y-2');
+    setTimeout(() => {
+      toast.classList.add('hidden');
+    }, 4500);
+  }
+
+  // Initial calculation run
+  recalculateLoan();
+</script></main></div></body></html>

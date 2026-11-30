@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#a04100","primary-fixed":"#ffdbcc","surface-bright":"#faf9ff","on-tertiary":"#ffffff","on-tertiary-fixed":"#2a1700","on-secondary-fixed":"#25005a","on-surface-variant":"#5a4136","on-tertiary-fixed-variant":"#653e00","outline":"#8e7164","on-primary-fixed":"#351000","tertiary-fixed-dim":"#ffb95f","surface-container-low":"#f1f3ff","surface-variant":"#dce2f9","on-secondary-fixed-variant":"#5900c7","on-primary-container":"#572000","surface-tint":"#a04100","surface-container-lowest":"#ffffff","primary-container":"#ff6b00","surface-dim":"#d3d9f0","secondary-fixed-dim":"#d2bcff","error":"#ba1a1a","on-surface":"#141b2b","primary-fixed-dim":"#ffb693","on-secondary":"#ffffff","surface-container":"#e9edff","on-primary":"#ffffff","surface":"#faf9ff","on-tertiary-container":"#482b00","background":"#faf9ff","secondary-fixed":"#eaddff","on-primary-fixed-variant":"#7a3000","secondary":"#6f30dc","surface-container-highest":"#dce2f9","on-background":"#141b2b","inverse-primary":"#ffb693","error-container":"#ffdad6","tertiary":"#855300","tertiary-container":"#d58800","on-secondary-container":"#fffbff","surface-container-high":"#e1e8fe","tertiary-fixed":"#ffddb8","on-error-container":"#93000a","outline-variant":"#e2bfb0","on-error":"#ffffff","secondary-container":"#894ff7","inverse-on-surface":"#edf0ff","inverse-surface":"#293041"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"2.5rem","space-md":"1rem","space-lg":"1.5rem","space-sm":"0.5rem","margin-mobile":"1rem","gutter":"1.5rem","margin":"2rem","gutter-mobile":"1rem","space-xs":"0.25rem"},fontFamily:{"display-hero-mobile":["Anton"],"headline-md":["Outfit"],"label-sm":["Outfit"],"display-hero":["Anton"],"headline-sm":["Outfit"],"body-sm":["Outfit"],"headline-lg":["Anton"],"body-md":["Outfit"],"label-lg":["Outfit"],"label-md":["Outfit"],"body-lg":["Outfit"],"headline-lg-mobile":["Anton"]},fontSize:{"display-hero-mobile":["38px",{lineHeight:"44px",letterSpacing:"0.02em",fontWeight:"400"}],"headline-md":["22px",{lineHeight:"28px",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"700"}],"display-hero":["56px",{lineHeight:"64px",letterSpacing:"0.02em",fontWeight:"400"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"0.03em",fontWeight:"400"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"label-lg":["14px",{lineHeight:"20px",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg-mobile":["26px",{lineHeight:"32px",letterSpacing:"0.03em",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest z-50 flex flex-col justify-between p-5 shadow-[0_1px_8px_rgba(20,27,43,0.04)]"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-2 py-1"><img alt="Budget App Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAwa44FpXwVEa9tq1oSZaippc-RlTB7xD3df4lnw8wQJ8uSCVeI_qs3dRFE7tnk28Lf35MPeAnAHlRv65tUjSfUEFukH0xFFiwkfeIrKyplGidiG5htJGy9IMRadJG0ZWuEraLLxxRB_THadEJ_weaysN-lArG19k0dQ7LBjc1sUaJMuf4JaGVijqh7OUUKT-vWFYihwQ_7HsjBpZdlON5XJgWk0o8LLiuup14gOLFbLQ"/><div class="flex flex-col"><span class="font-headline-md text-headline-md tracking-tight text-on-surface uppercase leading-none">Budget</span><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Wealth &amp; Lending</span></div></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary-container text-white font-semibold shadow-[0_4px_14px_rgba(255,107,0,0.35)]"><a class="flex items-center px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a class="flex items-center px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="loans" href="#">Loans</a><a class="flex items-center px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="customers" href="#">Customers</a><a aria-current="page" class="flex items-center px-3.5 py-2.5 rounded-xl transition-all bg-primary-container text-white font-semibold shadow-[0_4px_14px_rgba(255,107,0,0.35)]" data-path="payments" href="#">Payments</a><a class="flex items-center px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="reports" href="#">Reports</a></nav></div><div class="flex flex-col gap-4 pt-4 bg-surface-container-lowest"><div class="flex items-center justify-between px-2"><div class="inline-flex items-center p-0.5 rounded-full bg-surface-container-low"><button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-on-surface shadow-sm" type="button">EN</button><button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" type="button">AZ</button></div><button aria-label="Toggle dark mode" class="p-1.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">dark_mode</span></button></div><div class="flex items-center gap-3 p-2 rounded-xl bg-surface-container-low"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiKGbZievdWIRhKeFoMZVUp2iaOTVzq188V42VzSEi9KrbQLXgmXmnA5Ne8eSy47vtaeoKrYBJSvdaGSK21j0B-lsEksuPaEIcbwgoPaxXs-im4B69FwmCu_pQGcFaq9Gq-5tMOTcYS4E-17Fmnp7qBJlWWOqS4QY7-XkBGZ2dlVcMdskyxuSCnXmCvYvYugN8WS9b2hSZrzwZZl84oaxJwCTJF8DbOVOoMyKYzceh"/><div class="flex flex-col min-w-0 flex-1"><span class="font-label-md text-label-md text-on-surface truncate">Rashad Aliyev</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Portfolio Manager</span></div><button aria-label="Profile settings" class="text-on-surface-variant hover:text-on-surface" type="button"><span class="material-symbols-outlined text-lg">more_vert</span></button></div></div></aside><div class="pl-[240px]"><header class="fixed top-0 left-[240px] right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(20,27,43,0.04)] z-40 flex items-center justify-between px-8"><div class="flex items-center gap-4"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-lg pointer-events-none">search</span><input class="w-80 h-10 pl-9 pr-14 rounded-xl bg-surface-container-lowest text-on-surface font-body-sm text-body-sm placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary-container shadow-[0_1px_4px_rgba(20,27,43,0.04)]" placeholder="Search payments, loans, transactions..." type="text"/><kbd class="absolute right-2.5 px-1.5 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">⌘K</kbd></div></div><div class="flex items-center gap-3"><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span><span>AZN ₼</span></div><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm"><span>USD $</span></div><button aria-label="Notifications" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span></button><button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-container text-white font-label-lg text-label-lg shadow-[0_4px_14px_rgba(255,107,0,0.35)] hover:shadow-[0_6px_20px_rgba(255,107,0,0.45)] transition-all" type="button"><span class="material-symbols-outlined text-base">add</span><span>Record Payment</span></button></div></header><main class="w-full pt-16 bg-surface px-8 py-8 min-h-screen"><div class="flex flex-col w-full gap-6">
+<!-- Page Header & Action Panel -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="inline-flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest bg-primary-fixed/30 px-2 py-0.5 rounded-full font-bold">PORTFOLIO CASH INFLOW</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">REAL-TIME AMORTIZATION LOG</span>
+</div>
+<h1 class="font-display-hero text-headline-lg md:text-display-hero uppercase tracking-wide text-on-surface leading-none">
+        PAYMENTS
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Every recorded payment across all loans &amp; multi-currency recovery positions
+      </p>
+</div>
+<!-- Quick Action Group -->
+<div class="flex items-center gap-3 shrink-0">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-secondary font-label-lg text-label-lg transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-base">file_download</span>
+<span>Export CSV</span>
+</button>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-container text-white font-label-lg text-label-lg shadow-[0_4px_14px_rgba(255,107,0,0.35)] hover:shadow-[0_6px_20px_rgba(255,107,0,0.45)] hover:bg-[#e05e00] transition-all" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>+ Record Payment</span>
+</button>
+</div>
+</div>
+<!-- KPI / Summary Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Card 1: Total Collected -->
+<div class="flex flex-col justify-between p-5 rounded-xl bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(20,27,43,0.04)] relative overflow-hidden group hover:-translate-y-0.5 transition-transform duration-200">
+<div class="absolute -right-4 -top-4 w-20 h-20 bg-primary/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Total Collected</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold">AZN ₼</span>
+</div>
+<div class="my-3 flex items-baseline gap-2">
+<span class="font-display-hero text-headline-lg md:text-[36px] md:leading-[40px] text-on-surface tracking-normal font-normal [font-variant-numeric:tabular-nums]">₼ 18,400</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-[#065F46] bg-[#ECFDF5] px-2 py-0.5 rounded-full font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+          +₼ 3,250 this month
+        </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs. prev 30d</span>
+</div>
+</div>
+<!-- Card 2: Total Recorded Payments -->
+<div class="flex flex-col justify-between p-5 rounded-xl bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(20,27,43,0.04)] hover:-translate-y-0.5 transition-transform duration-200">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Recorded Payments</span>
+<span class="material-symbols-outlined text-secondary text-lg">receipt_long</span>
+</div>
+<div class="my-3 flex items-baseline gap-2">
+<span class="font-display-hero text-headline-lg md:text-[36px] md:leading-[40px] text-on-surface tracking-normal font-normal [font-variant-numeric:tabular-nums]">42</span>
+<span class="font-body-md text-body-md text-on-surface-variant">settlements</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Across 24 borrower contracts</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">100% verified</span>
+</div>
+</div>
+<!-- Card 3: Delayed / Late Payments -->
+<div class="flex flex-col justify-between p-5 rounded-xl bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(20,27,43,0.04)] relative overflow-hidden hover:-translate-y-0.5 transition-transform duration-200">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-error"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Delayed / Late</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-error bg-error-container/60 px-2 py-0.5 rounded-full font-bold">
+          Action Required
+        </span>
+</div>
+<div class="my-3 flex items-baseline gap-2">
+<span class="font-display-hero text-headline-lg md:text-[36px] md:leading-[40px] text-error tracking-normal font-normal [font-variant-numeric:tabular-nums]">3</span>
+<span class="font-body-md text-body-md text-on-surface-variant">in arrears</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Requires review · <span class="font-semibold text-error [font-variant-numeric:tabular-nums]">₼ 1,450 past due</span></span>
+</div>
+</div>
+<!-- Card 4: Collection Reliability Rate -->
+<div class="flex flex-col justify-between p-5 rounded-xl bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(20,27,43,0.04)] hover:-translate-y-0.5 transition-transform duration-200">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Collection Reliability</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Q4 Target: 95%</span>
+</div>
+<div class="my-3 flex items-baseline justify-between">
+<span class="font-display-hero text-headline-lg md:text-[36px] md:leading-[40px] text-[#065F46] tracking-normal font-normal [font-variant-numeric:tabular-nums]">93.4%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">39/42 on-schedule</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-[#10B981] rounded-full transition-all duration-500" style="width: 93.4%;"></div>
+</div>
+</div>
+</div>
+<!-- Filter & Segment Bar -->
+<div class="flex flex-col gap-3 p-4 rounded-xl bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(20,27,43,0.04)]">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+<!-- Search Input -->
+<div class="lg:col-span-4 relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-lg pointer-events-none">search</span>
+<input class="w-full h-11 pl-10 pr-12 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm placeholder:text-on-surface-variant/70 focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container transition-all" placeholder="Search by customer, loan ID, reference..." type="text"/>
+<kbd class="absolute right-3 px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm pointer-events-none">⌘K</kbd>
+</div>
+<!-- Date Range Selector -->
+<div class="lg:col-span-3 flex items-center justify-between h-11 px-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-on-surface-variant text-base">calendar_month</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Oct 1, 2024 – Oct 31, 2024</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">expand_more</span>
+</div>
+<!-- Customer Selector Dropdown -->
+<div class="lg:col-span-2 flex items-center justify-between h-11 px-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-on-surface-variant text-base">person</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">All Customers</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">arrow_drop_down</span>
+</div>
+<!-- Payment Channel Filter -->
+<div class="lg:col-span-3 flex items-center justify-between h-11 px-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-on-surface-variant text-base">account_balance_wallet</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">All Channels (Bank, Cash)</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">tune</span>
+</div>
+</div>
+<!-- Active Filters & Segmented Pills Row -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+<!-- Status Segmented Control -->
+<div class="inline-flex items-center p-1 rounded-xl bg-surface-container-low gap-1">
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm font-bold shadow-sm transition-all" type="button">
+          All (42)
+        </button>
+<button class="px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors flex items-center gap-1.5" type="button">
+<span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+<span>On time (39)</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-lg text-error hover:bg-error-container/40 font-label-sm text-label-sm transition-colors flex items-center gap-1.5 font-bold" type="button">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Late (3)</span>
+</button>
+</div>
+<!-- Removable Tag Pills -->
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active filters:</span>
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" type="button">
+<span>Period: October 2024</span>
+<span class="material-symbols-outlined text-xs">close</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" type="button">
+<span>Currency: AZN</span>
+<span class="material-symbols-outlined text-xs">close</span>
+</button>
+<button class="font-label-sm text-label-sm text-primary hover:underline ml-1" type="button">
+          Clear all
+        </button>
+</div>
+</div>
+</div>
+<!-- Operational Summary Line Banner -->
+<div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-surface-container-high text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">info</span>
+<span class="font-body-sm text-body-sm font-semibold">
+        Displaying 42 verified payments · <span class="[font-variant-numeric:tabular-nums] text-primary">₼ 18,400.00</span> total ledgered · <span class="text-error font-bold">3 in late resolution status</span>
+</span>
+</div>
+<div class="hidden sm:flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Real-time sync:</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-[#065F46] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
+        AZIPS / Kapital Live
+      </span>
+</div>
+</div>
+<!-- Main Payments Ledger Grouped Table -->
+<div class="flex flex-col rounded-xl bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(20,27,43,0.04)] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3.5 px-4 font-bold">Date &amp; Time</th>
+<th class="py-3.5 px-4 font-bold">Customer</th>
+<th class="py-3.5 px-4 font-bold">Loan ID</th>
+<th class="py-3.5 px-4 font-bold">Payment Method</th>
+<th class="py-3.5 px-4 font-bold">Installment</th>
+<th class="py-3.5 px-4 text-right font-bold">Amount</th>
+<th class="py-3.5 px-4 text-center font-bold">Status</th>
+<th class="py-3.5 px-4 text-center font-bold">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container/60 font-body-sm text-body-sm text-on-surface">
+<!-- ================= GROUP 1: OCTOBER 2024 ================= -->
+<tr class="bg-surface-container/50">
+<td class="py-2.5 px-4" colspan="8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-on-surface">OCTOBER 2024</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant/40"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">8 payments</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface [font-variant-numeric:tabular-nums]">
+                    Subtotal: <span class="font-bold text-on-surface">₼ 3,650.00</span>
+</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm font-bold text-error bg-error-container/60">
+                    1 Late
+                  </span>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-medium text-on-surface whitespace-nowrap">
+<div class="flex flex-col">
+<span>Oct 12, 2024</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm [font-variant-numeric:tabular-nums]">14:32:08</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/15 text-secondary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">
+                  EM
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Elvin Mammadov</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FIN: 5K89LX1</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm font-mono text-secondary hover:underline" href="#">
+<span>#L-2024-017</span>
+<span class="material-symbols-outlined text-xs">arrow_outward</span>
+</a>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">account_balance</span>
+<span>Kapital Bank Transfer</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface-variant">
+              Month 7 of 12
+            </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap font-bold text-on-surface [font-variant-numeric:tabular-nums]">
+              ₼ 500.00
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold text-[#065F46] bg-[#ECFDF5]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                On time
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Download Receipt" type="button">
+<span class="material-symbols-outlined text-lg">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-medium text-on-surface whitespace-nowrap">
+<div class="flex flex-col">
+<span>Oct 11, 2024</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm [font-variant-numeric:tabular-nums]">11:15:40</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/15 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">
+                  TK
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Togrul Kerimov</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FIN: 4B91MN2</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm font-mono text-secondary hover:underline" href="#">
+<span>#L-2024-004</span>
+<span class="material-symbols-outlined text-xs">arrow_outward</span>
+</a>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-base">payments</span>
+<span>Cash / Office</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface-variant">
+              Month 5 of 6
+            </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap font-bold text-on-surface [font-variant-numeric:tabular-nums]">
+              ₼ 650.00
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold text-[#065F46] bg-[#ECFDF5]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                On time
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Download Receipt" type="button">
+<span class="material-symbols-outlined text-lg">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-medium text-on-surface whitespace-nowrap">
+<div class="flex flex-col">
+<span>Oct 10, 2024</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm [font-variant-numeric:tabular-nums]">17:48:19</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/15 text-secondary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">
+                  SA
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Sabina Asadova</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FIN: 1K99AA8</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm font-mono text-secondary hover:underline" href="#">
+<span>#L-2024-012</span>
+<span class="material-symbols-outlined text-xs">arrow_outward</span>
+</a>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">account_balance</span>
+<span>Kapital Bank Transfer</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface-variant">
+              Month 4 of 12
+            </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap font-bold text-on-surface [font-variant-numeric:tabular-nums]">
+              ₼ 1,100.00
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold text-[#065F46] bg-[#ECFDF5]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                On time
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Download Receipt" type="button">
+<span class="material-symbols-outlined text-lg">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: LATE -->
+<tr class="bg-error-container/10 hover:bg-error-container/20 transition-colors">
+<td class="py-3.5 px-4 font-medium text-on-surface whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-error font-bold">Oct 09, 2024</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm [font-variant-numeric:tabular-nums]">09:12:00</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-error/15 text-error flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">
+                  NR
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Nadir Rustamov</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FIN: 6P14XZ3</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm font-mono text-error font-bold hover:underline" href="#">
+<span>#L-2024-001</span>
+<span class="material-symbols-outlined text-xs">arrow_outward</span>
+</a>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">account_balance</span>
+<span>ABB Bank</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-error">
+              Month 8 of 10
+            </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap font-bold text-error [font-variant-numeric:tabular-nums]">
+              ₼ 420.00
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold text-[#991B1B] bg-[#FEF2F2]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#BA1A1A]"></span>
+                Late (+3d)
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-error hover:bg-error-container/40 transition-colors" title="Review Arrears" type="button">
+<span class="material-symbols-outlined text-lg">error_outline</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-medium text-on-surface whitespace-nowrap">
+<div class="flex flex-col">
+<span>Oct 08, 2024</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm [font-variant-numeric:tabular-nums]">16:04:11</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/15 text-secondary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">
+                  VI
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Vusal Ibrahimov</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FIN: 3R88WQ9</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm font-mono text-secondary hover:underline" href="#">
+<span>#L-2024-019</span>
+<span class="material-symbols-outlined text-xs">arrow_outward</span>
+</a>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-base">payments</span>
+<span>Cash / Office</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface-variant">
+              Month 3 of 12
+            </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap font-bold text-on-surface [font-variant-numeric:tabular-nums]">
+              ₼ 880.00
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold text-[#065F46] bg-[#ECFDF5]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                On time
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Download Receipt" type="button">
+<span class="material-symbols-outlined text-lg">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-medium text-on-surface whitespace-nowrap">
+<div class="flex flex-col">
+<span>Oct 06, 2024</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm [font-variant-numeric:tabular-nums]">10:20:55</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/15 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">
+                  GJ
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Gunel Jafarova</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FIN: 9T01ZZ5</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm font-mono text-secondary hover:underline" href="#">
+<span>#L-2024-015</span>
+<span class="material-symbols-outlined text-xs">arrow_outward</span>
+</a>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">account_balance</span>
+<span>Kapital Bank</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface-variant">
+              Month 6 of 12
+            </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap font-bold text-on-surface [font-variant-numeric:tabular-nums]">
+              ₼ 300.00
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold text-[#065F46] bg-[#ECFDF5]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                On time
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Download Receipt" type="button">
+<span class="material-symbols-outlined text-lg">receipt</span>
+</button>
+</td>
+</tr>
+<!-- ================= GROUP 2: SEPTEMBER 2024 ================= -->
+<tr class="bg-surface-container/50">
+<td class="py-2.5 px-4" colspan="8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-on-surface">SEPTEMBER 2024</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant/40"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">12 payments</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface [font-variant-numeric:tabular-nums]">
+                    Subtotal: <span class="font-bold text-on-surface">₼ 5,200.00</span>
+</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm font-bold text-error bg-error-container/60">
+                    1 Late
+                  </span>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 7 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-medium text-on-surface whitespace-nowrap">
+<div class="flex flex-col">
+<span>Sep 28, 2024</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm [font-variant-numeric:tabular-nums]">15:10:44</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/15 text-secondary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">
+                  LA
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Leyla Aliyeva</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FIN: 7T88K90</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm font-mono text-secondary hover:underline" href="#">
+<span>#L-2024-023</span>
+<span class="material-symbols-outlined text-xs">arrow_outward</span>
+</a>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">account_balance</span>
+<span>Kapital Bank</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface-variant">
+              Month 9 of 12
+            </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap font-bold text-on-surface [font-variant-numeric:tabular-nums]">
+              ₼ 1,000.00
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold text-[#065F46] bg-[#ECFDF5]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                On time
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Download Receipt" type="button">
+<span class="material-symbols-outlined text-lg">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 8 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-medium text-on-surface whitespace-nowrap">
+<div class="flex flex-col">
+<span>Sep 24, 2024</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm [font-variant-numeric:tabular-nums]">13:45:02</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/15 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">
+                  MH
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Murad Hasanov</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FIN: 2K33LL7</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm font-mono text-secondary hover:underline" href="#">
+<span>#L-2024-031</span>
+<span class="material-symbols-outlined text-xs">arrow_outward</span>
+</a>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-base">payments</span>
+<span>Cash / Office</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface-variant">
+              Month 2 of 18
+            </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap font-bold text-on-surface [font-variant-numeric:tabular-nums]">
+              ₼ 833.00
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold text-[#065F46] bg-[#ECFDF5]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                On time
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Download Receipt" type="button">
+<span class="material-symbols-outlined text-lg">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 9: LATE -->
+<tr class="bg-error-container/10 hover:bg-error-container/20 transition-colors">
+<td class="py-3.5 px-4 font-medium text-on-surface whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-error font-bold">Sep 18, 2024</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm [font-variant-numeric:tabular-nums]">18:00:15</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-error/15 text-error flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">
+                  TG
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Tural Gasimov</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FIN: 8P44AA1</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm font-mono text-error font-bold hover:underline" href="#">
+<span>#L-2023-018</span>
+<span class="material-symbols-outlined text-xs">arrow_outward</span>
+</a>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">swap_horiz</span>
+<span>Bank Transfer</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-error">
+              Month 11 of 12
+            </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap font-bold text-error [font-variant-numeric:tabular-nums]">
+              ₼ 750.00
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold text-[#991B1B] bg-[#FEF2F2]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#BA1A1A]"></span>
+                Late (+5d)
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-error hover:bg-error-container/40 transition-colors" title="Review Arrears" type="button">
+<span class="material-symbols-outlined text-lg">error_outline</span>
+</button>
+</td>
+</tr>
+<!-- Row 10 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-medium text-on-surface whitespace-nowrap">
+<div class="flex flex-col">
+<span>Sep 12, 2024</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm [font-variant-numeric:tabular-nums]">12:05:30</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/15 text-secondary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">
+                  EM
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Elvin Mammadov</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FIN: 5K89LX1</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm font-mono text-secondary hover:underline" href="#">
+<span>#L-2024-017</span>
+<span class="material-symbols-outlined text-xs">arrow_outward</span>
+</a>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-base">payments</span>
+<span>Cash / Office</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface-variant">
+              Month 6 of 12
+            </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap font-bold text-on-surface [font-variant-numeric:tabular-nums]">
+              ₼ 500.00
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold text-[#065F46] bg-[#ECFDF5]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                On time
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Download Receipt" type="button">
+<span class="material-symbols-outlined text-lg">receipt</span>
+</button>
+</td>
+</tr>
+<!-- ================= GROUP 3: AUGUST 2024 ================= -->
+<tr class="bg-surface-container/50">
+<td class="py-2.5 px-4" colspan="8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-on-surface">AUGUST 2024</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant/40"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">11 payments</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface [font-variant-numeric:tabular-nums]">
+                    Subtotal: <span class="font-bold text-on-surface">₼ 4,850.00</span>
+</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm font-bold text-error bg-error-container/60">
+                    1 Late
+                  </span>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 11 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-medium text-on-surface whitespace-nowrap">
+<div class="flex flex-col">
+<span>Aug 28, 2024</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm [font-variant-numeric:tabular-nums]">11:22:19</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/15 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">
+                  NI
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Nigar Ismayilova</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FIN: 3P90KK2</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm font-mono text-secondary hover:underline" href="#">
+<span>#L-2024-009</span>
+<span class="material-symbols-outlined text-xs">arrow_outward</span>
+</a>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">account_balance</span>
+<span>Kapital Bank</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface-variant">
+              Month 5 of 10
+            </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap font-bold text-on-surface [font-variant-numeric:tabular-nums]">
+              ₼ 450.00
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold text-[#065F46] bg-[#ECFDF5]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                On time
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Download Receipt" type="button">
+<span class="material-symbols-outlined text-lg">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 12 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-medium text-on-surface whitespace-nowrap">
+<div class="flex flex-col">
+<span>Aug 14, 2024</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm [font-variant-numeric:tabular-nums]">15:40:08</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/15 text-secondary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">
+                  EM
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Elvin Mammadov</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FIN: 5K89LX1</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm font-mono text-secondary hover:underline" href="#">
+<span>#L-2024-017</span>
+<span class="material-symbols-outlined text-xs">arrow_outward</span>
+</a>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">account_balance</span>
+<span>Kapital Bank</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface-variant">
+              Month 5 of 12
+            </td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap font-bold text-on-surface [font-variant-numeric:tabular-nums]">
+              ₼ 500.00
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold text-[#065F46] bg-[#ECFDF5]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                On time
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Download Receipt" type="button">
+<span class="material-symbols-outlined text-lg">receipt</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination & Ledger Footer -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-surface-container-high/60 bg-surface-container-lowest">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+        Showing <span class="font-semibold text-on-surface">1–12</span> of <span class="font-semibold text-on-surface">42</span> payments
+      </div>
+<!-- Page Numbers -->
+<div class="inline-flex items-center gap-1">
+<button class="w-9 h-9 rounded-xl bg-surface-container-low text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors disabled:opacity-40" disabled="" type="button">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-9 h-9 rounded-xl bg-primary-container text-white font-label-md text-label-md font-bold shadow-[0_2px_8px_rgba(255,107,0,0.35)] flex items-center justify-center" type="button">
+          1
+        </button>
+<button class="w-9 h-9 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center transition-colors" type="button">
+          2
+        </button>
+<button class="w-9 h-9 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center transition-colors" type="button">
+          3
+        </button>
+<button class="w-9 h-9 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center transition-colors" type="button">
+          4
+        </button>
+<button class="inline-flex items-center gap-1 px-3 h-9 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold transition-colors" type="button">
+<span>Next</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Analytics / Cash Flow Insights Micro-section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+<!-- Channel Breakdown -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(20,27,43,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Settlement Channels</span>
+<span class="material-symbols-outlined text-primary text-base">donut_small</span>
+</div>
+<div class="flex flex-col gap-2.5">
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-on-surface font-medium">Kapital Bank (Direct API)</span>
+<span class="font-bold [font-variant-numeric:tabular-nums]">₼ 11,800 (64%)</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 64%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-on-surface font-medium">Cash / Office Desks</span>
+<span class="font-bold [font-variant-numeric:tabular-nums]">₼ 4,750 (26%)</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 26%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-on-surface font-medium">ABB &amp; Interbank Clearing</span>
+<span class="font-bold [font-variant-numeric:tabular-nums]">₼ 1,850 (10%)</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 10%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Late Collection Warning & Escalation -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(20,27,43,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-error font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">warning</span>
+          Overdue Delinquencies
+        </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">3 ITEMS</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mb-3">
+        3 installments exceeded grace period (+3d to +5d past maturity). Automated SMS prompts were sent to Nadir Rustamov and Tural Gasimov.
+      </p>
+<div class="flex items-center gap-2">
+<button class="w-full py-2 px-3 rounded-lg bg-error-container/40 hover:bg-error-container/70 text-error font-label-sm text-label-sm font-bold transition-colors text-center" type="button">
+          Open Delinquency Resolution Queue
+        </button>
+</div>
+</div>
+<!-- Quick Statement Generator Banner -->
+<div class="p-5 rounded-xl bg-gradient-to-br from-secondary/10 via-surface-container-lowest to-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(20,27,43,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Tax &amp; Audit Extract</span>
+<span class="material-symbols-outlined text-secondary text-base">description</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mb-3">
+        Generate consolidated 1C:Enterprise compatible XML/Excel journal for the State Tax Service of the Republic of Azerbaijan (DVX).
+      </p>
+<button class="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container text-secondary font-label-sm text-label-sm font-bold transition-colors" type="button">
+<span class="material-symbols-outlined text-sm">download_for_offline</span>
+<span>Export DVX 1C Statement</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  // Simple interactive mock for segmented control pill toggle
+  document.querySelectorAll('.inline-flex button').forEach(btn => {
+    btn.addEventListener('click', function() {
+      if (this.parentElement.children.length === 3) {
+        Array.from(this.parentElement.children).forEach(el => {
+          el.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'font-bold', 'shadow-sm');
+          el.classList.add('text-on-surface-variant');
+        });
+        this.classList.remove('text-on-surface-variant');
+        this.classList.add('bg-surface-container-lowest', 'text-on-surface', 'font-bold', 'shadow-sm');
+      }
+    });
+  });
+</script></main></div></body></html>

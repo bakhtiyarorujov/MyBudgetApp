@@ -1,0 +1,6 @@
+{# icon, text (one sentence), action_label, action_url #}
+<div class="card p-10 flex flex-col items-center text-center gap-4">
+  <span class="w-14 h-14 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined text-3xl" aria-hidden="true">{{ icon|default:"inbox" }}</span></span>
+  <p class="text-body-lg text-on-surface-variant max-w-sm">{{ text }}</p>
+  {% if action_label %}{% include "components/button.html" with label=action_label href=action_url icon="add" %}{% endif %}
+</div>

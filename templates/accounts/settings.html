@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Settings" %}{% endblock %}
+{% block content %}
+  <h1 class="font-headline-lg text-headline-lg-mobile desk:text-headline-lg uppercase">{% translate "Settings" %}</h1>
+  <div class="grid grid-cols-1 desk:grid-cols-2 gap-6 max-w-4xl">
+    <form method="post" class="card p-6 flex flex-col gap-4">
+      {% csrf_token %}
+      <h2 class="font-headline-sm text-headline-sm">{% translate "Preferences" %}</h2>
+      {% for f in prefs %}
+        <div><label for="{{ f.id_for_label }}" class="field-label">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>
+      {% endfor %}
+      <div>{% include "components/button.html" with label=_("Save") type="submit" %}</div>
+    </form>
+    <form method="post" class="card p-6 flex flex-col gap-4">
+      {% csrf_token %}
+      <input type="hidden" name="change_password" value="1">
+      <h2 class="font-headline-sm text-headline-sm">{% translate "Change password" %}</h2>
+      {% for f in pw %}
+        <div><label for="{{ f.id_for_label }}" class="field-label">{{ f.label }}</label>{{ f }}
+          {% for e in f.errors %}<p class="mt-1 text-body-sm text-error">{{ e }}</p>{% endfor %}</div>
+      {% endfor %}
+      <div>{% include "components/button.html" with label=_("Change password") type="submit" variant="secondary" %}</div>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{# id, title, body_template (path of a template to render inside), size: sm|md #}
+{% load i18n %}
+<dialog id="{{ id }}" aria-labelledby="{{ id }}-title" class="app-modal p-0 bg-transparent backdrop:bg-inverse-surface/50 backdrop:backdrop-blur-sm max-w-none m-auto w-[calc(100%-2rem)] {% if size == 'sm' %}max-w-sm{% else %}max-w-lg{% endif %}">
+  <div class="bg-surface-container-lowest text-on-surface rounded-2xl shadow-modal ring-1 ring-[var(--card-border)] flex flex-col max-h-[90vh]">
+    <div class="flex items-center justify-between gap-4 px-6 pt-5 pb-3">
+      <h2 id="{{ id }}-title" class="font-headline-sm text-headline-sm">{{ title }}</h2>
+      <button type="button" data-modal-close aria-label="{% translate 'Close' %}" class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+    </div>
+    <div class="px-6 pb-6 overflow-y-auto">{% include body_template %}</div>
+  </div>
+</dialog>

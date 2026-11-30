@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#ff6b00","tertiary-container":"#d58800","secondary-container":"#894ff7","on-primary-fixed-variant":"#7a3000","surface-bright":"#faf9ff","tertiary-fixed":"#ffddb8","on-secondary-fixed-variant":"#5900c7","surface-variant":"#dce2f9","error":"#ba1a1a","on-error-container":"#93000a","on-secondary-fixed":"#25005a","secondary":"#6f30dc","on-tertiary-container":"#482b00","surface":"#faf9ff","surface-container-highest":"#dce2f9","on-surface-variant":"#5a4136","tertiary":"#855300","on-surface":"#141b2b","inverse-on-surface":"#edf0ff","surface-container":"#e9edff","on-primary-container":"#572000","secondary-fixed":"#eaddff","outline":"#8e7164","on-error":"#ffffff","primary":"#a04100","secondary-fixed-dim":"#d2bcff","on-secondary-container":"#fffbff","surface-container-lowest":"#ffffff","on-secondary":"#ffffff","surface-container-low":"#f1f3ff","outline-variant":"#e2bfb0","inverse-surface":"#293041","on-primary-fixed":"#351000","background":"#faf9ff","on-tertiary-fixed":"#2a1700","error-container":"#ffdad6","on-background":"#141b2b","inverse-primary":"#ffb693","surface-container-high":"#e1e8fe","surface-tint":"#a04100","on-tertiary":"#ffffff","on-tertiary-fixed-variant":"#653e00","tertiary-fixed-dim":"#ffb95f","surface-dim":"#d3d9f0","on-primary":"#ffffff","primary-fixed":"#ffdbcc","primary-fixed-dim":"#ffb693"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin-mobile":"1rem","space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem",margin:"2rem","space-sm":"0.5rem","gutter-mobile":"1rem","space-xl":"2.5rem",gutter:"1.5rem"},fontFamily:{"label-lg":["Outfit"],"body-lg":["Outfit"],"label-md":["Outfit"],"headline-sm":["Outfit"],"headline-lg-mobile":["Anton"],"label-sm":["Outfit"],"headline-lg":["Anton"],"body-md":["Outfit"],"body-sm":["Outfit"],"headline-md":["Outfit"],"display-hero-mobile":["Anton"],"display-hero":["Anton"]},fontSize:{"label-lg":["14px",{lineHeight:"20px",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg-mobile":["26px",{lineHeight:"32px",letterSpacing:"0.03em",fontWeight:"400"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"700"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"0.03em",fontWeight:"400"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["22px",{lineHeight:"28px",fontWeight:"700"}],"display-hero-mobile":["38px",{lineHeight:"44px",letterSpacing:"0.02em",fontWeight:"400"}],"display-hero":["56px",{lineHeight:"64px",letterSpacing:"0.02em",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest z-50 flex flex-col justify-between p-5 shadow-[0_1px_8px_rgba(20,27,43,0.04)]"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-2 py-1"><img alt="Budget App Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAwa44FpXwVEa9tq1oSZaippc-RlTB7xD3df4lnw8wQJ8uSCVeI_qs3dRFE7tnk28Lf35MPeAnAHlRv65tUjSfUEFukH0xFFiwkfeIrKyplGidiG5htJGy9IMRadJG0ZWuEraLLxxRB_THadEJ_weaysN-lArG19k0dQ7LBjc1sUaJMuf4JaGVijqh7OUUKT-vWFYihwQ_7HsjBpZdlON5XJgWk0o8LLiuup14gOLFbLQ"/><div class="flex flex-col"><span class="font-headline-md text-headline-md tracking-tight text-on-surface uppercase leading-none">Budget</span><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Wealth &amp; Lending</span></div></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-[0_4px_14px_rgba(255,107,0,0.35)]"><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#"><span class="material-symbols-outlined text-xl">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="customers" href="#"><span class="material-symbols-outlined text-xl">group</span><span>Customers</span></a><a aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all bg-primary-container text-on-primary-container font-semibold shadow-[0_4px_14px_rgba(255,107,0,0.35)]" data-path="loans" href="#"><span class="material-symbols-outlined text-xl">payments</span><span>Loans</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="payments" href="#"><span class="material-symbols-outlined text-xl">account_balance_wallet</span><span>Payments</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="reports" href="#"><span class="material-symbols-outlined text-xl">bar_chart</span><span>Reports</span></a></nav></div><div class="flex flex-col gap-4 pt-4 bg-surface-container-lowest"><div class="flex items-center justify-between px-2"><div class="inline-flex items-center p-0.5 rounded-full bg-surface-container-low"><button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-on-surface shadow-sm" type="button">EN</button><button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" type="button">AZ</button></div><button aria-label="Toggle dark mode" class="p-1.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">dark_mode</span></button></div><div class="flex items-center gap-3 p-2 rounded-xl bg-surface-container-low"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiKGbZievdWIRhKeFoMZVUp2iaOTVzq188V42VzSEi9KrbQLXgmXmnA5Ne8eSy47vtaeoKrYBJSvdaGSK21j0B-lsEksuPaEIcbwgoPaxXs-im4B69FwmCu_pQGcFaq9Gq-5tMOTcYS4E-17Fmnp7qBJlWWOqS4QY7-XkBGZ2dlVcMdskyxuSCnXmCvYvYugN8WS9b2hSZrzwZZl84oaxJwCTJF8DbOVOoMyKYzceh"/><div class="flex flex-col min-w-0 flex-1"><span class="font-label-md text-label-md text-on-surface truncate">Rashad Aliyev</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Portfolio Manager</span></div><button aria-label="Profile settings" class="text-on-surface-variant hover:text-on-surface" type="button"><span class="material-symbols-outlined text-lg">more_vert</span></button></div></div></aside><div class="pl-[240px]"><header class="fixed top-0 left-[240px] right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(20,27,43,0.04)] z-40 flex items-center justify-between px-8"><div class="flex items-center gap-4"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-lg pointer-events-none">search</span><input class="w-80 h-10 pl-9 pr-14 rounded-xl bg-surface-container-lowest text-on-surface font-body-sm text-body-sm placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary-container shadow-[0_1px_4px_rgba(20,27,43,0.04)]" placeholder="Search loan, customer, transaction..." type="text"/><kbd class="absolute right-2.5 px-1.5 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">⌘K</kbd></div></div><div class="flex items-center gap-3"><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span><span>AZN ₼</span></div><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm"><span>USD $</span></div><button aria-label="Notifications" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span></button><button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-container text-on-secondary-container font-label-lg text-label-lg shadow-[0_4px_14px_rgba(255,107,0,0.35)] hover:shadow-[0_6px_20px_rgba(255,107,0,0.45)] transition-all" type="button"><span class="material-symbols-outlined text-base">add</span><span>New Loan</span></button></div></header><main class="w-full pt-16 bg-surface px-8 py-8 min-h-screen"><div class="flex flex-col w-full gap-6">
+<!-- Header Section with Title, Subtitle, and Primary CTA -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex flex-col">
+<h1 class="font-headline-lg text-headline-lg uppercase text-on-surface tracking-wider">Loans</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage and track your loan portfolio</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all" type="button">
+<span class="material-symbols-outlined text-lg">file_download</span>
+<span>Export CSV</span>
+</button>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-container text-on-secondary-container font-label-lg text-label-lg shadow-[0_4px_14px_rgba(255,107,0,0.35)] hover:shadow-[0_6px_20px_rgba(255,107,0,0.45)] hover:bg-[#e05e00] transition-all" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>New Loan</span>
+</button>
+</div>
+</div>
+<!-- Summary Strip: 4 High-Precision Stat Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Stat 1: Active Total -->
+<div class="flex flex-col justify-between p-5 rounded-xl bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(20,27,43,0.04)] relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Active Total</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold tracking-wider">AZN ₼</span>
+</div>
+<div class="mt-3">
+<div class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight" style="font-variant-numeric: tabular-nums;">₼ 68,400</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Across 24 active borrowers</span>
+</p>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-4 overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 78%;"></div>
+</div>
+</div>
+<!-- Stat 2: Due This Month -->
+<div class="flex flex-col justify-between p-5 rounded-xl bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(20,27,43,0.04)]">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Due This Month</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-bold">OCT</span>
+</div>
+<div class="mt-3">
+<div class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight" style="font-variant-numeric: tabular-nums;">₼ 12,600</div>
+<div class="flex items-center gap-2 mt-1 font-body-sm text-body-sm">
+<span class="inline-flex items-center gap-1 text-[#065F46] font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-[#059669]"></span>8 paid
+          </span>
+<span class="text-on-surface-variant">·</span>
+<span class="inline-flex items-center gap-1 text-[#1E40AF] font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>4 pending
+          </span>
+</div>
+</div>
+<div class="flex gap-1 w-full mt-4">
+<div class="bg-[#059669] h-1.5 rounded-full" style="width: 66%;"></div>
+<div class="bg-[#2563EB] h-1.5 rounded-full" style="width: 34%;"></div>
+</div>
+</div>
+<!-- Stat 3: Delayed Count (Urgent State) -->
+<div class="flex flex-col justify-between p-5 rounded-xl bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(20,27,43,0.04)]">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Delayed Count</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FEF2F2] text-error font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span>Requires Action</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md font-bold text-error tracking-tight">3 Delayed</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">· ₼ 1,450 past due</span>
+</div>
+<p class="font-body-sm text-body-sm text-error mt-1 flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+<span>Average overdue: 4.6 days</span>
+</p>
+</div>
+<div class="w-full bg-[#FEE2E2] h-1.5 rounded-full mt-4 overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 12.5%;"></div>
+</div>
+</div>
+<!-- Stat 4: Average Yield -->
+<div class="flex flex-col justify-between p-5 rounded-xl bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(20,27,43,0.04)]">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Average Yield</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#065F46] font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+<span>+2.4%</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight" style="font-variant-numeric: tabular-nums;">18.5%</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Annual markup return (IRR)</p>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-4 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 74%;"></div>
+</div>
+</div>
+</div>
+<!-- Filter Bar Card -->
+<div class="flex flex-col gap-3 p-4 rounded-xl bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(20,27,43,0.04)]">
+<!-- Top Filter Controls in a Single Fluid Row -->
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+<!-- Search Input -->
+<div class="relative flex-1 min-w-[280px]">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg pointer-events-none">search</span>
+<input class="w-full h-11 pl-10 pr-4 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm placeholder:text-on-surface-variant/70 focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary-container transition-all" id="loanSearchInput" placeholder="Search by loan ID or customer..." type="text"/>
+</div>
+<!-- Segmented Status Control -->
+<div class="inline-flex p-1 rounded-xl bg-surface-container-low overflow-x-auto">
+<button class="filter-status-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm bg-surface-container-lowest text-on-surface shadow-sm font-semibold transition-all" type="button">
+          All (28)
+        </button>
+<button class="filter-status-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all" type="button">
+          Active (24)
+        </button>
+<button class="filter-status-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm text-error hover:bg-[#FEE2E2]/50 transition-all font-semibold flex items-center gap-1" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+          Delayed (3)
+        </button>
+<button class="filter-status-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all" type="button">
+          Completed (4)
+        </button>
+</div>
+<!-- Secondary Filters & Sort Dropdowns -->
+<div class="flex items-center gap-2 overflow-x-auto">
+<div class="relative">
+<select class="appearance-none h-11 pl-3.5 pr-8 rounded-xl bg-surface-container-low text-on-surface font-label-sm text-label-sm focus:outline-none focus:ring-2 focus:ring-primary-container cursor-pointer">
+<option>All Customers</option>
+<option>Elvin Mammadov</option>
+<option>Leyla Aliyeva</option>
+<option>Murad Hasanov</option>
+<option>Nigar Ismayilova</option>
+<option>Rauf Babayev</option>
+<option>Farhad Taghiyev</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-base pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+<select class="appearance-none h-11 pl-3.5 pr-8 rounded-xl bg-surface-container-low text-on-surface font-label-sm text-label-sm focus:outline-none focus:ring-2 focus:ring-primary-container cursor-pointer">
+<option selected="">2024</option>
+<option>2023</option>
+<option>2022</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-base pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+<select class="appearance-none h-11 pl-3.5 pr-8 rounded-xl bg-surface-container-low text-on-surface font-label-sm text-label-sm focus:outline-none focus:ring-2 focus:ring-primary-container cursor-pointer">
+<option selected="">Sort: Next payment date</option>
+<option>Sort: Principal (High to Low)</option>
+<option>Sort: Principal (Low to High)</option>
+<option>Sort: Overdue duration</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-base pointer-events-none">sort</span>
+</div>
+</div>
+</div>
+<!-- Active Filter Removable Chips -->
+<div class="flex items-center flex-wrap gap-2 pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Filters:</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">
+<span>Status: All</span>
+<button class="hover:text-primary transition-colors flex items-center" type="button">
+<span class="material-symbols-outlined text-xs">close</span>
+</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">
+<span>Year: 2024</span>
+<button class="hover:text-primary transition-colors flex items-center" type="button">
+<span class="material-symbols-outlined text-xs">close</span>
+</button>
+</span>
+<button class="ml-auto font-label-sm text-label-sm text-primary hover:underline flex items-center gap-1" id="toggleEmptyDemo" type="button">
+<span class="material-symbols-outlined text-sm">visibility</span>
+<span>Simulate Empty State</span>
+</button>
+</div>
+</div>
+<!-- Loans Table Card -->
+<div class="w-full rounded-xl bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(20,27,43,0.04)] overflow-hidden flex flex-col">
+<!-- Table Wrapper -->
+<div class="overflow-x-auto w-full" id="tableContainer">
+<table class="w-full text-left border-collapse min-w-[980px]">
+<thead>
+<tr class="bg-surface-container-low/70 text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider select-none">
+<th class="py-3 px-5 font-semibold">Loan ID</th>
+<th class="py-3 px-4 font-semibold">Customer</th>
+<th class="py-3 px-4 font-semibold text-right">Principal</th>
+<th class="py-3 px-4 font-semibold text-right">Monthly</th>
+<th class="py-3 px-4 font-semibold text-center w-36">Installments</th>
+<th class="py-3 px-4 font-semibold text-right">Remaining</th>
+<th class="py-3 px-4 font-semibold">Next Payment</th>
+<th class="py-3 px-4 font-semibold">Status</th>
+<th class="py-3 px-4 font-semibold text-center">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container text-on-surface font-body-sm text-body-sm">
+<!-- Row 1: Delayed Urgent (Elvin Mammadov) -->
+<tr class="group hover:bg-[#FEF2F2]/40 transition-colors cursor-pointer border-l-4 border-[#BA1A1A] bg-[#FEF2F2]/20">
+<td class="py-3.5 px-5 font-mono text-on-surface font-medium whitespace-nowrap">
+<span class="bg-surface-container px-2 py-0.5 rounded text-xs font-semibold text-on-surface">#L-2024-017</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#BA1A1A]/15 text-[#BA1A1A] flex items-center justify-center font-bold text-xs">EM</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Elvin Mammadov</span>
+<span class="text-xs text-on-surface-variant">elvin.m@finhold.az</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right font-semibold text-on-surface whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 6,000
+            </td>
+<td class="py-3.5 px-4 text-right text-on-surface-variant whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 500
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<div class="flex flex-col items-center gap-1">
+<div class="w-24 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 58%;"></div>
+</div>
+<span class="text-xs text-on-surface-variant font-medium">7 / 12 mos</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right font-bold text-error whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 2,500
+            </td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-error font-semibold">Oct 08, 2024</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-bold text-error">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                  4 days late
+                </span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FEF2F2] text-error font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                Delayed
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Active / Due Soon (Leyla Aliyeva) -->
+<tr class="group hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="py-3.5 px-5 font-mono text-on-surface font-medium whitespace-nowrap">
+<span class="bg-surface-container px-2 py-0.5 rounded text-xs font-semibold text-on-surface">#L-2024-023</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">LA</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Leyla Aliyeva</span>
+<span class="text-xs text-on-surface-variant">leyla.a@bakuin.com</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right font-semibold text-on-surface whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 12,000
+            </td>
+<td class="py-3.5 px-4 text-right text-on-surface-variant whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 1,000
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<div class="flex flex-col items-center gap-1">
+<div class="w-24 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 83%;"></div>
+</div>
+<span class="text-xs text-on-surface-variant font-medium">10 / 12 mos</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right font-semibold text-on-surface whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 2,000
+            </td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium">Oct 14, 2024</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-bold text-[#1E40AF]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>
+                  in 2 days
+                </span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EFF6FF] text-[#1E40AF] font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>
+                Due Soon
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Active On-Time (Murad Hasanov) -->
+<tr class="group hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="py-3.5 px-5 font-mono text-on-surface font-medium whitespace-nowrap">
+<span class="bg-surface-container px-2 py-0.5 rounded text-xs font-semibold text-on-surface">#L-2024-031</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold text-xs">MH</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Murad Hasanov</span>
+<span class="text-xs text-on-surface-variant">m.hasanov@caspiangroup.az</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right font-semibold text-on-surface whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 15,000
+            </td>
+<td class="py-3.5 px-4 text-right text-on-surface-variant whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 833
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<div class="flex flex-col items-center gap-1">
+<div class="w-24 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-[#059669] h-full rounded-full" style="width: 25%;"></div>
+</div>
+<span class="text-xs text-on-surface-variant font-medium">3 / 18 mos</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right font-semibold text-on-surface whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 12,501
+            </td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium">Oct 28, 2024</span>
+<span class="text-[11px] text-on-surface-variant">in 16 days</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ECFDF5] text-[#065F46] font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-[#059669]"></span>
+                Active
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Delayed Urgent (Nigar Ismayilova) -->
+<tr class="group hover:bg-[#FEF2F2]/40 transition-colors cursor-pointer border-l-4 border-[#BA1A1A] bg-[#FEF2F2]/20">
+<td class="py-3.5 px-5 font-mono text-on-surface font-medium whitespace-nowrap">
+<span class="bg-surface-container px-2 py-0.5 rounded text-xs font-semibold text-on-surface">#L-2024-009</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#BA1A1A]/15 text-[#BA1A1A] flex items-center justify-center font-bold text-xs">NI</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Nigar Ismayilova</span>
+<span class="text-xs text-on-surface-variant">n.ismayilova@express.az</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right font-semibold text-on-surface whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 4,500
+            </td>
+<td class="py-3.5 px-4 text-right text-on-surface-variant whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 450
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<div class="flex flex-col items-center gap-1">
+<div class="w-24 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 70%;"></div>
+</div>
+<span class="text-xs text-on-surface-variant font-medium">7 / 10 mos</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right font-bold text-error whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 1,350
+            </td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-error font-semibold">Oct 05, 2024</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-bold text-error">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                  7 days late
+                </span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FEF2F2] text-error font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                Delayed
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 5: Active On-Time (Rauf Babayev) -->
+<tr class="group hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="py-3.5 px-5 font-mono text-on-surface font-medium whitespace-nowrap">
+<span class="bg-surface-container px-2 py-0.5 rounded text-xs font-semibold text-on-surface">#L-2024-042</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center font-bold text-xs">RB</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Rauf Babayev</span>
+<span class="text-xs text-on-surface-variant">rauf.babayev@global.az</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right font-semibold text-on-surface whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 20,000
+            </td>
+<td class="py-3.5 px-4 text-right text-on-surface-variant whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 1,666
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<div class="flex flex-col items-center gap-1">
+<div class="w-24 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-[#059669] h-full rounded-full" style="width: 33%;"></div>
+</div>
+<span class="text-xs text-on-surface-variant font-medium">4 / 12 mos</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right font-semibold text-on-surface whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 13,336
+            </td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium">Nov 02, 2024</span>
+<span class="text-[11px] text-on-surface-variant">in 21 days</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ECFDF5] text-[#065F46] font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-[#059669]"></span>
+                Active
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 6: Delayed Urgent (Farhad Taghiyev) -->
+<tr class="group hover:bg-[#FEF2F2]/40 transition-colors cursor-pointer border-l-4 border-[#BA1A1A] bg-[#FEF2F2]/20">
+<td class="py-3.5 px-5 font-mono text-on-surface font-medium whitespace-nowrap">
+<span class="bg-surface-container px-2 py-0.5 rounded text-xs font-semibold text-on-surface">#L-2024-004</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#BA1A1A]/15 text-[#BA1A1A] flex items-center justify-center font-bold text-xs">FT</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Farhad Taghiyev</span>
+<span class="text-xs text-on-surface-variant">farhad.t@intech.az</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right font-semibold text-on-surface whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 3,000
+            </td>
+<td class="py-3.5 px-4 text-right text-on-surface-variant whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 500
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<div class="flex flex-col items-center gap-1">
+<div class="w-24 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 83%;"></div>
+</div>
+<span class="text-xs text-on-surface-variant font-medium">5 / 6 mos</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right font-bold text-error whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 500
+            </td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-error font-semibold">Oct 09, 2024</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-bold text-error">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                  3 days late
+                </span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FEF2F2] text-error font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                Delayed
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 7: Completed (Samira Gasimova) -->
+<tr class="group hover:bg-surface-container-low transition-colors cursor-pointer opacity-85">
+<td class="py-3.5 px-5 font-mono text-on-surface-variant font-medium whitespace-nowrap">
+<span class="bg-surface-container-low px-2 py-0.5 rounded text-xs font-semibold text-on-surface-variant">#L-2023-088</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-bold text-xs">SG</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary transition-colors">Samira Gasimova</span>
+<span class="text-xs text-on-surface-variant/70">samira.q@bakucity.az</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right font-medium text-on-surface-variant whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 8,000
+            </td>
+<td class="py-3.5 px-4 text-right text-on-surface-variant/70 whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 667
+            </td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<div class="flex flex-col items-center gap-1">
+<div class="w-24 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 100%;"></div>
+</div>
+<span class="text-xs text-secondary font-medium">12 / 12 mos</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right font-medium text-on-surface-variant whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              ₼ 0
+            </td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-on-surface-variant">Closed</span>
+<span class="text-[11px] text-[#065F46] font-medium">Fully settled</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant"></span>
+                Completed
+              </span>
+</td>
+<td class="py-3.5 px-4 text-center whitespace-nowrap">
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Empty State Container (Hidden by default, toggled via JavaScript or empty filter matches) -->
+<div class="hidden flex-col items-center justify-center py-16 px-4 text-center" id="emptyStateContainer">
+<div class="w-16 h-16 rounded-2xl bg-surface-container flex items-center justify-center text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-3xl">search_off</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">No loans match these filters</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-1 mb-6">
+        We couldn't find any loans matching your current search parameters. Try expanding your filter criteria or search by another borrower name.
+      </p>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-label-lg text-label-lg transition-colors" id="resetFiltersBtn" type="button">
+<span class="material-symbols-outlined text-base">filter_alt_off</span>
+<span>Clear all filters</span>
+</button>
+</div>
+<!-- Table Footer with Summary and Pagination Controls -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 py-4 bg-surface-container-low/50">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+        Showing <span class="font-semibold text-on-surface">1–7</span> of <span class="font-semibold text-on-surface">28</span> loans
+      </div>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm disabled:opacity-40 flex items-center gap-1" disabled="" type="button">
+<span class="material-symbols-outlined text-base">chevron_left</span>
+<span>Previous</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary-container text-on-secondary-container font-label-sm text-label-sm font-bold flex items-center justify-center shadow-sm" type="button">1</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm flex items-center justify-center" type="button">2</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm flex items-center justify-center" type="button">3</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm flex items-center justify-center" type="button">4</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm flex items-center gap-1" type="button">
+<span>Next</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const tableContainer = document.getElementById('tableContainer');
+    const emptyState = document.getElementById('emptyStateContainer');
+    const toggleEmptyBtn = document.getElementById('toggleEmptyDemo');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const searchInput = document.getElementById('loanSearchInput');
+    const statusButtons = document.querySelectorAll('.filter-status-btn');
+
+    let isEmptyMode = false;
+
+    function setEmptyView(showEmpty) {
+      isEmptyMode = showEmpty;
+      if (showEmpty) {
+        tableContainer.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('flex');
+        toggleEmptyBtn.innerHTML = '<span class="material-symbols-outlined text-sm">visibility_off</span><span>Show Active Table</span>';
+      } else {
+        tableContainer.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+        toggleEmptyBtn.innerHTML = '<span class="material-symbols-outlined text-sm">visibility</span><span>Simulate Empty State</span>';
+        if (searchInput) searchInput.value = '';
+      }
+    }
+
+    if (toggleEmptyBtn) {
+      toggleEmptyBtn.addEventListener('click', function() {
+        setEmptyView(!isEmptyMode);
+      });
+    }
+
+    if (resetFiltersBtn) {
+      resetFiltersBtn.addEventListener('click', function() {
+        setEmptyView(false);
+      });
+    }
+
+    // Segmented tab active switching
+    statusButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        statusButtons.forEach(btn => {
+          btn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-semibold');
+          btn.classList.add('text-on-surface-variant');
+        });
+        button.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-semibold');
+        button.classList.remove('text-on-surface-variant');
+      });
+    });
+
+    // Simple instant filter interaction
+    if (searchInput) {
+      searchInput.addEventListener('input', function(e) {
+        const query = e.target.value.toLowerCase().trim();
+        const rows = tableContainer.querySelectorAll('tbody tr');
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+          const text = row.textContent.toLowerCase();
+          if (text.includes(query)) {
+            row.style.display = '';
+            visibleCount++;
+          } else {
+            row.style.display = 'none';
+          }
+        });
+
+        if (visibleCount === 0 && query !== '') {
+          setEmptyView(true);
+        } else if (visibleCount > 0 && isEmptyMode) {
+          tableContainer.classList.remove('hidden');
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+          isEmptyMode = false;
+        }
+      });
+    }
+  })();
+</script></main></div></body></html>

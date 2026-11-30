@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#ff6b00","tertiary-container":"#d58800","secondary-container":"#894ff7","on-primary-fixed-variant":"#7a3000","surface-bright":"#faf9ff","tertiary-fixed":"#ffddb8","on-secondary-fixed-variant":"#5900c7","surface-variant":"#dce2f9","error":"#ba1a1a","on-error-container":"#93000a","on-secondary-fixed":"#25005a","secondary":"#6f30dc","on-tertiary-container":"#482b00","surface":"#faf9ff","surface-container-highest":"#dce2f9","on-surface-variant":"#5a4136","tertiary":"#855300","on-surface":"#141b2b","inverse-on-surface":"#edf0ff","surface-container":"#e9edff","on-primary-container":"#572000","secondary-fixed":"#eaddff","outline":"#8e7164","on-error":"#ffffff","primary":"#a04100","secondary-fixed-dim":"#d2bcff","on-secondary-container":"#fffbff","surface-container-lowest":"#ffffff","on-secondary":"#ffffff","surface-container-low":"#f1f3ff","outline-variant":"#e2bfb0","inverse-surface":"#293041","on-primary-fixed":"#351000","background":"#faf9ff","on-tertiary-fixed":"#2a1700","error-container":"#ffdad6","on-background":"#141b2b","inverse-primary":"#ffb693","surface-container-high":"#e1e8fe","surface-tint":"#a04100","on-tertiary":"#ffffff","on-tertiary-fixed-variant":"#653e00","tertiary-fixed-dim":"#ffb95f","surface-dim":"#d3d9f0","on-primary":"#ffffff","primary-fixed":"#ffdbcc","primary-fixed-dim":"#ffb693"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin-mobile":"1rem","space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem",margin:"2rem","space-sm":"0.5rem","gutter-mobile":"1rem","space-xl":"2.5rem",gutter:"1.5rem"},fontFamily:{"label-lg":["Outfit"],"body-lg":["Outfit"],"label-md":["Outfit"],"headline-sm":["Outfit"],"headline-lg-mobile":["Anton"],"label-sm":["Outfit"],"headline-lg":["Anton"],"body-md":["Outfit"],"body-sm":["Outfit"],"headline-md":["Outfit"],"display-hero-mobile":["Anton"],"display-hero":["Anton"]},fontSize:{"label-lg":["14px",{lineHeight:"20px",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg-mobile":["26px",{lineHeight:"32px",letterSpacing:"0.03em",fontWeight:"400"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"700"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"0.03em",fontWeight:"400"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["22px",{lineHeight:"28px",fontWeight:"700"}],"display-hero-mobile":["38px",{lineHeight:"44px",letterSpacing:"0.02em",fontWeight:"400"}],"display-hero":["56px",{lineHeight:"64px",letterSpacing:"0.02em",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest z-50 flex flex-col justify-between p-5 shadow-[0_1px_8px_rgba(20,27,43,0.04)]"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-2 py-1"><img alt="Budget App Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAwa44FpXwVEa9tq1oSZaippc-RlTB7xD3df4lnw8wQJ8uSCVeI_qs3dRFE7tnk28Lf35MPeAnAHlRv65tUjSfUEFukH0xFFiwkfeIrKyplGidiG5htJGy9IMRadJG0ZWuEraLLxxRB_THadEJ_weaysN-lArG19k0dQ7LBjc1sUaJMuf4JaGVijqh7OUUKT-vWFYihwQ_7HsjBpZdlON5XJgWk0o8LLiuup14gOLFbLQ"/><div class="flex flex-col"><span class="font-headline-md text-headline-md tracking-tight text-on-surface uppercase leading-none">Budget</span><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Wealth &amp; Lending</span></div></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-[0_4px_14px_rgba(255,107,0,0.35)]"><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#"><span class="material-symbols-outlined text-xl">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="customers" href="#"><span class="material-symbols-outlined text-xl">group</span><span>Customers</span></a><a aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all bg-primary-container text-on-primary-container font-semibold shadow-[0_4px_14px_rgba(255,107,0,0.35)]" data-path="loans" href="#"><span class="material-symbols-outlined text-xl">payments</span><span>Loans</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="payments" href="#"><span class="material-symbols-outlined text-xl">account_balance_wallet</span><span>Payments</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="reports" href="#"><span class="material-symbols-outlined text-xl">bar_chart</span><span>Reports</span></a></nav></div><div class="flex flex-col gap-4 pt-4 bg-surface-container-lowest"><div class="flex items-center justify-between px-2"><div class="inline-flex items-center p-0.5 rounded-full bg-surface-container-low"><button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-on-surface shadow-sm" type="button">EN</button><button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" type="button">AZ</button></div><button aria-label="Toggle dark mode" class="p-1.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">dark_mode</span></button></div><div class="flex items-center gap-3 p-2 rounded-xl bg-surface-container-low"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiKGbZievdWIRhKeFoMZVUp2iaOTVzq188V42VzSEi9KrbQLXgmXmnA5Ne8eSy47vtaeoKrYBJSvdaGSK21j0B-lsEksuPaEIcbwgoPaxXs-im4B69FwmCu_pQGcFaq9Gq-5tMOTcYS4E-17Fmnp7qBJlWWOqS4QY7-XkBGZ2dlVcMdskyxuSCnXmCvYvYugN8WS9b2hSZrzwZZl84oaxJwCTJF8DbOVOoMyKYzceh"/><div class="flex flex-col min-w-0 flex-1"><span class="font-label-md text-label-md text-on-surface truncate">Rashad Aliyev</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Portfolio Manager</span></div><button aria-label="Profile settings" class="text-on-surface-variant hover:text-on-surface" type="button"><span class="material-symbols-outlined text-lg">more_vert</span></button></div></div></aside><div class="pl-[240px]"><header class="fixed top-0 left-[240px] right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(20,27,43,0.04)] z-40 flex items-center justify-between px-8"><div class="flex items-center gap-4"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-lg pointer-events-none">search</span><input class="w-80 h-10 pl-9 pr-14 rounded-xl bg-surface-container-lowest text-on-surface font-body-sm text-body-sm placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary-container shadow-[0_1px_4px_rgba(20,27,43,0.04)]" placeholder="Search loan, customer, transaction..." type="text"/><kbd class="absolute right-2.5 px-1.5 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">⌘K</kbd></div></div><div class="flex items-center gap-3"><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span><span>AZN ₼</span></div><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm"><span>USD $</span></div><button aria-label="Notifications" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span></button><button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-container text-on-secondary-container font-label-lg text-label-lg shadow-[0_4px_14px_rgba(255,107,0,0.35)] hover:shadow-[0_6px_20px_rgba(255,107,0,0.45)] transition-all" type="button"><span class="material-symbols-outlined text-base">add</span><span>New Loan</span></button></div></header><main class="w-full pt-16 bg-surface px-8 py-8 min-h-screen"><div class="flex flex-col w-full gap-6">
+<!-- Top Navigation & Loan Summary Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface-container-lowest p-5 rounded-xl shadow-sm">
+<div class="flex flex-col gap-2">
+<!-- Breadcrumbs & Status Tag -->
+<div class="flex items-center gap-3 flex-wrap">
+<a class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors font-body-sm text-body-sm group" href="#">
+<span class="material-symbols-outlined text-sm group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+<span>Loans</span>
+</a>
+<span class="text-outline-variant font-body-sm">/</span>
+<span class="font-mono text-body-sm font-semibold tracking-wider text-on-surface bg-surface-container-low px-2 py-0.5 rounded">#L-2024-017</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Active · On track
+        </span>
+</div>
+<!-- Customer Detail & Identifier -->
+<div class="flex items-center gap-3 flex-wrap pt-0.5">
+<h1 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span>Elvin Mammadov</span>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl align-middle">open_in_new</span>
+</a>
+</h1>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">verified</span>
+          Verified Borrower
+        </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm">
+          AZN ₼
+        </span>
+</div>
+</div>
+<!-- Actions Group -->
+<div class="flex items-center gap-2.5 relative">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container text-on-secondary-container font-label-lg text-label-lg shadow-[0_4px_14px_rgba(255,107,0,0.35)] hover:shadow-[0_6px_20px_rgba(255,107,0,0.45)] hover:bg-[#e05e00] transition-all" id="openPaymentModal" type="button">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+<span>Record Payment</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" type="button">
+<span class="material-symbols-outlined text-lg text-error">picture_as_pdf</span>
+<span>Download PDF</span>
+</button>
+<!-- Dropdown container -->
+<div class="relative">
+<button aria-label="More actions" class="p-2.5 rounded-xl bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" id="moreOptionsBtn" type="button">
+<span class="material-symbols-outlined text-xl">more_horiz</span>
+</button>
+<!-- Dropdown menu -->
+<div class="hidden absolute right-0 mt-2 w-48 bg-surface-container-lowest rounded-xl shadow-xl py-1.5 z-20" id="moreDropdown">
+<button class="w-full text-left px-4 py-2 font-body-sm text-body-sm text-on-surface hover:bg-surface-container flex items-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-lg text-on-surface-variant">edit</span>
+<span>Edit Loan</span>
+</button>
+<button class="w-full text-left px-4 py-2 font-body-sm text-body-sm text-on-surface hover:bg-surface-container flex items-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-lg text-emerald-600">check_circle</span>
+<span>Mark Completed</span>
+</button>
+<div class="h-px bg-surface-container my-1"></div>
+<button class="w-full text-left px-4 py-2 font-body-sm text-body-sm text-error hover:bg-error-container/40 flex items-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-lg text-error">delete</span>
+<span>Delete Loan</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Hero Analytics Card -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<!-- Left Section: Remaining Balance & Progress -->
+<div class="lg:col-span-5 flex flex-col justify-between pr-0 lg:pr-6 lg:border-r border-surface-container">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Outstanding Balance</span>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">70% Repaid</span>
+</div>
+<div class="flex items-baseline gap-3 mt-1">
+<span class="font-display-hero text-display-hero tracking-tight text-on-surface">₼ 1,800</span>
+<span class="font-body-lg text-body-lg text-on-surface-variant">of ₼ 6,000 Total</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-5">
+<!-- Visual Progress Bar -->
+<div class="w-full h-3 bg-surface-container-low rounded-full overflow-hidden flex">
+<div class="h-full bg-primary-container rounded-full transition-all duration-700" style="width: 70%"></div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>₼ 4,200 of ₼ 6,000 paid</span>
+<span class="font-label-md text-label-md text-on-surface">7 of 12 months</span>
+</div>
+</div>
+</div>
+<!-- Right Section: 4 Stat Fact Blocks -->
+<div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-4">
+<div class="flex flex-col justify-between p-3.5 rounded-xl bg-surface-container-low">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Principal</span>
+<div>
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">₼ 5,000</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Disbursed cash</p>
+</div>
+</div>
+<div class="flex flex-col justify-between p-3.5 rounded-xl bg-surface-container-low">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Monthly Due</span>
+<div>
+<span class="font-headline-md text-headline-md text-primary tabular-nums">₼ 500</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Due 14th monthly</p>
+</div>
+</div>
+<div class="flex flex-col justify-between p-3.5 rounded-xl bg-surface-container-low">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Revenue (Profit)</span>
+<div>
+<span class="font-headline-md text-headline-md text-emerald-700 tabular-nums">+₼ 1,000</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">20% markup</p>
+</div>
+</div>
+<div class="flex flex-col justify-between p-3.5 rounded-xl bg-surface-container-low">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Start Date</span>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">Mar 14, 2024</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Matures Feb 2025</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Split Layout (70% Schedule / 30% Sidebar) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Payment Schedule Ledger (approx 70%) -->
+<div class="lg:col-span-8 flex flex-col gap-4 bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Amortization Schedule</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface font-label-sm text-label-sm">12 Installments</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Next Due in 2 days</span>
+</div>
+</div>
+<!-- Schedule Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-3.5 rounded-l-lg">#</th>
+<th class="py-3 px-3.5">Due Date</th>
+<th class="py-3 px-3.5">Scheduled</th>
+<th class="py-3 px-3.5">Paid On</th>
+<th class="py-3 px-3.5">Actual Paid</th>
+<th class="py-3 px-3.5 rounded-r-lg text-right">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm divide-y divide-surface-container">
+<!-- Month 1 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-3.5 font-label-md text-label-md text-on-surface">01</td>
+<td class="py-3 px-3.5 text-on-surface tabular-nums">Apr 14, 2024</td>
+<td class="py-3 px-3.5 font-semibold text-on-surface tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5 text-on-surface-variant tabular-nums">Apr 13, 2024</td>
+<td class="py-3 px-3.5 text-on-surface tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Paid on time
+                </span>
+</td>
+</tr>
+<!-- Month 2 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-3.5 font-label-md text-label-md text-on-surface">02</td>
+<td class="py-3 px-3.5 text-on-surface tabular-nums">May 14, 2024</td>
+<td class="py-3 px-3.5 font-semibold text-on-surface tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5 text-on-surface-variant tabular-nums">May 14, 2024</td>
+<td class="py-3 px-3.5 text-on-surface tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Paid on time
+                </span>
+</td>
+</tr>
+<!-- Month 3 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-3.5 font-label-md text-label-md text-on-surface">03</td>
+<td class="py-3 px-3.5 text-on-surface tabular-nums">Jun 14, 2024</td>
+<td class="py-3 px-3.5 font-semibold text-on-surface tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5 text-on-surface-variant tabular-nums">Jun 12, 2024</td>
+<td class="py-3 px-3.5 text-on-surface tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Paid on time
+                </span>
+</td>
+</tr>
+<!-- Month 4 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-3.5 font-label-md text-label-md text-on-surface">04</td>
+<td class="py-3 px-3.5 text-on-surface tabular-nums">Jul 14, 2024</td>
+<td class="py-3 px-3.5 font-semibold text-on-surface tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5 text-on-surface-variant tabular-nums">Jul 14, 2024</td>
+<td class="py-3 px-3.5 text-on-surface tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Paid on time
+                </span>
+</td>
+</tr>
+<!-- Month 5 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-3.5 font-label-md text-label-md text-on-surface">05</td>
+<td class="py-3 px-3.5 text-on-surface tabular-nums">Aug 14, 2024</td>
+<td class="py-3 px-3.5 font-semibold text-on-surface tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5 text-on-surface-variant tabular-nums">Aug 14, 2024</td>
+<td class="py-3 px-3.5 text-on-surface tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Paid on time
+                </span>
+</td>
+</tr>
+<!-- Month 6 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-3.5 font-label-md text-label-md text-on-surface">06</td>
+<td class="py-3 px-3.5 text-on-surface tabular-nums">Sep 14, 2024</td>
+<td class="py-3 px-3.5 font-semibold text-on-surface tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5 text-on-surface-variant tabular-nums">Sep 13, 2024</td>
+<td class="py-3 px-3.5 text-on-surface tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Paid on time
+                </span>
+</td>
+</tr>
+<!-- Month 7 (Paid Late) -->
+<tr class="hover:bg-amber-50/40 transition-colors">
+<td class="py-3 px-3.5 font-label-md text-label-md text-on-surface">07</td>
+<td class="py-3 px-3.5 text-on-surface tabular-nums">Sep 14, 2024</td>
+<td class="py-3 px-3.5 font-semibold text-on-surface tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5 text-amber-900 tabular-nums">Sep 17, 2024</td>
+<td class="py-3 px-3.5 text-on-surface tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>Paid late (+3 days)
+                </span>
+</td>
+</tr>
+<!-- Month 8 (Current Active / Highlighted) -->
+<tr class="bg-blue-50/70 hover:bg-blue-50 transition-colors">
+<td class="py-3 px-3.5 font-label-md text-label-md text-blue-900 font-bold">08</td>
+<td class="py-3 px-3.5 text-blue-950 font-semibold tabular-nums">Oct 14, 2024</td>
+<td class="py-3 px-3.5 font-bold text-blue-950 tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5 text-blue-800 font-label-md text-label-md">—</td>
+<td class="py-3 px-3.5 text-blue-800 font-label-md text-label-md">—</td>
+<td class="py-3 px-3.5 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-600 text-white font-label-sm text-label-sm shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>Next Due · Oct 14
+                </span>
+</td>
+</tr>
+<!-- Month 9 -->
+<tr class="text-on-surface-variant/70 hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-3.5 font-label-md text-label-md">09</td>
+<td class="py-3 px-3.5 tabular-nums">Nov 14, 2024</td>
+<td class="py-3 px-3.5 tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5">—</td>
+<td class="py-3 px-3.5">—</td>
+<td class="py-3 px-3.5 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Upcoming</span>
+</td>
+</tr>
+<!-- Month 10 -->
+<tr class="text-on-surface-variant/70 hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-3.5 font-label-md text-label-md">10</td>
+<td class="py-3 px-3.5 tabular-nums">Dec 14, 2024</td>
+<td class="py-3 px-3.5 tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5">—</td>
+<td class="py-3 px-3.5">—</td>
+<td class="py-3 px-3.5 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Upcoming</span>
+</td>
+</tr>
+<!-- Month 11 -->
+<tr class="text-on-surface-variant/70 hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-3.5 font-label-md text-label-md">11</td>
+<td class="py-3 px-3.5 tabular-nums">Jan 14, 2025</td>
+<td class="py-3 px-3.5 tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5">—</td>
+<td class="py-3 px-3.5">—</td>
+<td class="py-3 px-3.5 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Upcoming</span>
+</td>
+</tr>
+<!-- Month 12 -->
+<tr class="text-on-surface-variant/70 hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-3.5 font-label-md text-label-md">12</td>
+<td class="py-3 px-3.5 tabular-nums">Feb 14, 2025</td>
+<td class="py-3 px-3.5 tabular-nums">₼ 500.00</td>
+<td class="py-3 px-3.5">—</td>
+<td class="py-3 px-3.5">—</td>
+<td class="py-3 px-3.5 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Upcoming</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Column: Metadata & Notes (approx 30%) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Loan Information Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Loan Details</h3>
+<span class="material-symbols-outlined text-on-surface-variant text-xl">info</span>
+</div>
+<div class="flex flex-col gap-3 font-body-sm text-body-sm">
+<div class="flex justify-between items-center py-1.5 border-b border-surface-container">
+<span class="text-on-surface-variant">Contract Term</span>
+<span class="font-label-lg text-label-lg text-on-surface">12 Months</span>
+</div>
+<div class="flex justify-between items-center py-1.5 border-b border-surface-container">
+<span class="text-on-surface-variant">Agreed Markup</span>
+<span class="font-label-lg text-label-lg text-emerald-700">20.0% fixed</span>
+</div>
+<div class="flex justify-between items-start py-1.5 border-b border-surface-container">
+<span class="text-on-surface-variant">Primary Channel</span>
+<span class="font-label-md text-label-md text-right text-on-surface max-w-[160px]">Bank transfer (m10 / Kapital Bank)</span>
+</div>
+<div class="flex justify-between items-center py-1.5 border-b border-surface-container">
+<span class="text-on-surface-variant">Agreement Document</span>
+<a class="inline-flex items-center gap-1 text-primary hover:underline font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-sm">attach_file</span>
+<span>Loan_Agreement_L2024017.pdf</span>
+</a>
+</div>
+<div class="flex justify-between items-center py-1.5">
+<span class="text-on-surface-variant">Last Audit Status</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Today, 10:45 AM</span>
+</div>
+</div>
+</div>
+<!-- Collateral & Operating Note Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col gap-3.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-lg">sticky_note_2</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Collateral &amp; Note</h3>
+</div>
+<button class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-primary-container transition-colors" type="button">
+<span class="material-symbols-outlined text-sm">edit</span>
+<span>Edit</span>
+</button>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm leading-relaxed">
+          “Borrower runs tech repair shop in Nizami st. Reliable payer, requested reminder 2 days before due date.”
+        </div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm pt-1">
+<span class="material-symbols-outlined text-sm text-emerald-600">verified_user</span>
+<span>Guaranteed with equipment serial #TX-904-B</span>
+</div>
+</div>
+<!-- Quick Action Promotion Widget -->
+<div class="p-4 rounded-xl bg-gradient-to-br from-primary-container/10 via-surface-container-low to-secondary-container/10 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Auto-reminder ready</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">SMS notification scheduled for Oct 12</span>
+</div>
+<span class="material-symbols-outlined text-primary text-2xl">sms</span>
+</div>
+</div>
+</div>
+<!-- Record Payment Modal Overlay -->
+<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-opacity duration-200" id="paymentModalOverlay">
+<div class="w-full max-w-lg bg-surface-container-lowest rounded-xl shadow-2xl p-6 flex flex-col gap-5 relative animate-in fade-in zoom-in-95">
+<!-- Modal Header -->
+<div class="flex items-center justify-between border-b border-surface-container pb-3">
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Record Payment for #L-2024-017</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Client: <strong class="text-on-surface">Elvin Mammadov</strong></span>
+</div>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" id="closePaymentModal" type="button">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+<!-- Payment Form Fields -->
+<div class="flex flex-col gap-4">
+<!-- Amount Input Field -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Payment Amount (AZN)</label>
+<div class="relative flex items-center">
+<input class="w-full h-12 pl-4 pr-16 rounded-xl bg-surface-container-lowest text-on-surface font-headline-sm text-headline-sm font-semibold tabular-nums border border-outline-variant focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 focus:outline-none transition-all" id="paymentAmountInput" type="text" value="500.00"/>
+<span class="absolute right-4 font-label-lg text-label-lg text-on-surface-variant pointer-events-none">₼ AZN</span>
+</div>
+</div>
+<!-- Date & Method Two-Column -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+<!-- Date Field -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Payment Date</label>
+<div class="relative flex items-center">
+<input class="w-full h-11 pl-3.5 pr-10 rounded-xl bg-surface-container-lowest text-on-surface font-body-sm text-body-sm border border-outline-variant focus:border-primary-container focus:outline-none transition-all" type="text" value="Oct 12, 2024"/>
+<span class="material-symbols-outlined absolute right-3 text-on-surface-variant text-lg pointer-events-none">calendar_today</span>
+</div>
+</div>
+<!-- Payment Method Field -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Payment Channel</label>
+<select class="w-full h-11 px-3 rounded-xl bg-surface-container-lowest text-on-surface font-body-sm text-body-sm border border-outline-variant focus:border-primary-container focus:outline-none transition-all cursor-pointer">
+<option selected="">Kapital Bank Transfer</option>
+<option>m10 Direct Wallet</option>
+<option>Cash in Branch</option>
+<option>ABB Pay</option>
+</select>
+</div>
+</div>
+<!-- Live Impact Preview Box -->
+<div class="p-4 rounded-xl bg-surface-container-low flex items-start gap-3">
+<span class="text-xl leading-none">⚡</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md text-on-surface">Calculated Impact</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              After this payment: <strong class="text-primary font-semibold tabular-nums">₼ 1,300</strong> remaining · <span class="font-medium text-on-surface">4 months left</span>
+</p>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" id="cancelPaymentBtn" type="button">
+          Cancel
+        </button>
+<button class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary-container text-on-secondary-container font-label-lg text-label-lg shadow-[0_4px_14px_rgba(255,107,0,0.35)] hover:shadow-[0_6px_20px_rgba(255,107,0,0.45)] hover:bg-[#e05e00] transition-all" id="confirmPaymentBtn" type="button">
+<span class="material-symbols-outlined text-lg">check</span>
+<span>Confirm Payment</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple micro-interactions for Modal & Dropdowns
+  const moreBtn = document.getElementById('moreOptionsBtn');
+  const moreDropdown = document.getElementById('moreDropdown');
+  const modalOverlay = document.getElementById('paymentModalOverlay');
+  const openModalBtn = document.getElementById('openPaymentModal');
+  const closeModalBtn = document.getElementById('closePaymentModal');
+  const cancelBtn = document.getElementById('cancelPaymentBtn');
+  const confirmBtn = document.getElementById('confirmPaymentBtn');
+
+  // Toggle dropdown
+  moreBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    moreDropdown.classList.toggle('hidden');
+  });
+
+  document.addEventListener('click', () => {
+    if (moreDropdown && !moreDropdown.classList.contains('hidden')) {
+      moreDropdown.classList.add('hidden');
+    }
+  });
+
+  // Modal open/close actions
+  openModalBtn?.addEventListener('click', () => {
+    modalOverlay.classList.remove('hidden');
+  });
+
+  const closeModal = () => {
+    modalOverlay.classList.add('hidden');
+  };
+
+  closeModalBtn?.addEventListener('click', closeModal);
+  cancelBtn?.addEventListener('click', closeModal);
+  confirmBtn?.addEventListener('click', () => {
+    // Mimic immediate successful record
+    closeModal();
+  });
+</script></main></div></body></html>

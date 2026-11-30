@@ -1,0 +1,120 @@
+{% load static i18n %}{% get_current_language as LANG %}
+<!DOCTYPE html>
+<html lang="{{ LANG }}" data-theme="{% if user.is_authenticated %}{{ user.theme }}{% else %}system{% endif %}">
+<head>
+  <title>{% block title %}{% translate "Dashboard" %}{% endblock %} · Budget</title>
+  {% include "_head.html" %}
+  <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+
+  {# ───────── Sidebar (≥ 960px) ───────── #}
+  <aside class="hidden desk:flex fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest z-40 flex-col justify-between p-5 shadow-card">
+    <div class="flex flex-col gap-6">
+      <a href="{% url 'dashboard' %}" class="flex items-center gap-3 px-2 py-1" aria-label="Budget">
+        {% include "components/logo.html" %}
+        <span class="font-headline-md text-headline-md tracking-tight text-on-surface uppercase leading-none">Budget</span>
+      </a>
+      <nav class="flex flex-col gap-1.5" aria-label="{% translate 'Main' %}">
+        {% for item in nav_items %}
+          {% if item.url %}
+            <a href="{{ item.url }}" class="nav-link" {% if item.active %}aria-current="page"{% endif %}>
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">{{ item.icon }}</span><span>{{ item.label }}</span>
+            </a>
+          {% else %}
+            <span class="nav-link opacity-50 cursor-not-allowed" aria-disabled="true">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">{{ item.icon }}</span><span>{{ item.label }}</span>
+            </span>
+          {% endif %}
+        {% endfor %}
+      </nav>
+    </div>
+    <div class="flex flex-col gap-4 pt-4">
+      <div class="flex items-center justify-between px-2">
+        {% include "components/lang_switch.html" %}
+        <button type="button" data-theme-toggle aria-label="{% translate 'Toggle dark mode' %}" class="p-1.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-xl" data-theme-icon aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-3 p-2 rounded-xl bg-surface-container-low">
+        {% include "components/avatar.html" with name=user.display_name image=user.avatar size="sm" %}
+        <a href="{% url 'accounts:settings' %}" class="flex flex-col min-w-0 flex-1" title="{% translate 'Settings' %}">
+          <span class="font-label-md text-label-md text-on-surface truncate">{{ user.display_name }}</span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant truncate">{% translate "Settings" %}</span>
+        </a>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+          <button type="submit" aria-label="{% translate 'Sign out' %}" class="p-1 text-on-surface-variant hover:text-error"><span class="material-symbols-outlined text-lg" aria-hidden="true">logout</span></button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <div class="desk:pl-[240px]">
+    {# ───────── Top bar ───────── #}
+    <header class="fixed top-0 left-0 right-0 desk:left-[240px] h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgb(20_27_43/0.05)] z-30 flex items-center justify-between gap-3 px-4 desk:px-8">
+      <a href="{% url 'dashboard' %}" class="desk:hidden flex items-center gap-2" aria-label="Budget">
+        {% include "components/logo.html" with small=True %}
+      </a>
+      <div class="relative flex items-center flex-1 max-w-md">
+        <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-lg pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" name="q" aria-label="{% translate 'Search customers and loans' %}" placeholder="{% translate 'Search customers and loans…' %}"
+               class="w-full h-10 pl-10 pr-3 rounded-xl bg-surface-container-lowest text-on-surface text-body-sm placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary-container shadow-[0_1px_4px_rgb(20_27_43/0.05)]">
+      </div>
+      <div class="hidden desk:flex items-center gap-3">{% block page_action %}{% endblock %}</div>
+      <div class="desk:hidden flex items-center gap-1">
+        <button type="button" data-theme-toggle aria-label="{% translate 'Toggle dark mode' %}" class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container"><span class="material-symbols-outlined" data-theme-icon aria-hidden="true">dark_mode</span></button>
+      </div>
+    </header>
+
+    <main class="pt-16 pb-24 desk:pb-10">
+      <div class="px-4 desk:px-8 py-6 flex flex-col gap-6 max-w-[1400px]">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+
+  {# ───────── Mobile: floating action + bottom tab bar (< 960px) ───────── #}
+  {% block fab %}{% endblock %}
+  <nav class="desk:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest shadow-[0_-2px_12px_rgb(20_27_43/0.08)] grid grid-cols-5 pb-[env(safe-area-inset-bottom)]" aria-label="{% translate 'Main' %}">
+    {% for item in mobile_tabs %}
+      <a href="{{ item.url|default:'#' }}" {% if item.active %}aria-current="page"{% endif %}
+         class="flex flex-col items-center gap-0.5 py-2 text-on-surface-variant aria-[current=page]:text-primary {% if not item.url %}opacity-50{% endif %}">
+        <span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>
+        <span class="font-label-sm text-label-sm">{{ item.label }}</span>
+      </a>
+    {% endfor %}
+    <div class="relative flex">
+      <button type="button" data-dropdown="more-menu" aria-haspopup="true" class="flex-1 flex flex-col items-center gap-0.5 py-2 {% if more_active %}text-primary{% else %}text-on-surface-variant{% endif %}">
+        <span class="material-symbols-outlined" aria-hidden="true">more_horiz</span>
+        <span class="font-label-sm text-label-sm">{% translate "More" %}</span>
+      </button>
+      <div id="more-menu" data-dropdown-menu class="hidden absolute bottom-full right-2 mb-2 w-52 rounded-xl bg-surface-container-lowest shadow-flyout p-1.5">
+        {% for item in more_items %}
+          <a href="{{ item.url|default:'#' }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface hover:bg-surface-container {% if not item.url %}opacity-50{% endif %}">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">{{ item.icon }}</span>{{ item.label }}
+          </a>
+        {% endfor %}
+        <a href="{% url 'accounts:settings' %}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface hover:bg-surface-container"><span class="material-symbols-outlined text-xl" aria-hidden="true">settings</span>{% translate "Settings" %}</a>
+        <div class="px-3 py-2">{% include "components/lang_switch.html" %}</div>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+          <button type="submit" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-error hover:bg-surface-container"><span class="material-symbols-outlined text-xl" aria-hidden="true">logout</span>{% translate "Sign out" %}</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  {# ───────── Toasts ───────── #}
+  <div class="fixed z-[60] top-20 right-4 left-4 desk:left-auto desk:w-96 flex flex-col gap-2 pointer-events-none" aria-live="polite">
+    {% for message in messages %}{% include "components/toast.html" %}{% endfor %}
+  </div>
+
+  {# ───────── Modal container (htmx swaps <dialog> elements in here) ───────── #}
+  <div id="modal-root"></div>
+  {% block modals %}{% endblock %}
+
+  <script src="{% static 'js/theme.js' %}"></script>
+  <script src="{% static 'js/modal.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

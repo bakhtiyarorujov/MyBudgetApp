@@ -1,0 +1,7 @@
+{% load i18n %}{% get_current_language as LANG %}
+<form action="{% url 'set_language' %}" method="post" class="inline-flex items-center p-0.5 rounded-full bg-surface-container-low">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <button type="submit" name="language" value="en" {% if LANG == "en" %}aria-current="true"{% endif %} class="px-2.5 py-1 rounded-full font-label-sm text-label-sm {% if LANG == 'en' %}bg-surface-container-lowest text-on-surface shadow-sm{% else %}text-on-surface-variant hover:text-on-surface{% endif %}">EN</button>
+  <button type="submit" name="language" value="az" {% if LANG == "az" %}aria-current="true"{% endif %} class="px-2.5 py-1 rounded-full font-label-sm text-label-sm {% if LANG == 'az' %}bg-surface-container-lowest text-on-surface shadow-sm{% else %}text-on-surface-variant hover:text-on-surface{% endif %}">AZ</button>
+</form>

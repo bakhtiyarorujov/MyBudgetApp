@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Dashboard" %}{% endblock %}
+
+{% block page_action %}
+  {% translate "New loan" as new_loan %}
+  {% include "components/button.html" with label=new_loan icon="add" extra='data-modal-open="demo-modal"' %}
+{% endblock %}
+{% block fab %}
+  <button type="button" data-modal-open="demo-modal" aria-label="{% translate 'New loan' %}" class="desk:hidden fixed right-4 bottom-20 z-30 w-14 h-14 rounded-full bg-primary-container text-on-action shadow-glow-lg flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">add</span></button>
+{% endblock %}
+
+{% block content %}
+  <div>
+    <div class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-primary-container" aria-hidden="true"></span>
+      <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">{% translate "Portfolio overview" %}</span>
+    </div>
+    <h1 class="font-headline-md text-headline-md">{% translate "Dashboard" %}</h1>
+  </div>
+
+  <div class="rounded-xl bg-secondary-fixed text-on-surface px-4 py-3 text-body-sm flex items-center gap-2">
+    <span class="material-symbols-outlined text-secondary" aria-hidden="true">info</span>
+    {% translate "Phase 1 preview: the numbers below are sample values to show the look in both themes. Real figures arrive in later phases." %}
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 desk:grid-cols-4 gap-4">
+    {% translate "Total portfolio" as l1 %}{% translate "Remaining balance" as l2 %}{% translate "Due this month" as l3 %}{% translate "Available AZN" as l4 %}
+    {% include "components/stat_card.html" with label=l1 value=sample.portfolio|azn icon="account_balance" %}
+    {% include "components/stat_card.html" with label=l2 value=sample.remaining|azn icon="payments" %}
+    {% include "components/stat_card.html" with label=l3 value=sample.due|azn icon="event_upcoming" progress=67 hint=_("8 of 12 received") %}
+    {% include "components/stat_card.html" with label=l4 value=sample.available|azn icon="savings" accent=True %}
+  </div>
+
+  <div class="grid grid-cols-1 desk:grid-cols-12 gap-6">
+    <section class="card p-6 desk:col-span-7 flex flex-col gap-4">
+      <h2 class="font-headline-sm text-headline-sm">{% translate "Components" %}</h2>
+      <div class="flex flex-wrap gap-2">
+        {% translate "Primary" as b1 %}{% translate "Secondary" as b2 %}{% translate "Ghost" as b3 %}{% translate "Danger" as b4 %}
+        {% include "components/button.html" with label=b1 %}
+        {% include "components/button.html" with label=b2 variant="secondary" %}
+        {% include "components/button.html" with label=b3 variant="ghost" %}
+        {% include "components/button.html" with label=b4 variant="danger" extra='data-modal-open="demo-confirm"' %}
+      </div>
+      <div class="flex flex-wrap gap-2">
+        {% for s in statuses %}{% include "components/status_pill.html" with status=s %}{% endfor %}
+      </div>
+      {% include "components/progress_bar.html" with value=58 label=_("Months paid") detail="7 / 12" %}
+      <div class="flex items-center gap-3">
+        {% include "components/avatar.html" with name="Aysel Mammadova" size="lg" %}
+        {% include "components/avatar.html" with name="Rashad Aliyev" %}
+        {% include "components/avatar.html" with name=user.display_name size="sm" image=user.avatar %}
+        <span class="money text-on-surface font-bold">{{ sample.portfolio|azn }} · {{ 1250.5|azn }} · {{ -300|azn }}</span>
+      </div>
+    </section>
+    <div class="desk:col-span-5">
+      {% include "components/empty_state.html" with icon="request_quote" text=_("No loans yet. Create your first loan.") action_label=_("New loan") action_url="#" %}
+    </div>
+  </div>
+{% endblock %}
+
+{% block modals %}
+  {% include "components/modal.html" with id="demo-modal" title=_("Modal preview") body_template="reports/_demo_modal_body.html" %}
+  {% include "components/confirm_modal.html" with id="demo-confirm" title=_("Delete this?") message=_("This is a preview of the confirm dialog. Nothing is deleted.") action="#" confirm_label=_("Delete") danger=True %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{# name, image (optional), size: sm|md|lg #}
+{% with s=size|default:"md" %}
+{% if image %}
+  <img src="{{ image.url }}" alt="" class="{% if s == 'sm' %}w-8 h-8{% elif s == 'lg' %}w-14 h-14{% else %}w-10 h-10{% endif %} rounded-full object-cover shrink-0">
+{% else %}
+  <span aria-hidden="true" class="{% if s == 'sm' %}w-8 h-8 text-label-sm{% elif s == 'lg' %}w-14 h-14 text-headline-sm{% else %}w-10 h-10 text-label-md{% endif %} rounded-full bg-secondary-fixed text-secondary font-bold flex items-center justify-center shrink-0">{{ name|initials }}</span>
+{% endif %}
+{% endwith %}

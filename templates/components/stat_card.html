@@ -1,0 +1,10 @@
+{# label, value, icon, hint, hero (bool: Anton hero size), accent (bool: orange value) #}
+<div class="card p-5 flex flex-col justify-between gap-3">
+  <div class="flex items-center justify-between">
+    <span class="font-label-md text-label-md text-on-surface-variant">{{ label }}</span>
+    {% if icon %}<span class="material-symbols-outlined text-on-surface-variant/60 text-lg" aria-hidden="true">{{ icon }}</span>{% endif %}
+  </div>
+  <div class="font-headline-lg text-headline-lg-mobile desk:text-headline-lg money uppercase {% if accent %}text-primary-container{% else %}text-on-surface{% endif %}">{{ value }}</div>
+  {% if hint %}<div class="font-body-sm text-body-sm text-on-surface-variant">{{ hint }}</div>{% endif %}
+  {% if progress is not None %}{% include "components/progress_bar.html" with value=progress label="" %}{% endif %}
+</div>

@@ -1,0 +1,63 @@
+{% load static i18n %}{% get_current_language as LANG %}
+<!DOCTYPE html>
+<html lang="{{ LANG }}" data-theme="system">
+<head>
+  <title>{% translate "Sign in" %} · Budget</title>
+  {% include "_head.html" %}
+</head>
+<body class="relative min-h-screen overflow-x-hidden selection:bg-primary-container selection:text-on-action">
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-secondary-fixed/40 blur-3xl"></div>
+    <div class="absolute top-1/4 -right-20 w-80 h-80 rounded-full bg-primary-fixed/40 blur-3xl"></div>
+    <div class="absolute -bottom-24 left-1/3 w-[30rem] h-[30rem] rounded-full bg-surface-container-high/60 blur-3xl"></div>
+  </div>
+
+  <div class="fixed top-4 right-4 desk:top-8 desk:right-8 z-50 flex items-center gap-2">
+    {% include "components/lang_switch.html" %}
+    <button type="button" data-theme-toggle aria-label="{% translate 'Toggle dark mode' %}" class="w-10 h-10 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-all">
+      <span class="material-symbols-outlined text-[20px]" data-theme-icon aria-hidden="true">dark_mode</span>
+    </button>
+  </div>
+
+  <main class="relative z-10 w-full min-h-screen flex items-center justify-center p-4 desk:p-8">
+    <div class="w-full max-w-md rounded-xl bg-surface-container-lowest shadow-modal overflow-hidden">
+      <div class="h-1.5 w-full bg-gradient-to-r from-primary-container via-secondary to-primary-container"></div>
+      <div class="p-6 desk:p-10 flex flex-col gap-6">
+        <div class="flex flex-col items-center text-center gap-2">
+          {% include "components/logo.html" %}
+          <span class="font-headline-sm text-headline-sm tracking-wider uppercase">Budget</span>
+          <h1 class="font-headline-lg text-headline-lg uppercase tracking-wide mt-1">{% translate "Sign in" %}</h1>
+        </div>
+
+        <form method="post" class="flex flex-col gap-4" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ next }}">
+          {% if form.non_field_errors %}
+            <div class="p-3 rounded-xl bg-error-container text-on-error-container text-body-sm" role="alert">{{ form.non_field_errors.0 }}</div>
+          {% endif %}
+          <div>
+            <label for="{{ form.username.id_for_label }}" class="field-label">{{ form.username.label }}</label>
+            {{ form.username }}
+          </div>
+          <div>
+            <label for="{{ form.password.id_for_label }}" class="field-label">{{ form.password.label }}</label>
+            <div class="relative">
+              {{ form.password }}
+              <button type="button" data-toggle-password="{{ form.password.id_for_label }}" aria-label="{% translate 'Show or hide password' %}" class="absolute right-0 top-0 bottom-0 px-4 flex items-center text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none text-body-sm text-on-surface-variant">
+            <input type="checkbox" name="remember_me" {% if form.remember_me.value %}checked{% endif %} class="w-5 h-5 rounded accent-[rgb(var(--c-primary-container))]">
+            {{ form.remember_me.label }}
+          </label>
+          {% include "components/button.html" with label=_("Sign in") type="submit" full=True %}
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="{% static 'js/theme.js' %}"></script>
+  <script src="{% static 'js/modal.js' %}"></script>
+</body>
+</html>

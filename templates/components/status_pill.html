@@ -1,0 +1,21 @@
+{% load i18n %}{# status: paid|paid_late|overdue|due_soon|upcoming|active|delayed|completed|cancelled #}
+{% with s=status %}
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm whitespace-nowrap
+  {% if s == 'paid' or s == 'active' or s == 'completed' %}bg-success-container text-on-success-container
+  {% elif s == 'paid_late' %}bg-transparent text-error ring-1 ring-error
+  {% elif s == 'overdue' or s == 'delayed' %}bg-error-container text-on-error-container
+  {% elif s == 'due_soon' %}bg-info-container text-on-info-container
+  {% else %}bg-surface-container text-on-surface-variant{% endif %}">
+  <span class="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true"></span>
+  {% if s == 'paid' %}{% translate "Paid on time" %}
+  {% elif s == 'paid_late' %}{% translate "Paid late" %}
+  {% elif s == 'overdue' %}{% translate "Overdue" %}
+  {% elif s == 'due_soon' %}{% translate "Due soon" %}
+  {% elif s == 'upcoming' %}{% translate "Upcoming" %}
+  {% elif s == 'active' %}{% translate "Active" %}
+  {% elif s == 'delayed' %}{% translate "Delayed" %}
+  {% elif s == 'completed' %}{% translate "Completed" %}
+  {% elif s == 'cancelled' %}{% translate "Cancelled" %}
+  {% else %}{{ s }}{% endif %}
+</span>
+{% endwith %}

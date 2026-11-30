@@ -1,0 +1,7 @@
+{% load i18n %}
+{# Django message: tags success|error|warning|info #}
+<div data-toast role="status" class="pointer-events-auto flex items-start gap-3 p-4 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-flyout">
+  <span class="material-symbols-outlined {% if message.tags == 'success' %}text-success{% elif message.tags == 'error' %}text-error{% else %}text-tertiary-container{% endif %}" aria-hidden="true">{% if message.tags == 'success' %}check_circle{% elif message.tags == 'error' %}error{% else %}info{% endif %}</span>
+  <p class="flex-1 text-body-md">{{ message }}</p>
+  <button type="button" data-toast-close aria-label="{% translate 'Close' %}" class="opacity-70 hover:opacity-100"><span class="material-symbols-outlined text-lg" aria-hidden="true">close</span></button>
+</div>

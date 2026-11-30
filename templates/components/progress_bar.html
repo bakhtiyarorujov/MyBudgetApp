@@ -1,0 +1,7 @@
+{# value 0-100, label (optional), tone: success|primary|secondary #}
+<div class="flex flex-col gap-1.5 w-full">
+  {% if label %}<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant"><span>{{ label }}</span><span class="money font-bold text-on-surface">{{ detail }}</span></div>{% endif %}
+  <div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ value|pct }}">
+    <div class="h-full rounded-full transition-all {% if tone == 'primary' %}bg-primary-container{% elif tone == 'secondary' %}bg-secondary{% else %}bg-success{% endif %}" style="width: {{ value|pct }}%"></div>
+  </div>
+</div>

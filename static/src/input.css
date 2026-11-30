@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens. Names follow the Stitch tailwind config; values are RGB
+   channels so Tailwind can apply alpha (rgb(var(--c-x) / <alpha-value>)).
+   Light values: spec "Design system"; dark values: spec "proposed" column,
+   remaining dark values derived to match. */
+:root {
+  --c-surface: 250 249 255;
+  --c-surface-dim: 211 218 239;
+  --c-surface-bright: 250 249 255;
+  --c-surface-container-lowest: 255 255 255;
+  --c-surface-container-low: 241 243 255;
+  --c-surface-container: 233 237 255;
+  --c-surface-container-high: 225 232 253;
+  --c-surface-container-highest: 220 226 247;
+  --c-on-surface: 20 27 43;
+  --c-on-surface-variant: 90 65 54;
+  --c-inverse-surface: 41 48 64;
+  --c-inverse-on-surface: 237 240 255;
+  --c-outline: 142 113 100;
+  --c-outline-variant: 226 191 176;
+  --c-primary: 160 65 0;
+  --c-on-primary: 255 255 255;
+  --c-primary-container: 255 107 0;
+  --c-on-primary-container: 87 32 0;
+  --c-on-action: 255 255 255;
+  --c-inverse-primary: 255 182 147;
+  --c-secondary: 111 48 220;
+  --c-on-secondary: 255 255 255;
+  --c-secondary-container: 137 79 247;
+  --c-on-secondary-container: 255 251 255;
+  --c-tertiary: 133 83 0;
+  --c-on-tertiary: 255 255 255;
+  --c-tertiary-container: 245 158 11;
+  --c-on-tertiary-container: 72 43 0;
+  --c-error: 186 26 26;
+  --c-on-error: 255 255 255;
+  --c-error-container: 255 218 214;
+  --c-on-error-container: 147 0 10;
+  --c-success: 16 185 129;
+  --c-success-container: 209 250 229;
+  --c-on-success-container: 4 120 87;
+  --c-info: 37 99 235;
+  --c-info-container: 219 230 255;
+  --c-on-info-container: 29 78 216;
+  --c-primary-fixed: 255 219 204;
+  --c-primary-fixed-dim: 255 182 147;
+  --c-secondary-fixed: 234 221 255;
+  --c-secondary-fixed-dim: 210 188 255;
+  --c-tertiary-fixed: 255 221 184;
+  --c-tertiary-fixed-dim: 255 185 95;
+  --c-background: 250 249 255;
+  --c-on-background: 20 27 43;
+  --c-surface-variant: 220 226 247;
+  --shadow-card: 0 4px 20px -2px rgb(20 27 43 / 0.06);
+  --shadow-flyout: 0 12px 24px -4px rgb(20 27 43 / 0.12), 0 4px 8px -2px rgb(20 27 43 / 0.06);
+  --shadow-modal: 0 24px 48px -8px rgb(20 27 43 / 0.2);
+  --card-border: rgb(17 24 39 / 0.06);
+  color-scheme: light;
+}
+
+.dark {
+  --c-surface: 14 18 32;
+  --c-surface-dim: 10 14 25;
+  --c-surface-bright: 42 51 77;
+  --c-surface-container-lowest: 21 27 44;
+  --c-surface-container-low: 29 36 56;
+  --c-surface-container: 35 43 66;
+  --c-surface-container-high: 42 51 77;
+  --c-surface-container-highest: 50 60 89;
+  --c-on-surface: 232 234 242;
+  --c-on-surface-variant: 169 176 196;
+  --c-inverse-surface: 232 234 242;
+  --c-inverse-on-surface: 20 27 43;
+  --c-outline: 122 130 153;
+  --c-outline-variant: 58 67 96;
+  --c-primary: 255 182 147;
+  --c-on-primary: 87 32 0;
+  --c-primary-container: 255 138 61;
+  --c-on-primary-container: 43 15 0;
+  --c-on-action: 43 15 0;
+  --c-inverse-primary: 160 65 0;
+  --c-secondary: 183 148 255;
+  --c-on-secondary: 37 0 90;
+  --c-secondary-container: 91 47 179;
+  --c-on-secondary-container: 234 221 255;
+  --c-tertiary: 255 193 94;
+  --c-on-tertiary: 42 23 0;
+  --c-tertiary-container: 255 193 94;
+  --c-on-tertiary-container: 42 23 0;
+  --c-error: 255 180 171;
+  --c-on-error: 92 26 23;
+  --c-error-container: 74 27 25;
+  --c-on-error-container: 255 218 214;
+  --c-success: 52 211 153;
+  --c-success-container: 15 61 49;
+  --c-on-success-container: 110 231 183;
+  --c-info: 122 162 255;
+  --c-info-container: 27 42 77;
+  --c-on-info-container: 169 194 255;
+  --c-primary-fixed: 74 33 0;
+  --c-primary-fixed-dim: 255 182 147;
+  --c-secondary-fixed: 51 34 95;
+  --c-secondary-fixed-dim: 210 188 255;
+  --c-tertiary-fixed: 74 48 0;
+  --c-tertiary-fixed-dim: 255 185 95;
+  --c-background: 14 18 32;
+  --c-on-background: 232 234 242;
+  --c-surface-variant: 50 60 89;
+  --shadow-card: 0 4px 20px -2px rgb(0 0 0 / 0.35);
+  --shadow-flyout: 0 12px 24px -4px rgb(0 0 0 / 0.5), 0 4px 8px -2px rgb(0 0 0 / 0.3);
+  --shadow-modal: 0 24px 48px -8px rgb(0 0 0 / 0.6);
+  --card-border: rgb(255 255 255 / 0.07);
+  color-scheme: dark;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-surface text-on-surface font-body-md antialiased;
+    overscroll-behavior: none;
+  }
+  :focus-visible { outline: 2px solid rgb(var(--c-primary-container)); outline-offset: 2px; }
+  [x-cloak], .hidden-js { display: none !important; }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-container-lowest rounded-xl shadow-card;
+    border: 1px solid var(--card-border);
+  }
+  .money { font-variant-numeric: tabular-nums; }
+  .field-label { @apply block mb-1 font-label-md text-label-md text-on-surface-variant; }
+  .field-input {
+    @apply w-full h-12 px-4 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/60;
+    border: 1px solid rgb(var(--c-outline) / 0.35);
+  }
+  .field-input:focus { @apply outline-none ring-2 ring-primary-container; }
+  .nav-link { @apply flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant transition-all hover:bg-surface-container hover:text-on-surface; }
+  .nav-link[aria-current="page"] { @apply bg-primary-container text-on-primary-container font-semibold shadow-glow; }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-size: 24px; line-height: 1; display: inline-block; vertical-align: middle;
+}

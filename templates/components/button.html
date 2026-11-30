@@ -1,0 +1,11 @@
+{# label, variant: primary|secondary|ghost|danger, href (renders <a>), type, icon, extra (attrs), full (bool) #}
+{% with v=variant|default:"primary" %}
+<{% if href %}a href="{{ href }}"{% else %}button type="{{ type|default:'button' }}"{% endif %} {{ extra|default:""|safe }}
+  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-label-lg text-label-lg transition-all active:translate-y-px {% if full %}w-full{% endif %}
+  {% if v == 'primary' %}bg-primary-container text-on-action shadow-glow hover:shadow-glow-lg
+  {% elif v == 'secondary' %}bg-secondary text-on-secondary hover:opacity-90
+  {% elif v == 'danger' %}bg-error text-on-error hover:opacity-90
+  {% else %}bg-surface-container-low text-on-surface hover:bg-surface-container border border-[var(--card-border)]{% endif %}">
+  {% if icon %}<span class="material-symbols-outlined text-lg" aria-hidden="true">{{ icon }}</span>{% endif %}<span>{{ label }}</span>
+</{% if href %}a{% else %}button{% endif %}>
+{% endwith %}

@@ -1,0 +1,16 @@
+{# id, title, message, action (POST url), confirm_label, danger (bool) #}
+{% load i18n %}
+<dialog id="{{ id }}" aria-labelledby="{{ id }}-title" class="app-modal p-0 bg-transparent backdrop:bg-inverse-surface/50 backdrop:backdrop-blur-sm m-auto w-[calc(100%-2rem)] max-w-sm">
+  <form method="post" action="{{ action }}" class="bg-surface-container-lowest text-on-surface rounded-2xl shadow-modal ring-1 ring-[var(--card-border)] p-6 flex flex-col gap-4">
+    {% csrf_token %}
+    <div class="flex items-start gap-3">
+      <span class="w-10 h-10 shrink-0 rounded-full flex items-center justify-center {% if danger %}bg-error-container text-on-error-container{% else %}bg-primary-fixed text-primary{% endif %}"><span class="material-symbols-outlined" aria-hidden="true">{% if danger %}warning{% else %}help{% endif %}</span></span>
+      <div><h2 id="{{ id }}-title" class="font-headline-sm text-headline-sm">{{ title }}</h2><p class="mt-1 text-body-md text-on-surface-variant">{{ message }}</p></div>
+    </div>
+    <div class="flex justify-end gap-2">
+      {% translate "Cancel" as cancel_label %}
+      {% include "components/button.html" with label=cancel_label variant="ghost" extra="data-modal-close" %}
+      {% include "components/button.html" with label=confirm_label type="submit" variant=danger|yesno:"danger,primary" %}
+    </div>
+  </form>
+</dialog>

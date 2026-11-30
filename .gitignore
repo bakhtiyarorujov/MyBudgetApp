@@ -1,0 +1,12 @@
+.env
+db.sqlite3
+media/
+staticfiles/
+.venv/
+__pycache__/
+*.pyc
+*.mo
+.pytest_cache/
+bin/tailwindcss
+node_modules/
+.claude/settings.local.json

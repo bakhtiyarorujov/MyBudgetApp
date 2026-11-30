@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline":"#8e7164","primary-container":"#ff6b00","on-tertiary-container":"#482b00","tertiary-fixed":"#ffddb8","tertiary-fixed-dim":"#ffb95f","error":"#ba1a1a","surface-dim":"#d3d9f0","surface-container-lowest":"#ffffff","surface-variant":"#dce2f9","surface-container-highest":"#dce2f9","primary":"#a04100","on-tertiary-fixed":"#2a1700","secondary-fixed-dim":"#d2bcff","surface-tint":"#a04100","primary-fixed":"#ffdbcc","on-surface-variant":"#5a4136","on-secondary-fixed":"#25005a","on-tertiary":"#ffffff","on-primary-fixed":"#351000","on-error-container":"#93000a","tertiary":"#855300","on-secondary-container":"#fffbff","outline-variant":"#e2bfb0","secondary":"#6f30dc","tertiary-container":"#d58800","inverse-surface":"#293041","surface-container-high":"#e1e8fe","on-error":"#ffffff","on-secondary":"#ffffff","error-container":"#ffdad6","inverse-primary":"#ffb693","inverse-on-surface":"#edf0ff","secondary-fixed":"#eaddff","secondary-container":"#894ff7","on-background":"#141b2b","on-tertiary-fixed-variant":"#653e00","background":"#faf9ff","surface":"#faf9ff","surface-container-low":"#f1f3ff","on-primary":"#ffffff","surface-container":"#e9edff","on-secondary-fixed-variant":"#5900c7","on-primary-container":"#572000","on-surface":"#141b2b","primary-fixed-dim":"#ffb693","on-primary-fixed-variant":"#7a3000","surface-bright":"#faf9ff"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin":"2rem","gutter":"1.5rem","margin-mobile":"1rem","gutter-mobile":"1rem","space-xl":"2.5rem","space-md":"1rem","space-lg":"1.5rem","space-xs":"0.25rem","space-sm":"0.5rem"},fontFamily:{"label-sm":["Outfit"],"display-hero":["Anton"],"display-hero-mobile":["Anton"],"body-md":["Outfit"],"body-lg":["Outfit"],"headline-lg":["Anton"],"headline-lg-mobile":["Anton"],"body-sm":["Outfit"],"headline-md":["Outfit"],"label-md":["Outfit"],"label-lg":["Outfit"],"headline-sm":["Outfit"]},fontSize:{"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"700"}],"display-hero":["56px",{lineHeight:"64px",letterSpacing:"0.02em",fontWeight:"400"}],"display-hero-mobile":["38px",{lineHeight:"44px",letterSpacing:"0.02em",fontWeight:"400"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"0.03em",fontWeight:"400"}],"headline-lg-mobile":["26px",{lineHeight:"32px",letterSpacing:"0.03em",fontWeight:"400"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["22px",{lineHeight:"28px",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"label-lg":["14px",{lineHeight:"20px",fontWeight:"600"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest z-50 flex flex-col justify-between p-5 shadow-[0_1px_8px_rgba(20,27,43,0.04)]"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-2 py-1"><img alt="Budget App Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAwa44FpXwVEa9tq1oSZaippc-RlTB7xD3df4lnw8wQJ8uSCVeI_qs3dRFE7tnk28Lf35MPeAnAHlRv65tUjSfUEFukH0xFFiwkfeIrKyplGidiG5htJGy9IMRadJG0ZWuEraLLxxRB_THadEJ_weaysN-lArG19k0dQ7LBjc1sUaJMuf4JaGVijqh7OUUKT-vWFYihwQ_7HsjBpZdlON5XJgWk0o8LLiuup14gOLFbLQ"/><div class="flex flex-col"><span class="font-headline-md text-headline-md tracking-tight text-on-surface uppercase leading-none">Budget</span><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Wealth &amp; Lending</span></div></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary-container text-on-primary font-semibold shadow-[0_4px_14px_rgba(255,107,0,0.35)]"><a class="flex items-center px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a class="flex items-center px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="customers" href="#">Customers</a><a class="flex items-center px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="loans" href="#">Loans</a><a class="flex items-center px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="payments" href="#">Payments</a><a aria-current="page" class="flex items-center px-3.5 py-2.5 rounded-xl transition-all bg-primary-container text-on-primary font-semibold shadow-[0_4px_14px_rgba(255,107,0,0.35)]" data-path="reports" href="#">Reports</a></nav></div><div class="flex flex-col gap-4 pt-4 bg-surface-container-lowest"><div class="flex items-center justify-between px-2"><div class="inline-flex items-center p-0.5 rounded-full bg-surface-container-low"><button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-on-surface shadow-sm" type="button">EN</button><button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" type="button">AZ</button></div><button aria-label="Toggle dark mode" class="p-1.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">dark_mode</span></button></div><div class="flex items-center gap-3 p-2 rounded-xl bg-surface-container-low"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiKGbZievdWIRhKeFoMZVUp2iaOTVzq188V42VzSEi9KrbQLXgmXmnA5Ne8eSy47vtaeoKrYBJSvdaGSK21j0B-lsEksuPaEIcbwgoPaxXs-im4B69FwmCu_pQGcFaq9Gq-5tMOTcYS4E-17Fmnp7qBJlWWOqS4QY7-XkBGZ2dlVcMdskyxuSCnXmCvYvYugN8WS9b2hSZrzwZZl84oaxJwCTJF8DbOVOoMyKYzceh"/><div class="flex flex-col min-w-0 flex-1"><span class="font-label-md text-label-md text-on-surface truncate">Rashad Aliyev</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Portfolio Manager</span></div><button aria-label="Profile settings" class="text-on-surface-variant hover:text-on-surface" type="button"><span class="material-symbols-outlined text-lg">more_vert</span></button></div></div></aside><div class="pl-[240px]"><header class="fixed top-0 left-[240px] right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(20,27,43,0.04)] z-40 flex items-center justify-between px-8"><div class="flex items-center gap-4"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-lg pointer-events-none">search</span><input class="w-80 h-10 pl-9 pr-14 rounded-xl bg-surface-container-lowest text-on-surface font-body-sm text-body-sm placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary-container shadow-[0_1px_4px_rgba(20,27,43,0.04)]" placeholder="Search loan, customer, transaction..." type="text"/><kbd class="absolute right-2.5 px-1.5 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">⌘K</kbd></div></div><div class="flex items-center gap-3"><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span><span>AZN ₼</span></div><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm"><span>USD $</span></div><button aria-label="Notifications" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span></button><button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-container text-on-secondary-container font-label-lg text-label-lg shadow-[0_4px_14px_rgba(255,107,0,0.35)] hover:shadow-[0_6px_20px_rgba(255,107,0,0.45)] transition-all" type="button"><span class="material-symbols-outlined text-base">add</span><span>New Loan</span></button></div></header><main class="w-full pt-16 bg-surface px-8 py-8 min-h-screen"><div class="flex flex-col w-full gap-8 max-w-[1440px] mx-auto pb-12">
+<!-- Top Header Area -->
+<div class="flex flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+          Financial Intelligence · Portfolio Performance Analytics
+        </span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-tight leading-none">
+          Reports
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Comprehensive yield, cash reserves, delinquency audit and capital deployment metrics over time.
+        </p>
+</div>
+<!-- Action & Meta Cluster -->
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-lowest rounded-xl shadow-sm border border-black/5 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-base text-primary-container">calendar_today</span>
+<span>Jan 1, 2024 – Oct 31, 2024</span>
+</div>
+<button class="inline-flex items-center gap-2 px-4 py-2 bg-surface-container-low hover:bg-surface-container text-secondary font-label-lg text-label-lg rounded-xl transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-base">file_download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- Period Segmented Control Bar -->
+<div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+<div class="inline-flex items-center p-1 bg-surface-container-lowest rounded-xl shadow-sm border border-black/5">
+<button class="px-3.5 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+          This month
+        </button>
+<button class="px-3.5 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+          Last month
+        </button>
+<button class="px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary font-semibold shadow-[0_4px_14px_rgba(255,107,0,0.35)] transition-all" type="button">
+          This year
+        </button>
+<button class="px-3.5 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+          All time
+        </button>
+<button class="px-3.5 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1" type="button">
+<span>Custom</span>
+<span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+</div>
+<div class="flex items-center gap-3 text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Live ledger synced (09:42 Baku Time)
+        </span>
+</div>
+</div>
+</div>
+<!-- KPI Row: 6 Clean Metric Cards -->
+<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+<!-- Card 1: Total Portfolio -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-black/5 flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="font-label-md text-label-md uppercase tracking-wider">Total Portfolio</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full font-label-sm text-label-sm bg-primary/10 text-primary">AZN ₼</span>
+</div>
+<div class="font-headline-lg text-headline-lg font-normal tracking-tight text-on-surface tabular-nums">
+        ₼ 142,850
+      </div>
+<div class="mt-3 flex items-center gap-1.5 font-label-sm text-label-sm text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full w-fit">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+<span>+18.4% YoY</span>
+</div>
+</div>
+<!-- Card 2: Total Revenue -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-black/5 flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="font-label-md text-label-md uppercase tracking-wider">Total Revenue</span>
+<span class="material-symbols-outlined text-primary-container text-base">payments</span>
+</div>
+<div class="font-headline-lg text-headline-lg font-normal tracking-tight text-primary-container tabular-nums">
+        ₼ 19,420
+      </div>
+<div class="mt-3 flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant">
+<span class="text-emerald-600 font-semibold">+₼ 2,340</span>
+<span>this period</span>
+</div>
+</div>
+<!-- Card 3: On-Time Rate -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-black/5 flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="font-label-md text-label-md uppercase tracking-wider">On-Time Rate</span>
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+</div>
+<div class="font-headline-lg text-headline-lg font-normal tracking-tight text-on-surface tabular-nums">
+        96.4%
+      </div>
+<div class="mt-3 flex items-center gap-1.5 font-label-sm text-label-sm text-emerald-800 bg-emerald-100/70 px-2 py-0.5 rounded-full w-fit">
+<span class="material-symbols-outlined text-xs">verified</span>
+<span>Target: 95.0% met</span>
+</div>
+</div>
+<!-- Card 4: Net Invested -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-black/5 flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="font-label-md text-label-md uppercase tracking-wider">Net Invested</span>
+<span class="material-symbols-outlined text-secondary text-base">account_balance</span>
+</div>
+<div class="font-headline-lg text-headline-lg font-normal tracking-tight text-on-surface tabular-nums">
+        ₼ 123,430
+      </div>
+<div class="mt-3 font-body-sm text-body-sm text-on-surface-variant">
+        Across <strong class="text-on-surface">28 facilities</strong>
+</div>
+</div>
+<!-- Card 5: Average Loan Size -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-black/5 flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="font-label-md text-label-md uppercase tracking-wider">Avg Loan Size</span>
+<span class="material-symbols-outlined text-on-surface-variant text-base">data_usage</span>
+</div>
+<div class="font-headline-lg text-headline-lg font-normal tracking-tight text-on-surface tabular-nums">
+        ₼ 5,100
+      </div>
+<div class="mt-3 font-body-sm text-body-sm text-on-surface-variant">
+        Tenor-weighted basis
+      </div>
+</div>
+<!-- Card 6: Average Term -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-black/5 flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="font-label-md text-label-md uppercase tracking-wider">Avg Term</span>
+<span class="material-symbols-outlined text-on-surface-variant text-base">schedule</span>
+</div>
+<div class="font-headline-lg text-headline-lg font-normal tracking-tight text-on-surface tabular-nums">
+        10.4 <span class="font-body-md text-body-md text-on-surface-variant">mos</span>
+</div>
+<div class="mt-3 font-body-sm text-body-sm text-on-surface-variant">
+        Velocity: <span class="text-secondary font-semibold">1.18x speed</span>
+</div>
+</div>
+</div>
+<!-- Chart Grid: 2 Columns x 3 Rows = 6 Charts -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Chart 1: Total Portfolio Over Time -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-black/5 flex flex-col justify-between">
+<div class="flex items-start justify-between gap-4 mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Total Portfolio Over Time</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Monthly expansion of cumulative loan principal deployed (Jan – Dec 2024)
+          </p>
+</div>
+<button aria-label="Maximize chart" class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">open_in_full</span>
+</button>
+</div>
+<!-- Area Chart SVG -->
+<div class="relative w-full h-56 pt-2">
+<svg class="w-full h-full overflow-visible" fill="none" preserveaspectratio="none" viewbox="0 0 540 180">
+<defs>
+<lineargradient id="chart1Grad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#FF6B00" stop-opacity="0.25"></stop>
+<stop offset="70%" stop-color="#6C2BD9" stop-opacity="0.08"></stop>
+<stop offset="100%" stop-color="#6C2BD9" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="lineGrad" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0%" stop-color="#6C2BD9"></stop>
+<stop offset="60%" stop-color="#FF6B00"></stop>
+<stop offset="100%" stop-color="#FF6B00"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#141B2B" stroke-dasharray="3 3" stroke-opacity="0.05" x1="0" x2="540" y1="30" y2="30"></line>
+<line stroke="#141B2B" stroke-dasharray="3 3" stroke-opacity="0.05" x1="0" x2="540" y1="75" y2="75"></line>
+<line stroke="#141B2B" stroke-dasharray="3 3" stroke-opacity="0.05" x1="0" x2="540" y1="120" y2="120"></line>
+<line stroke="#141B2B" stroke-opacity="0.08" x1="0" x2="540" y1="165" y2="165"></line>
+<!-- Area Shape -->
+<path d="M 10 150 Q 70 145 110 135 T 210 115 T 310 90 T 420 45 T 480 20 L 480 165 L 10 165 Z" fill="url(#chart1Grad)"></path>
+<!-- Line Stroke -->
+<path d="M 10 150 Q 70 145 110 135 T 210 115 T 310 90 T 420 45 T 480 20" fill="none" stroke="url(#lineGrad)" stroke-linecap="round" stroke-width="3"></path>
+<!-- Projected Line (Nov-Dec) -->
+<path d="M 480 20 Q 510 15 530 10" fill="none" stroke="#FF6B00" stroke-dasharray="4 4" stroke-opacity="0.5" stroke-width="2.5"></path>
+<!-- Point Markers -->
+<circle class="stroke-white stroke-2" cx="110" cy="135" fill="#6C2BD9" r="3.5"></circle>
+<circle class="stroke-white stroke-2" cx="210" cy="115" fill="#6C2BD9" r="3.5"></circle>
+<circle class="stroke-white stroke-2" cx="310" cy="90" fill="#FF6B00" r="3.5"></circle>
+<circle class="stroke-white stroke-2" cx="420" cy="45" fill="#FF6B00" r="3.5"></circle>
+<circle class="stroke-white stroke-2 shadow-md animate-pulse" cx="480" cy="20" fill="#FF6B00" r="5"></circle>
+<!-- Target Benchmark line -->
+<line stroke="#10B981" stroke-dasharray="2 4" stroke-opacity="0.7" stroke-width="1.2" x1="0" x2="540" y1="15" y2="15"></line>
+<text fill="#065F46" font-family="Outfit" font-size="9" font-weight="600" x="4" y="12">EOY TARGET: ₼150K</text>
+</svg>
+<!-- Dynamic Tooltip Simulation on Current Point -->
+<div class="absolute top-2 right-12 bg-on-background text-inverse-on-surface px-2.5 py-1.5 rounded-lg shadow-xl text-left pointer-events-none transform -translate-y-2">
+<div class="font-label-sm text-label-sm opacity-80 uppercase">Oct 2024 (Current)</div>
+<div class="font-body-md text-body-md font-bold text-primary-fixed tabular-nums">₼ 142,850</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant mt-3 pt-3 border-t border-black/5 font-label-md">
+<span>Jan (₼80k)</span>
+<span>Mar</span>
+<span>May</span>
+<span>Jul</span>
+<span>Sep</span>
+<span class="text-primary font-bold">Oct (₼142.8k)</span>
+<span class="opacity-40">Dec (Proj)</span>
+</div>
+</div>
+<!-- Chart 2: Revenue Over Time -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-black/5 flex flex-col justify-between">
+<div class="flex items-start justify-between gap-4 mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Revenue Over Time</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Net interest and markup profit collected per calendar month
+          </p>
+</div>
+<button aria-label="Maximize chart" class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">open_in_full</span>
+</button>
+</div>
+<!-- Bar Chart SVG -->
+<div class="relative w-full h-56 pt-2">
+<svg class="w-full h-full" fill="none" viewbox="0 0 540 180">
+<!-- Guide lines -->
+<line stroke="#141B2B" stroke-dasharray="3 3" stroke-opacity="0.05" x1="0" x2="540" y1="40" y2="40"></line>
+<line stroke="#141B2B" stroke-dasharray="3 3" stroke-opacity="0.05" x1="0" x2="540" y1="90" y2="90"></line>
+<line stroke="#141B2B" stroke-dasharray="3 3" stroke-opacity="0.05" x1="0" x2="540" y1="140" y2="140"></line>
+<line stroke="#141B2B" stroke-opacity="0.08" x1="0" x2="540" y1="165" y2="165"></line>
+<!-- Monthly Goal Benchmark -->
+<line stroke="#F59E0B" stroke-dasharray="4 4" stroke-width="1.5" x1="0" x2="540" y1="50" y2="50"></line>
+<text fill="#B45309" font-family="Outfit" font-size="9" font-weight="600" text-anchor="end" x="490" y="45">Goal ₼2,200</text>
+<!-- Jan to Oct Bars -->
+<!-- Jan: 1200 -->
+<rect class="hover:opacity-80 transition-opacity" fill="#FFDBCC" height="60" rx="4" width="28" x="25" y="105"></rect>
+<!-- Feb: 1350 -->
+<rect class="hover:opacity-80 transition-opacity" fill="#FFDBCC" height="67" rx="4" width="28" x="75" y="98"></rect>
+<!-- Mar: 1500 -->
+<rect class="hover:opacity-80 transition-opacity" fill="#FFDBCC" height="75" rx="4" width="28" x="125" y="90"></rect>
+<!-- Apr: 1420 -->
+<rect class="hover:opacity-80 transition-opacity" fill="#FFDBCC" height="71" rx="4" width="28" x="175" y="94"></rect>
+<!-- May: 1680 -->
+<rect class="hover:opacity-80 transition-opacity" fill="#FFB693" height="85" rx="4" width="28" x="225" y="80"></rect>
+<!-- Jun: 1850 -->
+<rect class="hover:opacity-80 transition-opacity" fill="#FFB693" height="95" rx="4" width="28" x="275" y="70"></rect>
+<!-- Jul: 1910 -->
+<rect class="hover:opacity-80 transition-opacity" fill="#FFB693" height="99" rx="4" width="28" x="325" y="66"></rect>
+<!-- Aug: 2050 -->
+<rect class="hover:opacity-80 transition-opacity" fill="#FF6B00" height="107" rx="4" width="28" x="375" y="58"></rect>
+<!-- Sep: 2120 -->
+<rect class="hover:opacity-80 transition-opacity" fill="#FF6B00" height="111" rx="4" width="28" x="425" y="54"></rect>
+<!-- Oct: 2340 (Current Peak) -->
+<rect class="shadow-sm" fill="#A04100" height="123" rx="4" width="28" x="475" y="42"></rect>
+<text fill="#A04100" font-family="Outfit" font-size="11" font-weight="700" text-anchor="middle" x="489" y="34">₼2.3k</text>
+</svg>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant mt-3 pt-3 border-t border-black/5 font-label-md">
+<span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span class="text-primary font-bold">Oct</span>
+</div>
+</div>
+<!-- Chart 3: Monthly Capital Flow -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-black/5 flex flex-col justify-between">
+<div class="flex items-start justify-between gap-4 mb-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Monthly Capital Flow</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            New loans disbursed vs payments principal &amp; markup collected
+          </p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded bg-primary-container"></span>
+<span>Disbursed</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded bg-secondary"></span>
+<span>Collected</span>
+</div>
+<button aria-label="Maximize chart" class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">open_in_full</span>
+</button>
+</div>
+</div>
+<!-- Grouped Bar SVG -->
+<div class="relative w-full h-56 pt-2">
+<svg class="w-full h-full" fill="none" viewbox="0 0 540 180">
+<line stroke="#141B2B" stroke-dasharray="3 3" stroke-opacity="0.05" x1="0" x2="540" y1="40" y2="40"></line>
+<line stroke="#141B2B" stroke-dasharray="3 3" stroke-opacity="0.05" x1="0" x2="540" y1="90" y2="90"></line>
+<line stroke="#141B2B" stroke-dasharray="3 3" stroke-opacity="0.05" x1="0" x2="540" y1="140" y2="140"></line>
+<line stroke="#141B2B" stroke-opacity="0.08" x1="0" x2="540" y1="165" y2="165"></line>
+<!-- 6 Major Quarters / Months sample representation -->
+<!-- May -->
+<rect fill="#FF6B00" height="105" rx="3" width="16" x="35" y="60"></rect>
+<rect fill="#6C2BD9" height="85" rx="3" width="16" x="54" y="80"></rect>
+<!-- Jun -->
+<rect fill="#FF6B00" height="95" rx="3" width="16" x="115" y="70"></rect>
+<rect fill="#6C2BD9" height="100" rx="3" width="16" x="134" y="65"></rect>
+<!-- Jul -->
+<rect fill="#FF6B00" height="115" rx="3" width="16" x="195" y="50"></rect>
+<rect fill="#6C2BD9" height="90" rx="3" width="16" x="214" y="75"></rect>
+<!-- Aug -->
+<rect fill="#FF6B00" height="80" rx="3" width="16" x="275" y="85"></rect>
+<rect fill="#6C2BD9" height="110" rx="3" width="16" x="294" y="55"></rect>
+<!-- Sep -->
+<rect fill="#FF6B00" height="120" rx="3" width="16" x="355" y="45"></rect>
+<rect fill="#6C2BD9" height="105" rx="3" width="16" x="374" y="60"></rect>
+<!-- Oct -->
+<rect fill="#FF6B00" height="135" rx="3" width="16" x="435" y="30"></rect>
+<rect fill="#6C2BD9" height="120" rx="3" width="16" x="454" y="45"></rect>
+</svg>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant mt-3 pt-3 border-t border-black/5 font-label-md px-4">
+<span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span class="text-on-surface font-bold">Oct (Peak velocity)</span>
+</div>
+</div>
+<!-- Chart 4: Available Cash Reserves per Currency -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-black/5 flex flex-col justify-between">
+<div class="flex items-start justify-between gap-4 mb-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Available Cash Reserves per Currency</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Liquidity held in operational vaults across AZN (₼), USD ($), and EUR (€)
+          </p>
+</div>
+<button aria-label="Maximize chart" class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">open_in_full</span>
+</button>
+</div>
+<!-- Currency legends with current amounts -->
+<div class="flex items-center gap-3 my-1">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary/10 text-primary">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+          AZN: ₼ 41,850
+        </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-amber-500/10 text-amber-700">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          USD: $ 18,200
+        </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-secondary/10 text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+          EUR: € 9,450
+        </span>
+</div>
+<!-- Multi-line SVG Chart -->
+<div class="relative w-full h-52 pt-1">
+<svg class="w-full h-full overflow-visible" fill="none" viewbox="0 0 540 160">
+<line stroke="#141B2B" stroke-opacity="0.04" x1="0" x2="540" y1="30" y2="30"></line>
+<line stroke="#141B2B" stroke-opacity="0.04" x1="0" x2="540" y1="75" y2="75"></line>
+<line stroke="#141B2B" stroke-opacity="0.04" x1="0" x2="540" y1="120" y2="120"></line>
+<line stroke="#141B2B" stroke-opacity="0.08" x1="0" x2="540" y1="150" y2="150"></line>
+<!-- AZN Line (Vivid Orange) -->
+<path d="M 20 110 C 100 120, 160 80, 240 85 C 320 90, 400 45, 500 35" fill="none" stroke="#FF6B00" stroke-linecap="round" stroke-width="2.5"></path>
+<circle class="stroke-white stroke-2" cx="500" cy="35" fill="#FF6B00" r="4"></circle>
+<!-- USD Line (Golden Yellow) -->
+<path d="M 20 80 C 90 75, 170 95, 250 90 C 330 85, 410 70, 500 65" fill="none" stroke="#F59E0B" stroke-linecap="round" stroke-width="2.5"></path>
+<circle class="stroke-white stroke-2" cx="500" cy="65" fill="#F59E0B" r="4"></circle>
+<!-- EUR Line (Royal Purple) -->
+<path d="M 20 135 C 100 130, 180 140, 260 130 C 340 120, 420 125, 500 115" fill="none" stroke="#6C2BD9" stroke-linecap="round" stroke-width="2.5"></path>
+<circle class="stroke-white stroke-2" cx="500" cy="115" fill="#6C2BD9" r="4"></circle>
+</svg>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant pt-2 border-t border-black/5 font-label-md">
+<span>Q1 2024</span>
+<span>Q2 2024</span>
+<span>Q3 2024</span>
+<span class="text-on-surface font-semibold">Q4 2024 (Consolidated)</span>
+</div>
+</div>
+<!-- Chart 5: Payments by Status per Month -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-black/5 flex flex-col justify-between">
+<div class="flex items-start justify-between gap-4 mb-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Payments by Status per Month</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Proportion of on-time settlements vs delayed and pending grace collections
+          </p>
+</div>
+<button aria-label="Maximize chart" class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">open_in_full</span>
+</button>
+</div>
+<!-- Legend for Stacked Bar -->
+<div class="flex items-center gap-4 text-label-sm font-label-sm my-1">
+<span class="flex items-center gap-1.5 text-emerald-800">
+<span class="w-2.5 h-2.5 rounded bg-emerald-500"></span>
+          On time (92-96%)
+        </span>
+<span class="flex items-center gap-1.5 text-blue-800">
+<span class="w-2.5 h-2.5 rounded bg-blue-600"></span>
+          Due soon / Grace
+        </span>
+<span class="flex items-center gap-1.5 text-red-800">
+<span class="w-2.5 h-2.5 rounded bg-red-600"></span>
+          Late / Delayed
+        </span>
+</div>
+<!-- Stacked Bar Chart SVG -->
+<div class="relative w-full h-52 pt-1">
+<svg class="w-full h-full" fill="none" viewbox="0 0 540 160">
+<!-- 6 Monthly Stacks -->
+<!-- May -->
+<g>
+<rect fill="#10B981" height="110" rx="3" width="36" x="35" y="20"></rect>
+<rect fill="#2563EB" height="12" width="36" x="35" y="130"></rect>
+<rect fill="#BA1A1A" height="8" rx="2" width="36" x="35" y="142"></rect>
+</g>
+<!-- Jun -->
+<g>
+<rect fill="#10B981" height="114" rx="3" width="36" x="115" y="18"></rect>
+<rect fill="#2563EB" height="10" width="36" x="115" y="132"></rect>
+<rect fill="#BA1A1A" height="8" rx="2" width="36" x="115" y="142"></rect>
+</g>
+<!-- Jul -->
+<g>
+<rect fill="#10B981" height="106" rx="3" width="36" x="195" y="24"></rect>
+<rect fill="#2563EB" height="14" width="36" x="195" y="130"></rect>
+<rect fill="#BA1A1A" height="6" rx="2" width="36" x="195" y="144"></rect>
+</g>
+<!-- Aug -->
+<g>
+<rect fill="#10B981" height="118" rx="3" width="36" x="275" y="15"></rect>
+<rect fill="#2563EB" height="10" width="36" x="275" y="133"></rect>
+<rect fill="#BA1A1A" height="7" rx="2" width="36" x="275" y="143"></rect>
+</g>
+<!-- Sep -->
+<g>
+<rect fill="#10B981" height="118" rx="3" width="36" x="355" y="16"></rect>
+<rect fill="#2563EB" height="9" width="36" x="355" y="134"></rect>
+<rect fill="#BA1A1A" height="7" rx="2" width="36" x="355" y="143"></rect>
+</g>
+<!-- Oct -->
+<g>
+<rect fill="#10B981" height="123" rx="3" width="36" x="435" y="12"></rect>
+<rect fill="#2563EB" height="9" width="36" x="435" y="135"></rect>
+<rect fill="#BA1A1A" height="6" rx="2" width="36" x="435" y="144"></rect>
+</g>
+</svg>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant pt-2 border-t border-black/5 font-label-md px-5">
+<span>May (93%)</span>
+<span>Jun (94%)</span>
+<span>Jul (92%)</span>
+<span>Aug (95%)</span>
+<span>Sep (95%)</span>
+<span class="text-emerald-700 font-bold">Oct (96.4%)</span>
+</div>
+</div>
+<!-- Chart 6: Activity Heatmap (Last 28 Days) -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-black/5 flex flex-col justify-between">
+<div class="flex items-start justify-between gap-4 mb-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Activity Heatmap (Last 28 Days)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Daily transaction frequency of repayments, dispatches, and audit reconciliations
+          </p>
+</div>
+<button aria-label="Maximize chart" class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">open_in_full</span>
+</button>
+</div>
+<!-- Heatmap Grid: 4 weeks (rows) x 7 days (cols: Mon to Sun) -->
+<div class="flex flex-col gap-2 pt-2">
+<!-- Weekday Labels -->
+<div class="grid grid-cols-7 gap-2 text-center font-label-sm text-label-sm text-on-surface-variant">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+</div>
+<!-- Week 1 -->
+<div class="grid grid-cols-7 gap-2">
+<div class="h-9 rounded-lg bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant hover:scale-105 transition-transform" title="3 events">01</div>
+<div class="h-9 rounded-lg bg-secondary-fixed flex items-center justify-center font-label-sm text-label-sm text-secondary hover:scale-105 transition-transform" title="6 events">02</div>
+<div class="h-9 rounded-lg bg-secondary-container text-on-secondary flex items-center justify-center font-label-sm text-label-sm hover:scale-105 transition-transform" title="12 events">03</div>
+<div class="h-9 rounded-lg bg-primary-fixed-dim text-on-primary-fixed flex items-center justify-center font-label-sm text-label-sm hover:scale-105 transition-transform" title="9 events">04</div>
+<div class="h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm font-bold hover:scale-105 transition-transform" title="18 events">05</div>
+<div class="h-9 rounded-lg bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant" title="1 event">06</div>
+<div class="h-9 rounded-lg bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant" title="0 events">07</div>
+</div>
+<!-- Week 2 -->
+<div class="grid grid-cols-7 gap-2">
+<div class="h-9 rounded-lg bg-secondary-fixed flex items-center justify-center font-label-sm text-label-sm text-secondary hover:scale-105 transition-transform" title="7 events">08</div>
+<div class="h-9 rounded-lg bg-primary-container text-on-primary font-bold flex items-center justify-center font-label-sm text-label-sm hover:scale-105 transition-transform" title="19 events">09</div>
+<div class="h-9 rounded-lg bg-secondary-container text-on-secondary flex items-center justify-center font-label-sm text-label-sm hover:scale-105 transition-transform" title="14 events">10</div>
+<div class="h-9 rounded-lg bg-secondary-container text-on-secondary flex items-center justify-center font-label-sm text-label-sm hover:scale-105 transition-transform" title="11 events">11</div>
+<div class="h-9 rounded-lg bg-primary-container text-on-primary font-bold flex items-center justify-center font-label-sm text-label-sm hover:scale-105 transition-transform" title="22 events">12</div>
+<div class="h-9 rounded-lg bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant" title="2 events">13</div>
+<div class="h-9 rounded-lg bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant" title="0 events">14</div>
+</div>
+<!-- Week 3 -->
+<div class="grid grid-cols-7 gap-2">
+<div class="h-9 rounded-lg bg-secondary-fixed flex items-center justify-center font-label-sm text-label-sm text-secondary hover:scale-105 transition-transform" title="5 events">15</div>
+<div class="h-9 rounded-lg bg-secondary-container text-on-secondary flex items-center justify-center font-label-sm text-label-sm hover:scale-105 transition-transform" title="13 events">16</div>
+<div class="h-9 rounded-lg bg-primary-container text-on-primary font-bold flex items-center justify-center font-label-sm text-label-sm hover:scale-105 transition-transform" title="17 events">17</div>
+<div class="h-9 rounded-lg bg-primary-fixed-dim text-on-primary-fixed flex items-center justify-center font-label-sm text-label-sm hover:scale-105 transition-transform" title="8 events">18</div>
+<div class="h-9 rounded-lg bg-primary-container text-on-primary font-bold flex items-center justify-center font-label-sm text-label-sm hover:scale-105 transition-transform" title="20 events">19</div>
+<div class="h-9 rounded-lg bg-secondary-fixed flex items-center justify-center font-label-sm text-label-sm text-secondary" title="4 events">20</div>
+<div class="h-9 rounded-lg bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant" title="1 event">21</div>
+</div>
+<!-- Week 4 -->
+<div class="grid grid-cols-7 gap-2">
+<div class="h-9 rounded-lg bg-secondary-container text-on-secondary flex items-center justify-center font-label-sm text-label-sm hover:scale-105 transition-transform" title="11 events">22</div>
+<div class="h-9 rounded-lg bg-secondary-container text-on-secondary flex items-center justify-center font-label-sm text-label-sm hover:scale-105 transition-transform" title="15 events">23</div>
+<div class="h-9 rounded-lg bg-primary-container text-on-primary font-bold flex items-center justify-center font-label-sm text-label-sm hover:scale-105 transition-transform" title="24 events">24</div>
+<div class="h-9 rounded-lg bg-primary-container text-on-primary font-bold flex items-center justify-center font-label-sm text-label-sm hover:scale-105 transition-transform" title="26 events">25</div>
+<div class="h-9 rounded-lg bg-primary-container text-on-primary font-bold ring-2 ring-primary ring-offset-2 flex items-center justify-center font-label-sm text-label-sm hover:scale-105 transition-transform" title="28 events Today">26</div>
+<div class="h-9 rounded-lg bg-secondary-fixed flex items-center justify-center font-label-sm text-label-sm text-secondary" title="4 events">27</div>
+<div class="h-9 rounded-lg bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant" title="0 events">28</div>
+</div>
+</div>
+<!-- Heatmap Legend -->
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant pt-3 border-t border-black/5 font-label-md">
+<span>Intensity scale:</span>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm">
+<span>Less</span>
+<span class="w-3.5 h-3.5 rounded bg-surface-container-low"></span>
+<span class="w-3.5 h-3.5 rounded bg-secondary-fixed"></span>
+<span class="w-3.5 h-3.5 rounded bg-secondary-container"></span>
+<span class="w-3.5 h-3.5 rounded bg-primary-fixed-dim"></span>
+<span class="w-3.5 h-3.5 rounded bg-primary-container"></span>
+<span>More (25+)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Analytical Ledger Tables Split (1:1) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Table 1: Delayed Watchlist -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-black/5 flex flex-col justify-between">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Delayed Watchlist</h2>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-red-100 text-red-800 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse"></span>
+              3 accounts in arrears
+            </span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Priority Escalation</span>
+</div>
+<!-- Table View -->
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-black/5 text-on-surface-variant font-label-md text-label-md pb-2">
+<th class="py-2.5 font-semibold">Customer</th>
+<th class="py-2.5 font-semibold">Loan ID</th>
+<th class="py-2.5 font-semibold">Days Late</th>
+<th class="py-2.5 font-semibold text-right">Past Due</th>
+<th class="py-2.5 font-semibold text-right">Severity</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-black/5">
+<!-- Row 1 -->
+<tr class="hover:bg-surface transition-colors group">
+<td class="py-3 pr-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center font-label-sm text-label-sm text-on-surface font-semibold">
+                      NR
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Nadir Rustamov</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">FIN: 5K99X02</span>
+</div>
+</div>
+</td>
+<td class="py-3">
+<span class="font-mono text-body-sm text-primary hover:underline cursor-pointer">#L-2024-001</span>
+</td>
+<td class="py-3 font-body-md text-body-md text-on-surface">
+                  3 days
+                </td>
+<td class="py-3 text-right font-body-md text-body-md font-bold text-on-surface tabular-nums">
+                  ₼ 420.00
+                </td>
+<td class="py-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-amber-50 text-amber-800 border border-amber-200">
+                    Late (+3d)
+                  </span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface transition-colors group">
+<td class="py-3 pr-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center font-label-sm text-label-sm text-on-surface font-semibold">
+                      TG
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Tural Gasimov</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">FIN: 4B88Y19</span>
+</div>
+</div>
+</td>
+<td class="py-3">
+<span class="font-mono text-body-sm text-primary hover:underline cursor-pointer">#L-2023-018</span>
+</td>
+<td class="py-3 font-body-md text-body-md text-on-surface">
+                  5 days
+                </td>
+<td class="py-3 text-right font-body-md text-body-md font-bold text-on-surface tabular-nums">
+                  ₼ 750.00
+                </td>
+<td class="py-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-red-100 text-red-800 border border-red-200 font-semibold">
+                    Overdue (+5d)
+                  </span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface transition-colors group">
+<td class="py-3 pr-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-red-100 text-red-900 flex items-center justify-center font-label-sm text-label-sm font-semibold">
+                      FT
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Farhad Taghiyev</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">FIN: 9Z11P76</span>
+</div>
+</div>
+</td>
+<td class="py-3">
+<span class="font-mono text-body-sm text-primary hover:underline cursor-pointer">#L-2024-004</span>
+</td>
+<td class="py-3 font-body-md text-body-md text-on-surface">
+                  12 days
+                </td>
+<td class="py-3 text-right font-body-md text-body-md font-bold text-error tabular-nums">
+                  ₼ 500.00
+                </td>
+<td class="py-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-red-600 text-white font-bold animate-pulse">
+                    Critical (+12d)
+                  </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Quick Action Queue Button -->
+<div class="pt-4 mt-2 border-t border-black/5 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Automated grace SMS notices dispatched</span>
+<button class="inline-flex items-center gap-1.5 text-primary hover:text-on-primary-container font-label-lg text-label-lg transition-colors" type="button">
+<span>Open Delinquency Resolution Queue</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Table 2: Top Earning Loans -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-black/5 flex flex-col justify-between">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Top Earning Loans</h2>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-primary/10 text-primary font-semibold">
+<span class="material-symbols-outlined text-xs">star</span>
+              Top yield assets
+            </span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Weighted IRR</span>
+</div>
+<!-- Table View -->
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-black/5 text-on-surface-variant font-label-md text-label-md pb-2">
+<th class="py-2.5 font-semibold">Loan ID</th>
+<th class="py-2.5 font-semibold">Customer</th>
+<th class="py-2.5 font-semibold text-right">Principal</th>
+<th class="py-2.5 font-semibold text-right">Revenue</th>
+<th class="py-2.5 font-semibold text-right">Yield</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-black/5">
+<!-- Row 1 -->
+<tr class="hover:bg-surface transition-colors">
+<td class="py-3">
+<span class="font-mono text-body-sm text-on-surface font-semibold">#L-2024-023</span>
+</td>
+<td class="py-3 font-label-lg text-label-lg text-on-surface">
+                  Leyla Aliyeva
+                </td>
+<td class="py-3 text-right font-body-md text-body-md text-on-surface tabular-nums">
+                  ₼ 12,000
+                </td>
+<td class="py-3 text-right font-body-md text-body-md font-bold text-emerald-700 tabular-nums">
+                  +₼ 3,240
+                </td>
+<td class="py-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-emerald-50 text-emerald-800 font-bold tabular-nums">
+                    27.0%
+                  </span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface transition-colors">
+<td class="py-3">
+<span class="font-mono text-body-sm text-on-surface font-semibold">#L-2024-031</span>
+</td>
+<td class="py-3 font-label-lg text-label-lg text-on-surface">
+                  Murad Hasanov
+                </td>
+<td class="py-3 text-right font-body-md text-body-md text-on-surface tabular-nums">
+                  ₼ 15,000
+                </td>
+<td class="py-3 text-right font-body-md text-body-md font-bold text-emerald-700 tabular-nums">
+                  +₼ 2,450
+                </td>
+<td class="py-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-emerald-50 text-emerald-800 font-bold tabular-nums">
+                    19.6%
+                  </span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface transition-colors">
+<td class="py-3">
+<span class="font-mono text-body-sm text-on-surface font-semibold">#L-2024-017</span>
+</td>
+<td class="py-3 font-label-lg text-label-lg text-on-surface">
+                  Elvin Mammadov
+                </td>
+<td class="py-3 text-right font-body-md text-body-md text-on-surface tabular-nums">
+                  ₼ 6,000
+                </td>
+<td class="py-3 text-right font-body-md text-body-md font-bold text-emerald-700 tabular-nums">
+                  +₼ 1,420
+                </td>
+<td class="py-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-emerald-50 text-emerald-800 font-bold tabular-nums">
+                    23.6%
+                  </span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface transition-colors">
+<td class="py-3">
+<span class="font-mono text-body-sm text-on-surface font-semibold">#L-2024-009</span>
+</td>
+<td class="py-3 font-label-lg text-label-lg text-on-surface">
+                  Nigar Ismayilova
+                </td>
+<td class="py-3 text-right font-body-md text-body-md text-on-surface tabular-nums">
+                  ₼ 4,500
+                </td>
+<td class="py-3 text-right font-body-md text-body-md font-bold text-emerald-700 tabular-nums">
+                  +₼ 1,890
+                </td>
+<td class="py-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-emerald-50 text-emerald-800 font-bold tabular-nums">
+                    24.2%
+                  </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Action Link -->
+<div class="pt-4 mt-2 border-t border-black/5 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Includes late fee markup calculations</span>
+<button class="inline-flex items-center gap-1.5 text-secondary hover:text-on-secondary-container font-label-lg text-label-lg transition-colors" type="button">
+<span>View All Facility Schedules</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>
