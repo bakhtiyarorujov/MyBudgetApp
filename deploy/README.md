@@ -41,7 +41,16 @@ The built `static/css/app.css` is committed, so the server never needs Node or t
 A free account must be renewed with "Run until 3 months from today" on the Web tab.
 
 ## Moving your data from the old app
-1. Copy the old app's `db.sqlite3` somewhere (do not point the importer at the live file on the old site).
-2. `python manage.py import_legacy --db /path/to/old/db.sqlite3 --schema` prints the old tables' columns.
-3. `python manage.py import_legacy --db /path/to/old/db.sqlite3 --dry-run` does everything, prints the summary and rolls back.
-4. When the numbers match the old dashboard, run it again without `--dry-run`, on an empty new database.
+1. Copy the old app's `db.sqlite3` somewhere private (not `static/` or `media/`); the importer opens it read-only and never changes it.
+2. Run the migrations on an empty database, then a test run that saves nothing:
+   `python manage.py import_legacy --db /path/to/old/db.sqlite3 --dry-run`
+3. Compare the printed totals with the old dashboard. For the backup that was checked, a correct run prints
+   23 customers, 41 loans (33 active, 8 completed), 241 payments, 18 transfers, Available AZN 8,229.00, AZN reserve 5,695.00,
+   USD/EUR 0.00 and remaining 44,197.00.
+4. Run it for real without `--dry-run`. It refuses to run if the new database already has customers or loans (`--allow-existing` overrides).
+5. On PythonAnywhere, upload the old file, run the same command, then delete the upload.
+
+Notes it prints: Available AZN rebuilt from history was 8,179 while the old app showed 8,229, so one +50 adjustment entry (dated the day you run it) is added;
+three payments are dated 1 December 2026 (in the future) and import as they are; loan start dates move from UTC to Baku time, so a loan created late in the
+evening moves to the next day with its due dates. Old data has no late payments, and FIN, phone, city and loan purpose start empty.
+`--schema` prints the old tables and columns.
