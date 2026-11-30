@@ -1,0 +1,40 @@
+{% load i18n %}
+{% url 'payments:create' as create_url %}
+<form method="post" action="{{ create_url }}{% if loan %}?loan={{ loan.code }}{% endif %}" class="flex flex-col gap-4" novalidate
+      {% if htmx %}hx-post="{{ create_url }}{% if loan %}?loan={{ loan.code }}{% endif %}" hx-target="#modal-root"{% endif %}>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% if loan %}<input type="hidden" name="loan_code" value="{{ loan.code }}">{% endif %}
+  {% if form.non_field_errors %}<div class="p-3 rounded-xl bg-error-container text-on-error-container text-body-sm" role="alert">{{ form.non_field_errors.0 }}</div>{% endif %}
+  {% if loan %}
+    <div class="rounded-xl bg-surface-container-low px-4 py-3">
+      <p class="font-semibold">{{ loan.code }} · {{ loan.customer.full_name }}</p>
+      <p class="text-body-sm text-on-surface-variant money">{% blocktranslate with a=loan.monthly_payment|azn %}Monthly payment {{ a }}{% endblocktranslate %}</p>
+    </div>
+  {% else %}
+    <div>
+      <label for="{{ form.loan.id_for_label }}" class="field-label">{{ form.loan.label }}</label>
+      <select name="loan" id="{{ form.loan.id_for_label }}" class="field-input" hx-get="{{ create_url }}" hx-trigger="change" hx-target="#modal-root">
+        <option value="">—</option>
+        {% for l in form.fields.loan.queryset %}<option value="{{ l.code }}">{{ l.code }} · {{ l.customer.full_name }}</option>{% endfor %}
+      </select>
+      {% for e in form.loan.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}
+    </div>
+  {% endif %}
+  <div class="grid grid-cols-2 gap-4">
+    {% include "components/form_field.html" with field=form.amount %}
+    {% include "components/form_field.html" with field=form.paid_on %}
+  </div>
+  {% include "components/form_field.html" with field=form.is_late %}
+  {% include "components/form_field.html" with field=form.note %}
+  {% if loan %}
+  <div id="payment-preview" hx-get="{{ create_url }}?loan={{ loan.code }}&preview=1" hx-trigger="input from:#{{ form.amount.id_for_label }} delay:200ms" hx-include="#{{ form.amount.id_for_label }}" hx-target="this">
+    {% include "payments/_preview.html" with p=preview %}
+  </div>
+  {% endif %}
+  <div class="flex justify-end gap-2">
+    {% translate "Cancel" as cancel_label %}{% translate "Confirm payment" as ok_label %}
+    {% include "components/button.html" with label=cancel_label variant="ghost" extra="data-modal-close" %}
+    {% include "components/button.html" with label=ok_label type="submit" %}
+  </div>
+</form>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Record payment" %}{% endblock %}
+{% block content %}
+  <h1 class="font-headline-lg text-headline-lg-mobile desk:text-headline-lg uppercase tracking-wider">{% translate "Record payment" %}</h1>
+  <div class="card p-6 max-w-lg">{% include "payments/_form.html" %}</div>
+{% endblock %}

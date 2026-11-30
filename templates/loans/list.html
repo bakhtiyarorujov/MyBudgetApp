@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Loans" %}{% endblock %}
+{% block page_action %}
+  {% url 'loans:export' as export_base %}{% url 'loans:create' as create_url %}
+  {% translate "Export CSV" as export_label %}{% translate "New loan" as new_label %}
+  {% include "components/button.html" with label=export_label variant="ghost" icon="file_download" href=export_base|add:"?"|add:request.GET.urlencode %}
+  {% include "components/button.html" with label=new_label icon="add" href=create_url %}
+{% endblock %}
+{% block fab %}
+  <a href="{% url 'loans:create' %}" aria-label="{% translate 'New loan' %}" class="desk:hidden fixed right-4 bottom-20 z-30 w-14 h-14 rounded-full bg-primary-container text-on-action shadow-glow-lg flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">add</span></a>
+{% endblock %}
+
+{% block content %}
+  <h1 class="font-headline-lg text-headline-lg-mobile desk:text-headline-lg uppercase tracking-wider">{% translate "Loans" %}</h1>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 desk:grid-cols-4 gap-4">
+    {% translate "Active loans" as l1 %}{% translate "Due this month" as l2 %}{% translate "Delayed" as l3 %}{% translate "Average markup" as l4 %}
+    {% blocktranslate with a=stats.active_remaining|azn asvar h1 %}{{ a }} remaining{% endblocktranslate %}
+    {% blocktranslate with r=stats.due.received_count e=stats.due.expected_count asvar h2 %}{{ r }} of {{ e }} received{% endblocktranslate %}
+    {% include "components/stat_card.html" with label=l1 value=stats.active_count icon="payments" hint=h1 %}
+    {% include "components/stat_card.html" with label=l2 value=stats.due.expected_amount|azn icon="event_upcoming" hint=h2 %}
+    {% include "components/stat_card.html" with label=l3 value=stats.delayed_count icon="warning" %}
+    {% if stats.avg_markup is None %}{% include "components/stat_card.html" with label=l4 value="–" icon="percent" %}
+    {% else %}{% include "components/stat_card.html" with label=l4 value=stats.avg_markup|floatformat:1|add:"%" icon="percent" %}{% endif %}
+  </div>
+
+  <form method="get" class="card p-4 flex flex-col desk:flex-row desk:flex-wrap desk:items-center gap-3"
+        hx-get="{% url 'loans:list' %}" hx-trigger="input changed delay:300ms from:#id_q, change from:.loan-filter" hx-target="#loan-results" hx-push-url="true">
+    <input type="hidden" name="status" value="{{ filters.tab }}">
+    <div class="relative flex-1 min-w-[220px] max-w-md">
+      <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg pointer-events-none" aria-hidden="true">search</span>
+      <input id="id_q" type="search" name="q" value="{{ filters.q }}" autocomplete="off" aria-label="{% translate 'Search loans' %}" placeholder="{% translate 'Search by code or customer…' %}"
+             class="w-full h-11 pl-10 pr-4 rounded-xl bg-surface-container-low text-on-surface text-body-sm placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary-container">
+    </div>
+    <select name="customer" aria-label="{% translate 'Customer' %}" class="loan-filter h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-label-md">
+      <option value="">{% translate "All customers" %}</option>
+      {% for c in customers %}<option value="{{ c.pk }}" {% if filters.customer == c.pk %}selected{% endif %}>{{ c.full_name }}</option>{% endfor %}
+    </select>
+    <select name="year" aria-label="{% translate 'Year' %}" class="loan-filter h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-label-md">
+      <option value="">{% translate "All years" %}</option>
+      {% for y in years %}<option value="{{ y }}" {% if filters.year == y %}selected{% endif %}>{{ y }}</option>{% endfor %}
+    </select>
+    <select name="sort" aria-label="{% translate 'Sort' %}" class="loan-filter h-11 px-3 rounded-xl bg-surface-container-low text-on-surface text-label-md">
+      <option value="newest" {% if filters.sort == "newest" %}selected{% endif %}>{% translate "Newest" %}</option>
+      <option value="principal" {% if filters.sort == "principal" %}selected{% endif %}>{% translate "Principal (high to low)" %}</option>
+      <option value="remaining" {% if filters.sort == "remaining" %}selected{% endif %}>{% translate "Remaining (high to low)" %}</option>
+      <option value="next_due" {% if filters.sort == "next_due" %}selected{% endif %}>{% translate "Next payment (soonest)" %}</option>
+      <option value="code" {% if filters.sort == "code" %}selected{% endif %}>{% translate "Code" %}</option>
+    </select>
+  </form>
+
+  <div id="loan-results" class="flex flex-col gap-4">{% include "loans/_results.html" %}</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% load i18n %}
+<div class="flex flex-wrap items-center gap-3">
+  <div class="flex items-center gap-1 p-1 bg-surface-container-low rounded-xl overflow-x-auto max-w-full">
+    {% for key, label, count in tabs %}
+      <a href="{% querystring status=key page=None %}" {% if filters.tab == key %}aria-current="true"{% endif %}
+         class="px-3.5 py-1.5 rounded-lg font-label-md text-label-md whitespace-nowrap transition-all {% if filters.tab == key %}bg-surface-container-lowest text-on-surface shadow-sm{% elif key == 'delayed' %}text-error hover:bg-error-container/40{% else %}text-on-surface-variant hover:text-on-surface{% endif %}">
+        {{ label }} <span class="font-normal opacity-70 money">{{ count }}</span>
+      </a>
+    {% endfor %}
+  </div>
+  {% if filters.q %}<a href="{% querystring q=None page=None %}" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm">“{{ filters.q }}” <span class="material-symbols-outlined text-sm" aria-label="{% translate 'Remove filter' %}">close</span></a>{% endif %}
+  {% if customer_filter %}<a href="{% querystring customer=None page=None %}" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm">{{ customer_filter.full_name }} <span class="material-symbols-outlined text-sm" aria-label="{% translate 'Remove filter' %}">close</span></a>{% endif %}
+  {% if filters.year %}<a href="{% querystring year=None page=None %}" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm">{{ filters.year }} <span class="material-symbols-outlined text-sm" aria-label="{% translate 'Remove filter' %}">close</span></a>{% endif %}
+</div>
+
+{% if page.object_list %}
+  <div class="hidden desk:block card overflow-hidden">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-surface-container-low/70 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+          <th scope="col" class="py-3.5 px-5">{% translate "Loan" %}</th>
+          <th scope="col" class="py-3.5 px-4">{% translate "Customer" %}</th>
+          <th scope="col" class="py-3.5 px-4 text-right">{% translate "Principal" %}</th>
+          <th scope="col" class="py-3.5 px-4 text-right">{% translate "Monthly" %}</th>
+          <th scope="col" class="py-3.5 px-4 w-40">{% translate "Progress" %}</th>
+          <th scope="col" class="py-3.5 px-4 text-right">{% translate "Remaining" %}</th>
+          <th scope="col" class="py-3.5 px-4">{% translate "Next payment" %}</th>
+          <th scope="col" class="py-3.5 px-5">{% translate "Status" %}</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[var(--card-border)]">
+        {% for l in page %}
+        <tr class="hover:bg-surface-container-low/60 transition-colors cursor-pointer" onclick="location.href='{{ l.get_absolute_url }}'">
+          <td class="py-3 px-5 font-semibold"><a href="{{ l.get_absolute_url }}" class="text-primary hover:underline">{{ l.code }}</a></td>
+          <td class="py-3 px-4">{{ l.customer.full_name }}</td>
+          <td class="py-3 px-4 text-right money">{{ l.principal|azn }}</td>
+          <td class="py-3 px-4 text-right money">{{ l.monthly_payment|azn }}</td>
+          <td class="py-3 px-4"><div class="flex items-center gap-2"><div class="flex-1">{% include "components/progress_bar.html" with value=l.progress_pct %}</div><span class="text-body-sm text-on-surface-variant money">{{ l.paid_count }}/{{ l.term_months }}</span></div></td>
+          <td class="py-3 px-4 text-right money font-semibold">{{ l.remaining|azn }}</td>
+          <td class="py-3 px-4 money text-on-surface-variant">{{ l.next_due_date|date:"SHORT_DATE_FORMAT"|default:"–" }}</td>
+          <td class="py-3 px-5">{% include "components/status_pill.html" with status=l.health %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="desk:hidden flex flex-col gap-3">
+    {% for l in page %}
+    <a href="{{ l.get_absolute_url }}" class="card p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <span class="flex flex-col min-w-0"><span class="font-semibold text-primary">{{ l.code }}</span><span class="text-body-sm text-on-surface-variant truncate">{{ l.customer.full_name }}</span></span>
+        {% include "components/status_pill.html" with status=l.health %}
+      </div>
+      {% include "components/progress_bar.html" with value=l.progress_pct %}
+      <dl class="grid grid-cols-3 gap-2 text-body-sm">
+        <div><dt class="text-on-surface-variant">{% translate "Principal" %}</dt><dd class="money font-semibold">{{ l.principal|azn }}</dd></div>
+        <div><dt class="text-on-surface-variant">{% translate "Remaining" %}</dt><dd class="money font-semibold">{{ l.remaining|azn }}</dd></div>
+        <div><dt class="text-on-surface-variant">{% translate "Next payment" %}</dt><dd class="money font-semibold">{{ l.next_due_date|date:"SHORT_DATE_FORMAT"|default:"–" }}</dd></div>
+      </dl>
+    </a>
+    {% endfor %}
+  </div>
+  {% include "components/pagination.html" %}
+{% elif filters.q or filters.customer or filters.year or filters.tab != "all" %}
+  {% include "components/empty_state.html" with icon="search_off" text=_("No loans match these filters.") %}
+{% else %}
+  {% url 'loans:create' as create_url %}
+  {% include "components/empty_state.html" with icon="request_quote" text=_("No loans yet. Create your first loan.") action_label=_("New loan") action_url=create_url %}
+{% endif %}

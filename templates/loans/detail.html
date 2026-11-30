@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ loan.code }}{% endblock %}
+{% block page_action %}
+  {% url 'loans:pdf' loan.code as pdf_url %}{% url 'payments:create' as pay_url %}
+  {% translate "Download PDF" as pdf_label %}{% translate "Record payment" as pay_label %}
+  {% include "components/button.html" with label=pdf_label variant="ghost" icon="picture_as_pdf" href=pdf_url %}
+  {% if loan.status == "active" %}{% include "components/button.html" with label=pay_label icon="payments" extra='hx-get="'|add:pay_url|add:'?loan='|add:loan.code|add:'" hx-target="#modal-root"' %}{% endif %}
+  {% include "loans/_menu.html" %}
+{% endblock %}
+{% block fab %}
+  {% if loan.status == "active" %}{% url 'payments:create' as pay_url %}
+  <button type="button" hx-get="{{ pay_url }}?loan={{ loan.code }}" hx-target="#modal-root" aria-label="{% translate 'Record payment' %}" class="desk:hidden fixed right-4 bottom-20 z-30 w-14 h-14 rounded-full bg-primary-container text-on-action shadow-glow-lg flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">payments</span></button>{% endif %}
+{% endblock %}
+
+{% block content %}
+  <a href="{% url 'loans:list' %}" class="inline-flex items-center gap-1 text-label-md text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>{% translate "Loans" %}</a>
+
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <h1 class="font-headline-lg text-headline-lg-mobile desk:text-headline-lg uppercase tracking-wider">{{ loan.code }}</h1>
+      {% include "components/status_pill.html" with status=health %}
+      <a href="{{ loan.customer.get_absolute_url }}" class="text-body-lg text-primary hover:underline">{{ loan.customer.full_name }}</a>
+    </div>
+    <div class="desk:hidden">{% include "loans/_menu.html" with menu_id="loan-menu-m" %}</div>
+  </div>
+  {% if overdue %}<div class="rounded-xl bg-error-container text-on-error-container px-4 py-3 text-body-md flex items-center gap-2" role="alert"><span class="material-symbols-outlined" aria-hidden="true">warning</span>{% blocktranslate count n=overdue %}{{ n }} installment is overdue.{% plural %}{{ n }} installments are overdue.{% endblocktranslate %}</div>{% endif %}
+
+  <section class="card p-6 grid grid-cols-1 desk:grid-cols-3 gap-6 items-center">
+    <div class="desk:col-span-1">
+      <p class="font-label-md text-label-md text-on-surface-variant">{% translate "Remaining" %}</p>
+      <p class="font-display-hero text-display-hero-mobile desk:text-display-hero money uppercase text-on-surface">{{ loan.remaining|azn }}</p>
+    </div>
+    <div class="desk:col-span-2 flex flex-col gap-2">
+      {% blocktranslate with p=loan.paid_count t=loan.term_months asvar months_text %}{{ p }} of {{ t }} months{% endblocktranslate %}
+      {% include "components/progress_bar.html" with value=loan.progress_pct label=_("Progress") detail=months_text %}
+      <dl class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3 text-body-md">
+        <div><dt class="text-on-surface-variant">{% translate "Principal" %}</dt><dd class="money font-semibold">{{ loan.principal|azn }}</dd></div>
+        <div><dt class="text-on-surface-variant">{% translate "Monthly payment" %}</dt><dd class="money font-semibold">{{ loan.monthly_payment|azn }}</dd></div>
+        <div><dt class="text-on-surface-variant">{% translate "Revenue" %}</dt><dd class="money font-semibold text-success">{{ loan.revenue|azn }} <span class="text-on-surface-variant font-normal">· {{ loan.markup_pct|floatformat:1 }}%</span></dd></div>
+        <div><dt class="text-on-surface-variant">{% translate "Total repayable" %}</dt><dd class="money font-semibold">{{ loan.total_repayable|azn }}</dd></div>
+        <div><dt class="text-on-surface-variant">{% translate "Start date" %}</dt><dd class="money font-semibold">{{ loan.start_date|date:"SHORT_DATE_FORMAT" }}</dd></div>
+        <div><dt class="text-on-surface-variant">{% translate "Maturity" %}</dt><dd class="money font-semibold">{{ loan.maturity_date|date:"SHORT_DATE_FORMAT" }}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 desk:grid-cols-3 gap-6 items-start">
+    <section class="desk:col-span-2 flex flex-col gap-3">
+      <h2 class="font-headline-sm text-headline-sm">{% translate "Payment schedule" %}</h2>
+      <div class="card overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead><tr class="bg-surface-container-low/70 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+            <th scope="col" class="py-3 px-4">{% translate "No." %}</th><th scope="col" class="py-3 px-4">{% translate "Due date" %}</th>
+            <th scope="col" class="py-3 px-4">{% translate "Status" %}</th><th scope="col" class="py-3 px-4 text-right">{% translate "Amount" %}</th></tr></thead>
+          <tbody class="divide-y divide-[var(--card-border)]">
+            {% for i in schedule %}
+            <tr>
+              <td class="py-2.5 px-4 money">{{ i.no }}</td>
+              <td class="py-2.5 px-4 money">{{ i.due_date|date:"SHORT_DATE_FORMAT" }}</td>
+              <td class="py-2.5 px-4">{% include "components/status_pill.html" with status=i.status %}{% if i.payment and i.payment.days_after_due > 0 %} <span class="text-body-sm text-on-surface-variant">{% blocktranslate with d=i.payment.days_after_due %}{{ d }} days after due{% endblocktranslate %}</span>{% endif %}</td>
+              <td class="py-2.5 px-4 text-right money">{% if i.payment %}{{ i.payment.amount|azn }}{% else %}<span class="text-on-surface-variant">{{ loan.monthly_payment|azn }}</span>{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="flex flex-col gap-6">
+      <section class="card p-6 flex flex-col gap-3">
+        <h2 class="font-headline-sm text-headline-sm">{% translate "Collateral & purpose" %}</h2>
+        <p class="text-body-md {% if loan.purpose %}text-on-surface{% else %}text-on-surface-variant{% endif %}">{{ loan.purpose|default:"–" }}</p>
+        <h2 class="font-headline-sm text-headline-sm pt-2">{% translate "Note" %}</h2>
+        {% include "loans/_note.html" %}
+      </section>
+      <section class="card p-6 flex flex-col gap-3">
+        <h2 class="font-headline-sm text-headline-sm">{% translate "Payment history" %}</h2>
+        {% if payments %}
+          <ul class="divide-y divide-[var(--card-border)]">
+            {% for p in payments %}
+            <li class="py-2.5 flex items-center justify-between gap-3">
+              <span class="flex flex-col"><span class="money font-semibold">{{ p.amount|azn }}</span>
+                <span class="text-body-sm text-on-surface-variant">{{ p.paid_on|date:"SHORT_DATE_FORMAT" }} · {% blocktranslate with n=p.installment_no %}Month {{ n }}{% endblocktranslate %}{% if p.is_late %} · {% translate "Paid late" %}{% endif %}</span>
+                {% if p.note %}<span class="text-body-sm text-on-surface-variant">{{ p.note }}</span>{% endif %}</span>
+              {% if p.pk == latest_payment_id %}
+                <button type="button" data-modal-open="delete-payment" aria-label="{% translate 'Delete latest payment' %}" class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/40"><span class="material-symbols-outlined text-xl" aria-hidden="true">delete</span></button>
+              {% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-body-md text-on-surface-variant">{% translate "No payments yet." %}</p>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+{% endblock %}
+
+{% block modals %}
+  {% url 'loans:complete' loan.code as complete_url %}{% url 'loans:cancel' loan.code as cancel_url %}{% url 'loans:delete' loan.code as delete_url %}
+  {% include "components/confirm_modal.html" with id="confirm-complete" title=_("Mark as completed?") message=_("The loan is closed without adding any payments. You can reopen it later.") action=complete_url confirm_label=_("Mark completed") %}
+  {% include "components/confirm_modal.html" with id="confirm-cancel" title=_("Cancel this loan?") message=_("The loan is kept in your history as cancelled. Recorded payments and cash movements are not changed.") action=cancel_url confirm_label=_("Cancel loan") danger=True %}
+  {% include "components/confirm_modal.html" with id="confirm-delete" title=_("Delete this loan?") message=_("This permanently removes the loan and its disbursement from your cash.") action=delete_url confirm_label=_("Delete loan") danger=True %}
+  {% if latest_payment_id %}{% url 'payments:delete' latest_payment_id as del_pay %}
+  {% include "components/confirm_modal.html" with id="delete-payment" title=_("Delete the latest payment?") message=_("The payment and its cash entry are removed. This cannot be undone.") action=del_pay confirm_label=_("Delete payment") danger=True %}{% endif %}
+{% endblock %}

@@ -53,8 +53,15 @@ def customer_detail(request, pk):
         new_loan_url = reverse("loans:create") + f"?customer={customer.pk}"
     except NoReverseMatch:
         new_loan_url = ""  # Loans arrive in Phase 3
+    tab = request.GET.get("tab", "all")
+    tab = tab if tab in ("all", "active", "completed") else "all"
     return render(request, "customers/detail.html", {
         "customer": customer,
+        "loans": selectors.customer_loans(customer, tab),
+        "tab": tab,
+        "loan_tabs": [("all", _("All")), ("active", _("Active")), ("completed", _("Completed"))],
+        "timeline": selectors.customer_timeline(customer),
+        "paid_pct": int(customer.total_paid * 100 / (customer.total_paid + customer.remaining)) if (customer.total_paid + customer.remaining) > 0 else 0,
         "reliability": selectors.reliability(customer),
         "new_loan_url": new_loan_url,
     })

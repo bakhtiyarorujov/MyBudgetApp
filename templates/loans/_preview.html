@@ -1,0 +1,36 @@
+{% load i18n %}
+<div class="rounded-xl bg-secondary text-on-secondary p-6 flex flex-col gap-4 shadow-card">
+  <h2 class="font-label-md text-label-md uppercase tracking-wider opacity-80">{% translate "Live summary" %}</h2>
+  {% if ready %}
+    <div>
+      <p class="text-label-md opacity-80">{% translate "Total repayable" %}</p>
+      <p class="font-headline-lg text-headline-lg money">{{ total|azn }}</p>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div><p class="text-label-md opacity-80">{% translate "Revenue" %}</p><p class="text-headline-sm font-bold money">{{ revenue|azn }}</p></div>
+      <div><p class="text-label-md opacity-80">{% translate "Markup" %}</p><p class="text-headline-sm font-bold money">{{ markup|floatformat:1 }}%</p></div>
+      {% if first_due %}
+      <div><p class="text-label-md opacity-80">{% translate "First due" %}</p><p class="font-semibold">{{ first_due|date:"SHORT_DATE_FORMAT" }}</p></div>
+      <div><p class="text-label-md opacity-80">{% translate "Last due" %}</p><p class="font-semibold">{{ last_due|date:"SHORT_DATE_FORMAT" }}</p></div>
+      {% endif %}
+    </div>
+    <div class="rounded-lg bg-black/15 px-4 py-3">
+      <p class="text-label-md opacity-80">{% translate "Available AZN after this loan" %}</p>
+      <p class="text-headline-sm font-bold money">{{ available_after|azn }}</p>
+    </div>
+    {% if over %}
+      <p class="flex items-start gap-2 rounded-lg bg-tertiary-container text-on-tertiary-container px-3 py-2 text-body-sm font-semibold" role="alert">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">warning</span>{% translate "The principal is more than the available lending cash. You can still save the loan." %}</p>
+    {% endif %}
+    {% if upcoming %}
+      <div>
+        <p class="text-label-md opacity-80 mb-1">{% translate "Next installments" %}</p>
+        <ul class="divide-y divide-white/15 text-body-md">
+          {% for n, d in upcoming %}<li class="flex justify-between py-1.5"><span>{% blocktranslate %}Month {{ n }}{% endblocktranslate %} · {{ d|date:"SHORT_DATE_FORMAT" }}</span><span class="money font-semibold">{{ monthly|azn }}</span></li>{% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  {% else %}
+    <p class="text-body-md opacity-90">{% translate "Enter the principal, term and monthly payment to see the totals." %}</p>
+  {% endif %}
+</div>

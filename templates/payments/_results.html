@@ -1,0 +1,45 @@
+{% load i18n %}
+<p class="text-body-md text-on-surface-variant money">{% blocktranslate with n=summary.count t=summary.total|azn l=summary.late %}{{ n }} payments · {{ t }} · {{ l }} late{% endblocktranslate %}</p>
+{% if groups %}
+  <div class="hidden desk:block card overflow-hidden">
+    <table class="w-full text-left border-collapse">
+      <thead><tr class="bg-surface-container-low/70 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+        <th scope="col" class="py-3.5 px-5">{% translate "Date" %}</th><th scope="col" class="py-3.5 px-4">{% translate "Customer" %}</th>
+        <th scope="col" class="py-3.5 px-4">{% translate "Loan" %}</th><th scope="col" class="py-3.5 px-4">{% translate "Installment" %}</th>
+        <th scope="col" class="py-3.5 px-4 text-right">{% translate "Amount" %}</th><th scope="col" class="py-3.5 px-5">{% translate "Status" %}</th></tr></thead>
+      {% for g in groups %}
+      <tbody class="divide-y divide-[var(--card-border)]">
+        <tr class="bg-surface-container-low/40"><th colspan="4" scope="colgroup" class="py-2 px-5 text-left font-label-md text-label-md text-on-surface-variant">{{ g.month|date:"F Y" }} · {{ g.count }}</th>
+          <td class="py-2 px-4 text-right money font-semibold">{{ g.total|azn }}</td><td></td></tr>
+        {% for p in g.rows %}
+        <tr class="hover:bg-surface-container-low/60">
+          <td class="py-3 px-5 money">{{ p.paid_on|date:"SHORT_DATE_FORMAT" }}</td>
+          <td class="py-3 px-4"><a href="{{ p.loan.customer.get_absolute_url }}" class="hover:underline">{{ p.loan.customer.full_name }}</a></td>
+          <td class="py-3 px-4"><a href="{{ p.loan.get_absolute_url }}" class="text-primary hover:underline">{{ p.loan.code }}</a></td>
+          <td class="py-3 px-4">{% blocktranslate with n=p.installment_no t=p.loan.term_months %}Month {{ n }} of {{ t }}{% endblocktranslate %}</td>
+          <td class="py-3 px-4 text-right money font-semibold">{{ p.amount|azn }}</td>
+          <td class="py-3 px-5">{% if p.is_late %}{% include "components/status_pill.html" with status="paid_late" %}{% else %}{% include "components/status_pill.html" with status="paid" %}{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="desk:hidden flex flex-col gap-3">
+    {% for g in groups %}
+      <p class="font-label-md text-label-md text-on-surface-variant pt-1">{{ g.month|date:"F Y" }} · {{ g.total|azn }}</p>
+      {% for p in g.rows %}
+      <a href="{{ p.loan.get_absolute_url }}" class="card p-4 flex items-center justify-between gap-3">
+        <span class="flex flex-col min-w-0"><span class="font-semibold truncate">{{ p.loan.customer.full_name }}</span>
+          <span class="text-body-sm text-on-surface-variant">{{ p.loan.code }} · {% blocktranslate with n=p.installment_no t=p.loan.term_months %}Month {{ n }} of {{ t }}{% endblocktranslate %} · {{ p.paid_on|date:"SHORT_DATE_FORMAT" }}</span></span>
+        <span class="flex flex-col items-end gap-1"><span class="money font-semibold">{{ p.amount|azn }}</span>{% if p.is_late %}{% include "components/status_pill.html" with status="paid_late" %}{% else %}{% include "components/status_pill.html" with status="paid" %}{% endif %}</span>
+      </a>
+      {% endfor %}
+    {% endfor %}
+  </div>
+  {% include "components/pagination.html" %}
+{% elif filters.q or filters.date_from or filters.date_to or filters.customer or filters.status != "all" %}
+  {% include "components/empty_state.html" with icon="search_off" text=_("No payments match these filters.") %}
+{% else %}
+  {% include "components/empty_state.html" with icon="payments" text=_("No payments yet. Record the first one from a loan.") %}
+{% endif %}

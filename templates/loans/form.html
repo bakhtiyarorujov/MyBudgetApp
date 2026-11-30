@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if loan %}{% translate "Edit loan" %}{% else %}{% translate "New loan" %}{% endif %}{% endblock %}
+{% block content %}
+  <h1 class="font-headline-lg text-headline-lg-mobile desk:text-headline-lg uppercase tracking-wider">{% if loan %}{% blocktranslate with c=loan.code %}Edit loan {{ c }}{% endblocktranslate %}{% else %}{% translate "New loan" %}{% endif %}</h1>
+  <form method="post" id="loan-form" novalidate class="grid grid-cols-1 desk:grid-cols-12 gap-6 items-start"
+        hx-get="{% url 'loans:preview' %}" hx-trigger="load, input delay:200ms, change" hx-target="#loan-preview" hx-swap="innerHTML"
+        {% if loan %}hx-vals='{"editing": "{{ loan.code }}"}'{% endif %}>
+    {% csrf_token %}
+    <div class="desk:col-span-7 card p-6 flex flex-col gap-5">
+      {% if form.non_field_errors %}<div class="p-3 rounded-xl bg-error-container text-on-error-container text-body-sm" role="alert">{{ form.non_field_errors.0 }}</div>{% endif %}
+      <div>
+        <div class="flex items-end justify-between"><label for="{{ form.customer.id_for_label }}" class="field-label">{{ form.customer.label }}</label>
+          <a href="{% url 'customers:create' %}" class="text-label-md text-secondary hover:underline mb-1">{% translate "Add one" %}</a></div>
+        {{ form.customer }}
+        {% for e in form.customer.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}
+      </div>
+      {% include "components/form_field.html" with field=form.principal %}
+      <div>
+        <label for="{{ form.term_months.id_for_label }}" class="field-label">{{ form.term_months.label }}</label>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          {% for t in term_choices %}<button type="button" data-term="{{ t }}" class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-label-md text-on-surface-variant hover:text-on-surface data-[active=true]:bg-inverse-surface data-[active=true]:text-inverse-on-surface">{{ t }}</button>{% endfor %}
+        </div>
+        {{ form.term_months }}
+        {% for e in form.term_months.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}
+      </div>
+      {% include "components/form_field.html" with field=form.monthly_payment %}
+      {% include "components/form_field.html" with field=form.start_date %}
+      {% include "components/form_field.html" with field=form.purpose %}
+      {% include "components/form_field.html" with field=form.note %}
+      <div class="flex justify-end gap-2">
+        {% translate "Cancel" as cancel_label %}
+        {% if loan %}{% include "components/button.html" with label=cancel_label variant="ghost" href=loan.get_absolute_url %}{% translate "Save" as save_label %}
+        {% else %}{% url 'loans:list' as back %}{% include "components/button.html" with label=cancel_label variant="ghost" href=back %}{% translate "Create loan" as save_label %}{% endif %}
+        {% include "components/button.html" with label=save_label type="submit" %}
+      </div>
+    </div>
+    <aside class="desk:col-span-5 desk:sticky desk:top-24"><div id="loan-preview"></div></aside>
+  </form>
+{% endblock %}
+{% block extra_js %}
+<script>
+  (function () {
+    var input = document.getElementById("{{ form.term_months.id_for_label }}");
+    var chips = document.querySelectorAll("[data-term]");
+    function mark() { chips.forEach(function (c) { c.dataset.active = String(c.dataset.term === input.value); }); }
+    chips.forEach(function (c) { c.addEventListener("click", function () { input.value = c.dataset.term; mark(); input.dispatchEvent(new Event("input", { bubbles: true })); }); });
+    input.addEventListener("input", mark); mark();
+  })();
+</script>
+{% endblock %}

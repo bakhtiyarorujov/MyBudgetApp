@@ -36,7 +36,7 @@ Settings: `config/settings/{base,dev,prod}.py` (default `dev`; the WSGI file def
 - Don't invent features that aren't in the spec. If unclear, take the smallest reasonable choice and note it.
 
 ## Build plan
-1 Skeleton (done) · 2 Customers (done) · 3 Loans and payments (+PDF) · 4 Treasury and rates (`fetch_rates`) · 5 Dashboard and reports · 6 Polish and AZ translations · 7 `import_legacy`, PythonAnywhere files, `backup_db`. One phase at a time; commit and summarise at the end of each.
+1 Skeleton (done) · 2 Customers (done) · 3 Loans and payments (+PDF) (done) · 4 Treasury and rates (`fetch_rates`) · 5 Dashboard and reports · 6 Polish and AZ translations · 7 `import_legacy`, PythonAnywhere files, `backup_db`. One phase at a time; commit and summarise at the end of each.
 
 ## Spec choices made so far (Phase 1)
 - Nav links for pages not built yet render disabled (see `apps/core/context_processors.py`) and light up automatically when their URL names exist.
@@ -51,3 +51,15 @@ Settings: `config/settings/{base,dev,prod}.py` (default `dev`; the WSGI file def
 - FIN: 7 letters/digits, upper-cased; unique only when set (conditional constraint).
 - Search is case-insensitive for ASCII only (SQLite `icontains`); Azerbaijani letters such as ə, ı match by exact case.
 - Status tabs and pagination are normal links; the search box and sort use htmx and update the URL. CSV export follows the current filters and neutralises spreadsheet formulas.
+
+## Spec choices made in Phase 3 (Loans and payments)
+- `treasury.CashEntry` exists now (loans and payments write to the ledger); the rest of treasury (investments, cash out, transfers, rates, page) is Phase 4. `treasury.selectors.balance()` / `available_lending()` are the only balance readers.
+- One health rule: `loans.services.loan_health()` (active / delayed / completed / cancelled). The list, tabs, stats and customer figures all call it (customer "delayed" goes through `loans.selectors.delayed_loan_ids()`). A late-ticked payment or an overdue unpaid installment on an active loan means Delayed.
+- Overdue = unpaid installment with due date before today on an active loan. Due soon = within 7 days (spec assumption), active loans only. Completed/cancelled loans show unpaid installments as Upcoming.
+- Only active loans take payments. Cancelled is terminal (no reopen); only a completed loan can be reopened. Cancel keeps all cash history. Delete is offered only when a loan has no payments.
+- Editing a loan: principal and start date update the same disbursement entry; payments' stored due dates follow a changed start date; the term can't go below the payments already recorded, and setting it equal to them completes the loan.
+- Loan codes: `L-<year of creation>-NNN`, running number per year.
+- Customer figures: cancelled loans are excluded from loaned / remaining / monthly / revenue (revenue = monthly × term − principal, i.e. expected, not realised); payments already received still count as paid. Reliability = no late payment and nothing delayed.
+- "Due this month" = installments due this month on non-cancelled loans (unpaid ones only while active); "received" = those with a payment. The Phase 5 dashboard card reuses `loans.selectors.monthly_due`.
+- Record-payment modal is an htmx-loaded `<dialog>`; without JS `/payments/new/` renders a normal page. Choosing a loan in the picker reloads the modal for that loan.
+- PDF statement uses bundled DejaVu fonts (`apps/loans/fonts/`) so Azerbaijani letters print; amounts say "AZN" because DejaVu has no ₼ glyph.

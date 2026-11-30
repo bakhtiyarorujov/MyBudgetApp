@@ -1,14 +1,9 @@
-"""Read-side queries for customers.
-
-Loan-derived columns (active loans, totals, delayed flag...) are produced by
-``with_loan_stats``. The Loan/Payment models arrive in Phase 3; until then every
-figure is a constant zero so the list, filters and tabs already work end to end.
-Phase 3 only has to replace the body of ``with_loan_stats`` with DB aggregates.
-"""
+"""Read-side queries for customers (loan figures are DB aggregates, see with_loan_stats)."""
 from dataclasses import dataclass
 from decimal import Decimal
 
-from django.db.models import Count, DecimalField, IntegerField, Q, Sum, Value
+from django.db.models import Count, DecimalField, ExpressionWrapper, F, IntegerField, OuterRef, Q, Subquery, Sum, Value
+from django.db.models.functions import Coalesce
 from django.utils import timezone
 
 from .models import Customer
@@ -26,17 +21,65 @@ SORTS = {
 }
 
 
+def _loan_sum(expr, **flt):
+    from apps.loans.models import Loan
+
+    sub = (Loan.objects.filter(customer=OuterRef("pk"), **flt).order_by().values("customer")
+           .annotate(v=Sum(expr)).values("v"))
+    return Coalesce(Subquery(sub, output_field=MONEY), ZERO_MONEY, output_field=MONEY)
+
+
+def _loan_count(**flt):
+    from apps.loans.models import Loan
+
+    sub = (Loan.objects.filter(customer=OuterRef("pk"), **flt).order_by().values("customer")
+           .annotate(v=Count("pk")).values("v"))
+    return Coalesce(Subquery(sub, output_field=IntegerField()), ZERO_INT, output_field=IntegerField())
+
+
+def _paid_sum(**flt):
+    from apps.loans.models import Payment
+
+    sub = (Payment.objects.filter(loan__customer=OuterRef("pk"), **flt).order_by().values("loan__customer")
+           .annotate(v=Sum("amount")).values("v"))
+    return Coalesce(Subquery(sub, output_field=MONEY), ZERO_MONEY, output_field=MONEY)
+
+
+def _late_count():
+    from apps.loans.models import Payment
+
+    sub = (Payment.objects.filter(loan__customer=OuterRef("pk"), is_late=True).order_by().values("loan__customer")
+           .annotate(v=Count("pk")).values("v"))
+    return Coalesce(Subquery(sub, output_field=IntegerField()), ZERO_INT, output_field=IntegerField())
+
+
 def with_loan_stats(qs):
+    """Per-customer figures. Money and counts are DB subqueries; 'delayed' uses the one loan_health rule.
+
+    Cancelled loans are left out of loaned / remaining / monthly / revenue (they are no longer
+    expected to be repaid); payments already received on them still count as paid.
+    """
+    from apps.loans.models import Loan
+    from apps.loans.selectors import delayed_loan_ids
+
+    live = {"status__in": [Loan.Status.ACTIVE, Loan.Status.COMPLETED]}
+    active = {"status": Loan.Status.ACTIVE}
+    repayable = ExpressionWrapper(F("monthly_payment") * F("term_months"), output_field=MONEY)
+    profit = ExpressionWrapper(F("monthly_payment") * F("term_months") - F("principal"), output_field=MONEY)
+    delayed = delayed_loan_ids()
+    delayed_sub = (Loan.objects.filter(customer=OuterRef("pk"), pk__in=delayed).order_by().values("customer")
+                   .annotate(v=Count("pk")).values("v"))
     return qs.annotate(
-        loans_count=ZERO_INT,
-        active_loans=ZERO_INT,
-        delayed_loans=ZERO_INT,
-        completed_loans=ZERO_INT,
-        total_loaned=ZERO_MONEY,
-        total_paid=ZERO_MONEY,
-        remaining=ZERO_MONEY,
-        monthly_active=ZERO_MONEY,
-        revenue=ZERO_MONEY,
+        loans_count=_loan_count(**live),
+        active_loans=_loan_count(**active),
+        completed_loans=_loan_count(status=Loan.Status.COMPLETED),
+        delayed_loans=Coalesce(Subquery(delayed_sub, output_field=IntegerField()), ZERO_INT, output_field=IntegerField()),
+        late_payments=_late_count(),
+        total_loaned=_loan_sum("principal", **live),
+        total_paid=_paid_sum(),
+        remaining=ExpressionWrapper(_loan_sum(repayable, **active) - _paid_sum(loan__status=Loan.Status.ACTIVE), output_field=MONEY),
+        monthly_active=_loan_sum("monthly_payment", **active),
+        revenue=_loan_sum(profit, **live),
     )
 
 
@@ -101,7 +144,9 @@ def summary():
         new_this_month=Count("pk", filter=Q(created_at__year=now.year, created_at__month=now.month)),
     )
     agg["inflow"] = agg["inflow"] or Decimal("0")
-    agg["collection_rate"] = None  # needs payments (Phase 3)
+    from apps.loans.selectors import on_time_rate
+
+    agg["collection_rate"] = on_time_rate()
     return agg
 
 
@@ -113,4 +158,37 @@ def reliability(customer) -> str | None:
     """'reliable' / 'delays' / None when there are no loans yet."""
     if not customer.loans_count:
         return None
-    return "delays" if customer.delayed_loans else "reliable"
+    return "delays" if customer.delayed_loans or customer.late_payments else "reliable"
+
+
+# ───────────────────────── profile page ─────────────────────────
+def customer_loans(customer, tab: str = "all"):
+    """The customer's loans (newest first), each with .health, filtered by tab: all / active / completed."""
+    from apps.loans.models import Loan
+    from apps.loans.selectors import loans_with_stats
+    from apps.loans.services import loan_health
+
+    loans = list(loans_with_stats(Loan.objects.filter(customer=customer)))
+    today = timezone.localdate()
+    for l in loans:
+        l.health = loan_health(l, today)
+    if tab == "active":
+        loans = [l for l in loans if l.status == Loan.Status.ACTIVE]
+    elif tab == "completed":
+        loans = [l for l in loans if l.status == Loan.Status.COMPLETED]
+    return loans
+
+
+def customer_timeline(customer, limit: int = 15):
+    """Loan created, payment on time / late, loan completed, newest first."""
+    from apps.loans.models import Loan, Payment
+
+    events = []
+    for l in Loan.objects.filter(customer=customer):
+        events.append((l.start_date, 0, "created", l, None))
+        if l.status == Loan.Status.COMPLETED and l.completed_at:
+            events.append((l.completed_at, 2, "completed", l, None))
+    for p in Payment.objects.filter(loan__customer=customer).select_related("loan"):
+        events.append((p.paid_on, 1, "late" if p.is_late else "on_time", p.loan, p))
+    events.sort(key=lambda e: (e[0], e[1]), reverse=True)
+    return [{"date": d, "kind": k, "loan": l, "payment": p} for d, _o, k, l, p in events[:limit]]

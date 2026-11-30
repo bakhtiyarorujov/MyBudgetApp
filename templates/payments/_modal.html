@@ -1,0 +1,3 @@
+{% load i18n %}
+{% translate "Record payment" as title %}
+{% include "components/modal.html" with id="payment-modal" title=title body_template="payments/_form.html" %}

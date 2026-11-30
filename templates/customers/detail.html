@@ -37,17 +37,70 @@
 
   <div class="grid grid-cols-1 desk:grid-cols-3 gap-6">
     <section class="desk:col-span-2 flex flex-col gap-3">
-      <h2 class="font-headline-sm text-headline-sm">{% translate "Loans" %}</h2>
-      {% if new_loan_url %}
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="font-headline-sm text-headline-sm">{% translate "Loans" %}</h2>
+        <div class="flex items-center gap-1 p-1 bg-surface-container-low rounded-xl">
+          {% for key, label in loan_tabs %}<a href="?tab={{ key }}" {% if tab == key %}aria-current="true"{% endif %} class="px-3 py-1 rounded-lg font-label-md text-label-md {% if tab == key %}bg-surface-container-lowest text-on-surface shadow-sm{% else %}text-on-surface-variant hover:text-on-surface{% endif %}">{{ label }}</a>{% endfor %}
+        </div>
+      </div>
+      {% if loans %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {% for l in loans %}
+          <div class="card p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <a href="{{ l.get_absolute_url }}" class="font-semibold text-primary hover:underline">{{ l.code }}</a>
+              {% include "components/status_pill.html" with status=l.health %}
+            </div>
+            <p class="font-headline-sm text-headline-sm money">{{ l.principal|azn }}</p>
+            <div class="flex items-center gap-2"><div class="flex-1">{% include "components/progress_bar.html" with value=l.progress_pct %}</div><span class="text-body-sm text-on-surface-variant money">{{ l.paid_count }}/{{ l.term_months }}</span></div>
+            <div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+              <span class="money">{% translate "Remaining" %}: {{ l.remaining|azn }}</span>
+              {% if l.status == "active" %}<button type="button" hx-get="{% url 'payments:create' %}?loan={{ l.code }}&next={{ customer.get_absolute_url }}" hx-target="#modal-root" class="text-secondary font-semibold hover:underline">{% translate "Record payment" %}</button>{% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% elif new_loan_url and tab == "all" %}
         {% include "components/empty_state.html" with icon="request_quote" text=_("No loans yet. Create the first loan for this customer.") action_label=_("New loan") action_url=new_loan_url %}
       {% else %}
-        {% include "components/empty_state.html" with icon="request_quote" text=_("No loans yet.") %}
+        {% include "components/empty_state.html" with icon="request_quote" text=_("No loans in this view.") %}
       {% endif %}
+
+      <h2 class="font-headline-sm text-headline-sm pt-4">{% translate "Activity" %}</h2>
+      {% if timeline %}
+      <ol class="card p-5 flex flex-col gap-4">
+        {% for e in timeline %}
+        <li class="flex items-start gap-3">
+          <span class="mt-0.5 w-8 h-8 shrink-0 rounded-full flex items-center justify-center {% if e.kind == 'late' %}bg-error-container text-on-error-container{% elif e.kind == 'on_time' or e.kind == 'completed' %}bg-success-container text-on-success-container{% else %}bg-secondary-fixed text-secondary{% endif %}"><span class="material-symbols-outlined text-lg" aria-hidden="true">{% if e.kind == 'created' %}add_circle{% elif e.kind == 'completed' %}task_alt{% else %}payments{% endif %}</span></span>
+          <div class="flex-1 min-w-0">
+            <p class="text-body-md text-on-surface">
+              {% if e.kind == "created" %}{% blocktranslate with c=e.loan.code a=e.loan.principal|azn %}Loan {{ c }} created · {{ a }}{% endblocktranslate %}
+              {% elif e.kind == "completed" %}{% blocktranslate with c=e.loan.code %}Loan {{ c }} completed{% endblocktranslate %}
+              {% elif e.kind == "late" %}{% blocktranslate with c=e.loan.code n=e.payment.installment_no a=e.payment.amount|azn %}Payment {{ n }} on {{ c }} paid late · {{ a }}{% endblocktranslate %}
+              {% else %}{% blocktranslate with c=e.loan.code n=e.payment.installment_no a=e.payment.amount|azn %}Payment {{ n }} on {{ c }} paid on time · {{ a }}{% endblocktranslate %}{% endif %}
+            </p>
+            <p class="text-body-sm text-on-surface-variant">{{ e.date|date:"SHORT_DATE_FORMAT" }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}<p class="text-body-md text-on-surface-variant">{% translate "No activity yet." %}</p>{% endif %}
     </section>
-    <section class="card p-6 flex flex-col gap-3 self-start">
+    <div class="flex flex-col gap-6 self-start">
+      <section class="card p-6 flex flex-col gap-3">
+        <h2 class="font-headline-sm text-headline-sm">{% translate "Loan composition" %}</h2>
+        {% include "components/progress_bar.html" with value=paid_pct label=_("Paid") detail=customer.total_paid|azn %}
+        <dl class="text-body-md flex flex-col gap-1">
+          <div class="flex justify-between"><dt class="text-on-surface-variant">{% translate "Paid" %}</dt><dd class="money font-semibold text-success">{{ customer.total_paid|azn }}</dd></div>
+          <div class="flex justify-between"><dt class="text-on-surface-variant">{% translate "Remaining" %}</dt><dd class="money font-semibold">{{ customer.remaining|azn }}</dd></div>
+          <div class="flex justify-between"><dt class="text-on-surface-variant">{% translate "Revenue" %}</dt><dd class="money font-semibold">{{ customer.revenue|azn }}</dd></div>
+        </dl>
+      </section>
+    <section class="card p-6 flex flex-col gap-3">
       <h2 class="font-headline-sm text-headline-sm">{% translate "Notes" %}</h2>
       {% if customer.notes %}<p class="text-body-md text-on-surface whitespace-pre-line">{{ customer.notes }}</p>
       {% else %}<p class="text-body-md text-on-surface-variant">{% translate "No notes." %}</p>{% endif %}
     </section>
+    </div>
   </div>
 {% endblock %}

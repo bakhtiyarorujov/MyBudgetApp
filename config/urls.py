@@ -15,6 +15,8 @@ urlpatterns = [
     path("", report_views.dashboard, name="dashboard"),
     path("", include("apps.core.urls")),
     path("customers/", include("apps.customers.urls")),
+    path("loans/", include("apps.loans.urls")),
+    path("payments/", include("apps.loans.payment_urls")),
     path("", include("apps.accounts.urls")),
 ]
 if settings.DEBUG:
