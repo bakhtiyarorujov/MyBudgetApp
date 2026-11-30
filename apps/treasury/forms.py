@@ -2,6 +2,8 @@ from django import forms
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from apps.core.forms import A11yFormMixin
+
 from .models import CashEntry, ExchangeRate
 from .services import RESERVES, to_amount_from_rate
 
@@ -16,7 +18,7 @@ def _style(form, skip=()):
             f.widget.attrs["class"] = "field-input"
 
 
-class MovementForm(forms.Form):
+class MovementForm(A11yFormMixin, forms.Form):
     """Add investment / cash out: an amount into or out of one reserve."""
     account = forms.ChoiceField(label=_("Reserve"), choices=RESERVE_CHOICES)
     amount = forms.DecimalField(label=_("Amount"), max_digits=14, decimal_places=2, min_value=0.01, widget=forms.NumberInput(attrs=AMOUNT))
@@ -29,7 +31,7 @@ class MovementForm(forms.Form):
         _style(self)
 
 
-class TransferForm(forms.Form):
+class TransferForm(A11yFormMixin, forms.Form):
     from_account = forms.ChoiceField(label=_("From"), choices=CashEntry.Account.choices)
     to_account = forms.ChoiceField(label=_("To"), choices=CashEntry.Account.choices)
     from_amount = forms.DecimalField(label=_("Amount sent"), max_digits=14, decimal_places=2, min_value=0.01, widget=forms.NumberInput(attrs=AMOUNT))
@@ -54,7 +56,7 @@ class TransferForm(forms.Form):
         return data
 
 
-class ManualRateForm(forms.Form):
+class ManualRateForm(A11yFormMixin, forms.Form):
     currency = forms.ChoiceField(label=_("Currency"), choices=ExchangeRate.Currency.choices)
     azn_per_unit = forms.DecimalField(label=_("AZN per 1 unit"), max_digits=12, decimal_places=6, min_value=0.000001, widget=forms.NumberInput(attrs={"step": "any", "inputmode": "decimal"}))
     date = forms.DateField(label=_("Date"), widget=DATE)

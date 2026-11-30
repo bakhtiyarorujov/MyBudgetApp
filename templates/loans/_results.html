@@ -8,9 +8,9 @@
       </a>
     {% endfor %}
   </div>
-  {% if filters.q %}<a href="{% querystring q=None page=None %}" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm">“{{ filters.q }}” <span class="material-symbols-outlined text-sm" aria-label="{% translate 'Remove filter' %}">close</span></a>{% endif %}
-  {% if customer_filter %}<a href="{% querystring customer=None page=None %}" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm">{{ customer_filter.full_name }} <span class="material-symbols-outlined text-sm" aria-label="{% translate 'Remove filter' %}">close</span></a>{% endif %}
-  {% if filters.year %}<a href="{% querystring year=None page=None %}" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm">{{ filters.year }} <span class="material-symbols-outlined text-sm" aria-label="{% translate 'Remove filter' %}">close</span></a>{% endif %}
+  {% if filters.q %}<a href="{% querystring q=None page=None %}" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm">“{{ filters.q }}” <span class="material-symbols-outlined text-sm" aria-hidden="true">close</span></a>{% endif %}
+  {% if customer_filter %}<a href="{% querystring customer=None page=None %}" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm">{{ customer_filter.full_name }} <span class="material-symbols-outlined text-sm" aria-hidden="true">close</span></a>{% endif %}
+  {% if filters.year %}<a href="{% querystring year=None page=None %}" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm">{{ filters.year }} <span class="material-symbols-outlined text-sm" aria-hidden="true">close</span></a>{% endif %}
 </div>
 
 {% if page.object_list %}

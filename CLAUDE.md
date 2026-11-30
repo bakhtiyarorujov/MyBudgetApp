@@ -22,6 +22,10 @@ Settings: `config/settings/{base,dev,prod}.py` (default `dev`; the WSGI file def
 - Colours are CSS variables in `static/src/input.css` (`:root` light, `.dark` dark) mapped in `tailwind.config.js` as `rgb(var(--c-x) / <alpha-value>)`. Breakpoint `desk:` = 960px (sidebar above, bottom tab bar + cards below).
 - No Tailwind CDN. htmx and Chart.js are vendored in `static/vendor/`.
 
+## Translations
+- `make messages` re-extracts strings into `locale/az/LC_MESSAGES/django.po` and compiles them (needs GNU gettext). Write every new visible string with `{% translate %}` / `gettext`, then fill the new `msgstr` entries. `.mo` files are not committed; the release script runs `compilemessages`.
+- `apps/core/tests/test_translations.py` fails on any untranslated/fuzzy entry or broken `%(placeholder)s`, and renders the main pages in Azerbaijani (those tests skip when msgfmt is missing).
+
 ## Tests
 `make test` (pytest + pytest-django + factory_boy). Every business rule in the spec gets a unit test; every page gets a logged-in 200 / logged-out redirect test. Run them before calling a phase done.
 
@@ -36,7 +40,7 @@ Settings: `config/settings/{base,dev,prod}.py` (default `dev`; the WSGI file def
 - Don't invent features that aren't in the spec. If unclear, take the smallest reasonable choice and note it.
 
 ## Build plan
-1 Skeleton (done) · 2 Customers (done) · 3 Loans and payments (+PDF) (done) · 4 Treasury and rates (`fetch_rates`) (done) · 5 Dashboard and reports (done) · 6 Polish and AZ translations · 7 `import_legacy`, PythonAnywhere files, `backup_db`. One phase at a time; commit and summarise at the end of each.
+1 Skeleton (done) · 2 Customers (done) · 3 Loans and payments (+PDF) (done) · 4 Treasury and rates (`fetch_rates`) (done) · 5 Dashboard and reports (done) · 6 Polish and AZ translations (done) · 7 `import_legacy`, PythonAnywhere files, `backup_db`. One phase at a time; commit and summarise at the end of each.
 
 ## Spec choices made so far (Phase 1)
 - Nav links for pages not built yet render disabled (see `apps/core/context_processors.py`) and light up automatically when their URL names exist.
@@ -81,3 +85,9 @@ Settings: `config/settings/{base,dev,prod}.py` (default `dev`; the WSGI file def
 - Charts: `static/js/charts.js` reads colours from the CSS variables and redraws on `themechange`; series order orange, purple, gold, grey; tooltips show the change vs the previous month; the expand button makes a card full screen (Esc closes). Chart.js is vendored, no CDN.
 - The report CSV is the monthly table (month, revenue, disbursed, collected, on-time and late payment counts) for the chosen period.
 - Reports page has "Custom" with a from/to form; "Custom" with no dates starts from this month.
+
+## Spec choices made in Phase 6 (Polish and Azerbaijani)
+- All visible strings are in `locale/az/LC_MESSAGES/django.po` (336 entries, plural form `n != 1`). There was no earlier .po to reuse, so every string is new. The error page `500.html` is static English on purpose (it must not depend on the app).
+- Accessibility, against the spec's 4.5:1 rule (checked by `apps/core/tests/test_contrast.py` for both themes): text on the orange primary button is now dark brown (`on-action` #2B0F00, 6.3:1) in both themes, because white on #FF6B00 is only 2.9:1. Orange text uses `primary` (#A04100), and green text uses a new `success-strong` token (#047857 light) instead of the bright `success` fill colour. Skip link, `<main id>`, form errors wired with `aria-invalid`/`aria-describedby`, error toasts as `role="alert"`, a hidden data table behind every chart.
+- Settings now has "Default loan term" (`User.default_term`, 1–60, default 12); it pre-fills the New loan form.
+- Mobile cards, empty states, toasts and confirm modals were already in place from earlier phases and were re-checked at 420px.

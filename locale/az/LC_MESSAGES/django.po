@@ -1,0 +1,1485 @@
+# Budget: Azerbaijani translation.
+# 
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Budget\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 14:21+0400\n"
+"PO-Revision-Date: 2026-11-30 12:00+0400\n"
+"Last-Translator: \n"
+"Language-Team: Azerbaijani\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/accounts/forms.py:13
+msgid "Remember me"
+msgstr "Məni xatırla"
+
+#: apps/accounts/forms.py:17
+msgid "Username"
+msgstr "İstifadəçi adı"
+
+#: apps/accounts/forms.py:18
+msgid "Password"
+msgstr "Parol"
+
+#: apps/accounts/forms.py:32
+msgid "Language"
+msgstr "Dil"
+
+#: apps/accounts/forms.py:32
+msgid "Theme"
+msgstr "Mövzu"
+
+#: apps/accounts/models.py:9
+msgid "Light"
+msgstr "İşıqlı"
+
+#: apps/accounts/models.py:10
+msgid "Dark"
+msgstr "Tünd"
+
+#: apps/accounts/models.py:11
+msgid "System"
+msgstr "Sistem"
+
+#: apps/accounts/models.py:17
+msgid "Default loan term (months)"
+msgstr "Standart kredit müddəti (ay)"
+
+#: apps/accounts/views.py:55
+msgid "Password changed."
+msgstr "Parol dəyişdirildi."
+
+#: apps/accounts/views.py:62
+msgid "Settings saved."
+msgstr "Parametrlər yadda saxlanıldı."
+
+#: apps/core/context_processors.py:6 templates/base.html:5
+#: templates/reports/dashboard.html:3 templates/reports/dashboard.html:18
+msgid "Dashboard"
+msgstr "İdarə paneli"
+
+#: apps/core/context_processors.py:7 templates/core/_search_results.html:5
+#: templates/customers/detail.html:11 templates/customers/list.html:3
+#: templates/customers/list.html:17
+msgid "Customers"
+msgstr "Müştərilər"
+
+#: apps/core/context_processors.py:8 templates/customers/detail.html:41
+#: templates/loans/detail.html:17 templates/loans/list.html:3
+#: templates/loans/list.html:15
+msgid "Loans"
+msgstr "Kreditlər"
+
+#: apps/core/context_processors.py:9 templates/payments/list.html:3
+#: templates/payments/list.html:14
+msgid "Payments"
+msgstr "Ödənişlər"
+
+#: apps/core/context_processors.py:10 templates/reports/index.html:3
+#: templates/reports/index.html:11
+msgid "Reports"
+msgstr "Hesabatlar"
+
+#: apps/core/context_processors.py:11 templates/treasury/index.html:3
+#: templates/treasury/index.html:16
+msgid "Treasury"
+msgstr "Xəzinə"
+
+#: apps/customers/forms.py:38
+msgid "FIN must be 7 letters or digits."
+msgstr "FİN 7 hərf və ya rəqəmdən ibarət olmalıdır."
+
+#: apps/customers/models.py:8 apps/customers/views.py:87
+msgid "First name"
+msgstr "Ad"
+
+#: apps/customers/models.py:9 apps/customers/views.py:87
+msgid "Last name"
+msgstr "Soyad"
+
+#: apps/customers/models.py:10 apps/customers/views.py:87
+msgid "FIN"
+msgstr "FİN"
+
+#: apps/customers/models.py:10
+msgid "Azerbaijani ID (FIN), optional"
+msgstr "Azərbaycan şəxsiyyət vəsiqəsinin FİN kodu (məcburi deyil)"
+
+#: apps/customers/models.py:11 apps/customers/views.py:87
+msgid "Phone"
+msgstr "Telefon"
+
+#: apps/customers/models.py:12 apps/customers/views.py:87
+msgid "City"
+msgstr "Şəhər"
+
+#: apps/customers/models.py:13
+msgid "Internal borrower notes"
+msgstr "Borcalan haqqında daxili qeydlər"
+
+#: apps/customers/models.py:14 templates/customers/detail.html:19
+msgid "Archived"
+msgstr "Arxivlənib"
+
+#: apps/customers/models.py:23
+msgid "A customer with this FIN already exists."
+msgstr "Bu FİN ilə müştəri artıq mövcuddur."
+
+#: apps/customers/views.py:29 apps/customers/views.py:62 apps/loans/views.py:41
+#: templates/payments/list.html:29 templates/treasury/index.html:65
+msgid "All"
+msgstr "Hamısı"
+
+#: apps/customers/views.py:29 apps/customers/views.py:62
+#: apps/loans/models.py:16 apps/loans/pdf.py:42 apps/loans/views.py:41
+#: templates/components/status_pill.html:15
+msgid "Active"
+msgstr "Aktiv"
+
+#: apps/customers/views.py:29 apps/loans/pdf.py:42 apps/loans/views.py:41
+#: templates/components/status_pill.html:16 templates/loans/list.html:18
+msgid "Delayed"
+msgstr "Gecikən"
+
+#: apps/customers/views.py:30
+msgid "Paid off"
+msgstr "Tam ödənilib"
+
+#: apps/customers/views.py:30
+msgid "No loans"
+msgstr "Kredit yoxdur"
+
+#: apps/customers/views.py:43
+#, python-format
+msgid "Customer %(name)s added."
+msgstr "%(name)s müştərisi əlavə edildi."
+
+#: apps/customers/views.py:62 apps/loans/models.py:17 apps/loans/pdf.py:42
+#: apps/loans/views.py:41 templates/components/status_pill.html:17
+msgid "Completed"
+msgstr "Tamamlanıb"
+
+#: apps/customers/views.py:75
+msgid "Customer saved."
+msgstr "Müştəri yadda saxlanıldı."
+
+#: apps/customers/views.py:87 templates/customers/_results.html:18
+#: templates/customers/detail.html:31 templates/loans/list.html:18
+msgid "Active loans"
+msgstr "Aktiv kreditlər"
+
+#: apps/customers/views.py:88 templates/customers/_results.html:19
+#: templates/customers/detail.html:31
+msgid "Total loaned"
+msgstr "Cəmi verilən kredit"
+
+#: apps/customers/views.py:88 apps/loans/pdf.py:60 apps/loans/views.py:61
+#: templates/customers/_results.html:20 templates/customers/detail.html:92
+#: templates/customers/detail.html:94
+msgid "Paid"
+msgstr "Ödənilib"
+
+#: apps/customers/views.py:88 apps/loans/pdf.py:61 apps/loans/views.py:61
+#: templates/customers/_results.html:21 templates/customers/_results.html:61
+#: templates/customers/detail.html:57 templates/customers/detail.html:95
+#: templates/loans/_results.html:26 templates/loans/_results.html:57
+#: templates/loans/detail.html:31 templates/payments/_preview.html:5
+msgid "Remaining"
+msgstr "Qalıq"
+
+#: apps/customers/views.py:88 apps/loans/models.py:26 apps/loans/pdf.py:58
+#: apps/loans/views.py:60 templates/loans/detail.html:39
+msgid "Monthly payment"
+msgstr "Aylıq ödəniş"
+
+#: apps/customers/views.py:88 apps/loans/pdf.py:61 apps/loans/views.py:61
+#: templates/customers/_results.html:23 templates/customers/detail.html:96
+#: templates/loans/_preview.html:10 templates/loans/detail.html:40
+#: templates/reports/index.html:26
+msgid "Revenue"
+msgstr "Gəlir"
+
+#: apps/loans/forms.py:14 apps/loans/payment_views.py:51 apps/loans/views.py:60
+#: templates/customers/_results.html:17 templates/loans/_results.html:22
+#: templates/loans/list.html:36 templates/payments/_results.html:7
+#: templates/payments/list.html:24
+msgid "Customer"
+msgstr "Müştəri"
+
+#: apps/loans/forms.py:37
+msgid "e.g. car, salary, equipment"
+msgstr "məs. avtomobil, maaş, avadanlıq"
+
+#: apps/loans/forms.py:43 apps/loans/services.py:121
+#, python-format
+msgid "Term cannot be shorter than the %(n)s payments already recorded."
+msgstr "Müddət artıq qeyd edilmiş %(n)s ödənişdən qısa ola bilməz."
+
+#: apps/loans/forms.py:48 apps/loans/payment_views.py:51
+#: templates/loans/_results.html:21 templates/payments/_results.html:8
+msgid "Loan"
+msgstr "Kredit"
+
+#: apps/loans/forms.py:49 apps/loans/payment_views.py:51 apps/loans/pdf.py:76
+#: apps/treasury/forms.py:24 templates/loans/detail.html:55
+#: templates/payments/_results.html:9 templates/treasury/index.html:75
+msgid "Amount"
+msgstr "Məbləğ"
+
+#: apps/loans/forms.py:51 apps/loans/payment_views.py:51
+#: apps/treasury/forms.py:25 apps/treasury/forms.py:40
+#: apps/treasury/forms.py:62 templates/payments/_results.html:7
+#: templates/treasury/index.html:73
+msgid "Date"
+msgstr "Tarix"
+
+#: apps/loans/forms.py:52 apps/loans/models.py:112
+#: apps/loans/payment_views.py:51 apps/loans/pdf.py:40
+#: templates/components/status_pill.html:11 templates/loans/detail.html:84
+#: templates/reports/dashboard.html:92
+msgid "Paid late"
+msgstr "Gec ödənilib"
+
+#: apps/loans/forms.py:53 apps/loans/models.py:31 apps/loans/models.py:113
+#: apps/loans/payment_views.py:51 apps/treasury/forms.py:26
+#: apps/treasury/forms.py:41 templates/loans/_note.html:4
+#: templates/loans/detail.html:74
+msgid "Note"
+msgstr "Qeyd"
+
+#: apps/loans/forms.py:73 apps/loans/services.py:181
+msgid "Payments can only be recorded on an active loan."
+msgstr "Ödənişlər yalnız aktiv kredit üzrə qeyd edilə bilər."
+
+#: apps/loans/models.py:18 apps/loans/pdf.py:42
+#: templates/components/status_pill.html:18
+msgid "Cancelled"
+msgstr "Ləğv edilib"
+
+#: apps/loans/models.py:22 apps/loans/pdf.py:57 apps/loans/views.py:60
+#: templates/loans/_results.html:23 templates/loans/_results.html:56
+#: templates/loans/detail.html:38
+msgid "Principal"
+msgstr "Əsas məbləğ"
+
+#: apps/loans/models.py:24 apps/loans/pdf.py:59 apps/loans/views.py:60
+msgid "Term (months)"
+msgstr "Müddət (ay)"
+
+#: apps/loans/models.py:27 apps/loans/pdf.py:57 apps/loans/views.py:60
+#: templates/loans/detail.html:42
+msgid "Start date"
+msgstr "Başlanğıc tarixi"
+
+#: apps/loans/models.py:30 apps/loans/pdf.py:72 templates/loans/detail.html:72
+msgid "Collateral & purpose"
+msgstr "Girov və təyinat"
+
+#: apps/loans/payment_views.py:51 templates/payments/_results.html:8
+msgid "Installment"
+msgstr "Taksit"
+
+#: apps/loans/payment_views.py:51 apps/loans/pdf.py:76
+#: templates/loans/detail.html:54
+msgid "Due date"
+msgstr "Ödəniş tarixi"
+
+#: apps/loans/payment_views.py:54
+msgid "Yes"
+msgstr "Bəli"
+
+#: apps/loans/payment_views.py:54
+msgid "No"
+msgstr "Xeyr"
+
+#: apps/loans/payment_views.py:92
+#, python-format
+msgid "Payment %(n)s of %(t)s recorded."
+msgstr "%(t)s ödənişdən %(n)s-ci qeyd edildi."
+
+#: apps/loans/payment_views.py:94
+#, python-format
+msgid "Loan %(code)s is now completed."
+msgstr "%(code)s krediti tamamlandı."
+
+#: apps/loans/payment_views.py:121
+msgid "Payment deleted."
+msgstr "Ödəniş silindi."
+
+#: apps/loans/pdf.py:40 templates/components/status_pill.html:10
+msgid "Paid on time"
+msgstr "Vaxtında ödənilib"
+
+#: apps/loans/pdf.py:40 templates/components/status_pill.html:12
+msgid "Overdue"
+msgstr "Gecikmiş"
+
+#: apps/loans/pdf.py:41 templates/components/status_pill.html:13
+msgid "Due soon"
+msgstr "Tezliklə ödənməlidir"
+
+#: apps/loans/pdf.py:41 templates/components/status_pill.html:14
+msgid "Upcoming"
+msgstr "Gələcək"
+
+#: apps/loans/pdf.py:50 apps/loans/pdf.py:52
+msgid "Loan statement"
+msgstr "Kredit çıxarışı"
+
+#: apps/loans/pdf.py:53
+msgid "Issued"
+msgstr "Verilib"
+
+#: apps/loans/pdf.py:54
+msgid "Summary"
+msgstr "Xülasə"
+
+#: apps/loans/pdf.py:58 templates/loans/detail.html:43
+msgid "Maturity"
+msgstr "Bitmə tarixi"
+
+#: apps/loans/pdf.py:59 templates/loans/_preview.html:6
+#: templates/loans/detail.html:41
+msgid "Total repayable"
+msgstr "Ümumi ödəniləcək məbləğ"
+
+#: apps/loans/pdf.py:60
+msgid "Installments paid"
+msgstr "Ödənilmiş taksitlər"
+
+#: apps/loans/pdf.py:74 templates/loans/detail.html:50
+msgid "Payment schedule"
+msgstr "Ödəniş cədvəli"
+
+#: apps/loans/pdf.py:76 templates/loans/detail.html:54
+msgid "No."
+msgstr "№"
+
+#: apps/loans/pdf.py:76 apps/loans/views.py:61 templates/loans/_results.html:28
+#: templates/loans/detail.html:55 templates/payments/_results.html:9
+#: templates/payments/list.html:28
+msgid "Status"
+msgstr "Status"
+
+#: apps/loans/pdf.py:76
+msgid "Paid on"
+msgstr "Ödəniş tarixi"
+
+#: apps/loans/services.py:82 apps/treasury/services.py:18
+msgid "Enter an amount greater than zero."
+msgstr "Sıfırdan böyük məbləğ daxil edin."
+
+#: apps/loans/services.py:94
+msgid "Term must be between 1 and 60 months."
+msgstr "Müddət 1 ilə 60 ay arasında olmalıdır."
+
+#: apps/loans/services.py:140
+msgid "Only an active loan can be marked completed."
+msgstr "Yalnız aktiv krediti tamamlanmış kimi qeyd etmək olar."
+
+#: apps/loans/services.py:149
+msgid "Only a completed loan can be reopened."
+msgstr "Yalnız tamamlanmış krediti yenidən açmaq olar."
+
+#: apps/loans/services.py:158
+msgid "Only an active loan can be cancelled."
+msgstr "Yalnız aktiv krediti ləğv etmək olar."
+
+#: apps/loans/services.py:167
+msgid "A loan with payments cannot be deleted. Cancel it instead."
+msgstr "Ödənişi olan krediti silmək olmaz. Əvəzinə ləğv edin."
+
+#: apps/loans/services.py:184
+msgid "All installments of this loan are already paid."
+msgstr "Bu kreditin bütün taksitləri artıq ödənilib."
+
+#: apps/loans/services.py:210
+msgid "Only the latest payment of a loan can be deleted."
+msgstr "Kreditin yalnız ən son ödənişini silmək olar."
+
+#: apps/loans/views.py:60 templates/loans/list.html:49
+msgid "Code"
+msgstr "Kod"
+
+#: apps/loans/views.py:61
+msgid "Markup %"
+msgstr "Əlavə %"
+
+#: apps/loans/views.py:61 templates/loans/_results.html:27
+#: templates/loans/_results.html:58
+msgid "Next payment"
+msgstr "Növbəti ödəniş"
+
+#: apps/loans/views.py:96
+#, python-format
+msgid "Loan %(code)s created."
+msgstr "%(code)s krediti yaradıldı."
+
+#: apps/loans/views.py:106
+msgid "Loan saved."
+msgstr "Kredit yadda saxlanıldı."
+
+#: apps/loans/views.py:169
+msgid "Loan marked as completed."
+msgstr "Kredit tamamlanmış kimi qeyd edildi."
+
+#: apps/loans/views.py:175
+msgid "Loan reopened."
+msgstr "Kredit yenidən açıldı."
+
+#: apps/loans/views.py:181
+msgid "Loan cancelled."
+msgstr "Kredit ləğv edildi."
+
+#: apps/loans/views.py:193
+#, python-format
+msgid "Loan %(code)s deleted."
+msgstr "%(code)s krediti silindi."
+
+#: apps/reports/views.py:29
+msgid "Received"
+msgstr "Daxil olan"
+
+#: apps/reports/views.py:30
+msgid "Expected"
+msgstr "Gözlənilən"
+
+#: apps/reports/views.py:48 templates/reports/dashboard.html:38
+#: templates/reports/index.html:26
+msgid "Total portfolio"
+msgstr "Ümumi portfel"
+
+#: apps/reports/views.py:50 apps/reports/views.py:81
+msgid "Revenue of loans issued"
+msgstr "Verilmiş kreditlərin gəliri"
+
+#: apps/reports/views.py:52 apps/reports/views.py:81
+msgid "Disbursed"
+msgstr "Verilən"
+
+#: apps/reports/views.py:53 apps/reports/views.py:81
+msgid "Collected"
+msgstr "Yığılan"
+
+#: apps/reports/views.py:55
+msgid "Value in AZN"
+msgstr "AZN ilə dəyəri"
+
+#: apps/reports/views.py:57 templates/payments/list.html:30
+msgid "On time"
+msgstr "Vaxtında"
+
+#: apps/reports/views.py:58 templates/payments/list.html:31
+msgid "Late"
+msgstr "Gec"
+
+#: apps/reports/views.py:67
+msgid "This month"
+msgstr "Bu ay"
+
+#: apps/reports/views.py:67
+msgid "Last month"
+msgstr "Keçən ay"
+
+#: apps/reports/views.py:67
+msgid "This year"
+msgstr "Bu il"
+
+#: apps/reports/views.py:68
+msgid "All time"
+msgstr "Bütün dövr"
+
+#: apps/reports/views.py:68
+msgid "Custom"
+msgstr "Fərdi"
+
+#: apps/reports/views.py:81
+msgid "Month"
+msgstr "Ay"
+
+#: apps/reports/views.py:81
+msgid "Payments on time"
+msgstr "Vaxtında ödənişlər"
+
+#: apps/reports/views.py:81
+msgid "Payments late"
+msgstr "Gec ödənişlər"
+
+#: apps/treasury/forms.py:23
+msgid "Reserve"
+msgstr "Ehtiyat"
+
+#: apps/treasury/forms.py:35 templates/payments/list.html:22
+#: templates/reports/index.html:20
+msgid "From"
+msgstr "Haradan"
+
+#: apps/treasury/forms.py:36 templates/payments/list.html:23
+#: templates/reports/index.html:21
+msgid "To"
+msgstr "Hara"
+
+#: apps/treasury/forms.py:37
+msgid "Amount sent"
+msgstr "Göndərilən məbləğ"
+
+#: apps/treasury/forms.py:38
+msgid "Rate"
+msgstr "Məzənnə"
+
+#: apps/treasury/forms.py:51 apps/treasury/services.py:57
+msgid "Choose two different pots."
+msgstr "İki fərqli hesab seçin."
+
+#: apps/treasury/forms.py:55
+msgid "The amount received would be zero."
+msgstr "Alınacaq məbləğ sıfır olardı."
+
+#: apps/treasury/forms.py:60
+msgid "Currency"
+msgstr "Valyuta"
+
+#: apps/treasury/forms.py:61
+msgid "AZN per 1 unit"
+msgstr "1 vahid üçün AZN"
+
+#: apps/treasury/models.py:10 templates/reports/dashboard.html:38
+msgid "Available AZN"
+msgstr "Mövcud AZN"
+
+#: apps/treasury/models.py:11
+msgid "AZN reserve"
+msgstr "AZN ehtiyatı"
+
+#: apps/treasury/models.py:12
+msgid "USD reserve"
+msgstr "USD ehtiyatı"
+
+#: apps/treasury/models.py:13
+msgid "EUR reserve"
+msgstr "EUR ehtiyatı"
+
+#: apps/treasury/models.py:16
+msgid "Investment"
+msgstr "İnvestisiya"
+
+#: apps/treasury/models.py:17 apps/treasury/views.py:74
+#: apps/treasury/views.py:76 templates/reports/dashboard.html:28
+#: templates/treasury/index.html:6
+msgid "Cash out"
+msgstr "Nağd çıxarış"
+
+#: apps/treasury/models.py:18
+msgid "Transfer out"
+msgstr "Köçürmə (çıxış)"
+
+#: apps/treasury/models.py:19
+msgid "Transfer in"
+msgstr "Köçürmə (giriş)"
+
+#: apps/treasury/models.py:20
+msgid "Loan disbursed"
+msgstr "Kredit verilib"
+
+#: apps/treasury/models.py:21
+msgid "Payment received"
+msgstr "Ödəniş alınıb"
+
+#: apps/treasury/models.py:22
+msgid "Adjustment"
+msgstr "Düzəliş"
+
+#: apps/treasury/services.py:23
+msgid "Choose AZN, USD or EUR reserve."
+msgstr "AZN, USD və ya EUR ehtiyatını seçin."
+
+#: apps/treasury/services.py:48
+msgid "Enter a rate greater than zero."
+msgstr "Sıfırdan böyük məzənnə daxil edin."
+
+#: apps/treasury/views.py:73
+msgid "Investment added."
+msgstr "İnvestisiya əlavə edildi."
+
+#: apps/treasury/views.py:73
+msgid "Cash out recorded."
+msgstr "Nağd çıxarış qeyd edildi."
+
+#: apps/treasury/views.py:74 apps/treasury/views.py:76
+#: templates/reports/dashboard.html:23 templates/treasury/index.html:6
+#: templates/treasury/index.html:12
+msgid "Add investment"
+msgstr "İnvestisiya əlavə et"
+
+#: apps/treasury/views.py:129
+msgid "Transfer recorded."
+msgstr "Köçürmə qeyd edildi."
+
+#: apps/treasury/views.py:137 templates/reports/dashboard.html:29
+#: templates/treasury/index.html:6
+msgid "Transfer"
+msgstr "Köçürmə"
+
+#: apps/treasury/views.py:149
+#, python-format
+msgid "Rates updated from %(source)s."
+msgstr "Məzənnələr %(source)s mənbəyindən yeniləndi."
+
+#: apps/treasury/views.py:151
+msgid ""
+"Could not fetch rates; the last stored rates are still in use. You can enter "
+"a rate by hand."
+msgstr "Məzənnələri əldə etmək mümkün olmadı; son saxlanılmış məzənnələr istifadə olunur. Məzənnəni əllə daxil edə bilərsiniz."
+
+#: apps/treasury/views.py:161
+#, python-format
+msgid "%(c)s rate saved."
+msgstr "%(c)s məzənnəsi yadda saxlanıldı."
+
+#: apps/treasury/views.py:163
+msgid "Enter a currency, a rate greater than zero and a date."
+msgstr "Valyuta, sıfırdan böyük məzənnə və tarix daxil edin."
+
+#: config/settings/base.py:85
+msgid "English"
+msgstr "İngilis"
+
+#: templates/404.html:3
+msgid "Page not found"
+msgstr "Səhifə tapılmadı"
+
+#: templates/404.html:6
+msgid "This page does not exist."
+msgstr "Bu səhifə mövcud deyil."
+
+#: templates/404.html:6
+msgid "Back to dashboard"
+msgstr "İdarə panelinə qayıt"
+
+#: templates/accounts/login.html:5 templates/accounts/login.html:29
+#: templates/accounts/login.html:55
+msgid "Sign in"
+msgstr "Daxil ol"
+
+#: templates/accounts/login.html:17 templates/base.html:37
+#: templates/base.html:69
+msgid "Toggle dark mode"
+msgstr "Tünd rejimi dəyiş"
+
+#: templates/accounts/login.html:46
+msgid "Show or hide password"
+msgstr "Parolu göstər və ya gizlət"
+
+#: templates/accounts/settings.html:3 templates/accounts/settings.html:5
+#: templates/base.html:43 templates/base.html:45 templates/base.html:101
+msgid "Settings"
+msgstr "Parametrlər"
+
+#: templates/accounts/settings.html:9
+msgid "Preferences"
+msgstr "Seçimlər"
+
+#: templates/accounts/settings.html:11 templates/customers/form.html:19
+#: templates/loans/form.html:33
+msgid "Save"
+msgstr "Yadda saxla"
+
+#: templates/accounts/settings.html:16 templates/accounts/settings.html:21
+msgid "Change password"
+msgstr "Parolu dəyiş"
+
+#: templates/base.html:11
+msgid "Skip to content"
+msgstr "Məzmuna keç"
+
+#: templates/base.html:20 templates/base.html:82
+msgid "Main"
+msgstr "Əsas"
+
+#: templates/base.html:48 templates/base.html:104
+msgid "Sign out"
+msgstr "Çıxış"
+
+#: templates/base.html:62
+msgid "Search customers and loans"
+msgstr "Müştəri və kreditləri axtar"
+
+#: templates/base.html:62
+msgid "Search customers and loans…"
+msgstr "Müştəri və kreditləri axtar…"
+
+#: templates/base.html:93 templates/reports/dashboard.html:26
+#: templates/reports/index.html:61
+msgid "More"
+msgstr "Daha çox"
+
+#: templates/components/confirm_modal.html:11 templates/customers/form.html:19
+#: templates/loans/form.html:32 templates/payments/_form.html:36
+#: templates/treasury/_form.html:39
+msgid "Cancel"
+msgstr "Ləğv et"
+
+#: templates/components/form_field.html:7
+msgid "optional"
+msgstr "məcburi deyil"
+
+#: templates/components/modal.html:7 templates/components/toast.html:6
+msgid "Close"
+msgstr "Bağla"
+
+#: templates/components/pagination.html:3
+msgid "Pagination"
+msgstr "Səhifələmə"
+
+#: templates/components/pagination.html:4
+#, python-format
+msgid "%(start)s–%(end)s of %(total)s"
+msgstr "%(start)s–%(end)s / %(total)s"
+
+#: templates/components/pagination.html:6
+msgid "Previous"
+msgstr "Əvvəlki"
+
+#: templates/components/pagination.html:7
+msgid "Next"
+msgstr "Növbəti"
+
+#: templates/core/_search_results.html:14
+msgid "No results."
+msgstr "Nəticə yoxdur."
+
+#: templates/customers/_reliability.html:2
+msgid "Reliable"
+msgstr "Etibarlı"
+
+#: templates/customers/_reliability.html:3
+msgid "Has delays"
+msgstr "Gecikmələri var"
+
+#: templates/customers/_results.html:22 templates/customers/_results.html:62
+#: templates/loans/_results.html:24
+msgid "Monthly"
+msgstr "Aylıq"
+
+#: templates/customers/_results.html:24
+msgid "Reliability"
+msgstr "Etibarlılıq"
+
+#: templates/customers/_results.html:34
+#, python-format
+msgid "Since %(d)s"
+msgstr "%(d)s tarixindən"
+
+#: templates/customers/_results.html:60
+msgid "Loaned"
+msgstr "Verilib"
+
+#: templates/customers/_results.html:69
+msgid "No customers match these filters."
+msgstr "Bu filtrlərə uyğun müştəri yoxdur."
+
+#: templates/customers/_results.html:72
+msgid "No customers yet. Add your first customer."
+msgstr "Hələ müştəri yoxdur. İlk müştərinizi əlavə edin."
+
+#: templates/customers/_results.html:72 templates/customers/form.html:3
+#: templates/customers/form.html:5 templates/customers/list.html:7
+#: templates/customers/list.html:12
+msgid "Add customer"
+msgstr "Müştəri əlavə et"
+
+#: templates/customers/detail.html:6 templates/loans/_menu.html:5
+msgid "Edit"
+msgstr "Redaktə et"
+
+#: templates/customers/detail.html:6 templates/customers/detail.html:64
+#: templates/loans/_results.html:68 templates/loans/form.html:3
+#: templates/loans/form.html:5 templates/loans/list.html:6
+#: templates/loans/list.html:11 templates/reports/dashboard.html:5
+#: templates/reports/dashboard.html:9 templates/reports/dashboard.html:112
+msgid "New loan"
+msgstr "Yeni kredit"
+
+#: templates/customers/detail.html:22
+#, python-format
+msgid "Customer since %(d)s"
+msgstr "%(d)s tarixindən müştəri"
+
+#: templates/customers/detail.html:31
+msgid "Active monthly payment"
+msgstr "Aktiv aylıq ödəniş"
+
+#: templates/customers/detail.html:31
+msgid "Revenue earned"
+msgstr "Qazanılan gəlir"
+
+#: templates/customers/detail.html:58 templates/loans/detail.html:6
+#: templates/loans/detail.html:13 templates/payments/_modal.html:2
+#: templates/payments/list.html:6 templates/payments/list.html:11
+#: templates/payments/page.html:3 templates/payments/page.html:5
+#: templates/reports/dashboard.html:22 templates/reports/dashboard.html:73
+msgid "Record payment"
+msgstr "Ödəniş qeyd et"
+
+#: templates/customers/detail.html:64
+msgid "No loans yet. Create the first loan for this customer."
+msgstr "Hələ kredit yoxdur. Bu müştəri üçün ilk krediti yaradın."
+
+#: templates/customers/detail.html:66
+msgid "No loans in this view."
+msgstr "Bu görünüşdə kredit yoxdur."
+
+#: templates/customers/detail.html:69
+msgid "Activity"
+msgstr "Fəaliyyət"
+
+#: templates/customers/detail.html:77
+#, python-format
+msgid "Loan %(c)s created · %(a)s"
+msgstr "%(c)s krediti yaradıldı · %(a)s"
+
+#: templates/customers/detail.html:78
+#, python-format
+msgid "Loan %(c)s completed"
+msgstr "%(c)s krediti tamamlandı"
+
+#: templates/customers/detail.html:79
+#, python-format
+msgid "Payment %(n)s on %(c)s paid late · %(a)s"
+msgstr "%(c)s üzrə %(n)s-ci ödəniş gec ödənildi · %(a)s"
+
+#: templates/customers/detail.html:80
+#, python-format
+msgid "Payment %(n)s on %(c)s paid on time · %(a)s"
+msgstr "%(c)s üzrə %(n)s-ci ödəniş vaxtında ödənildi · %(a)s"
+
+#: templates/customers/detail.html:87
+msgid "No activity yet."
+msgstr "Hələ fəaliyyət yoxdur."
+
+#: templates/customers/detail.html:91
+msgid "Loan composition"
+msgstr "Kredit tərkibi"
+
+#: templates/customers/detail.html:100
+msgid "Notes"
+msgstr "Qeydlər"
+
+#: templates/customers/detail.html:102
+msgid "No notes."
+msgstr "Qeyd yoxdur."
+
+#: templates/customers/form.html:3 templates/customers/form.html:5
+msgid "Edit customer"
+msgstr "Müştərini redaktə et"
+
+#: templates/customers/list.html:7 templates/loans/list.html:6
+#: templates/payments/list.html:6 templates/reports/index.html:5
+msgid "Export CSV"
+msgstr "CSV ixrac et"
+
+#: templates/customers/list.html:21
+msgid "Total customers"
+msgstr "Cəmi müştəri"
+
+#: templates/customers/list.html:21
+msgid "Total monthly inflow"
+msgstr "Cəmi aylıq daxilolma"
+
+#: templates/customers/list.html:21
+msgid "Collection rate"
+msgstr "Yığım səviyyəsi"
+
+#: templates/customers/list.html:21
+msgid "New this month"
+msgstr "Bu ay yeni"
+
+#: templates/customers/list.html:22
+#, python-format
+msgid "%(n)s active borrowers"
+msgstr "%(n)s aktiv borcalan"
+
+#: templates/customers/list.html:25
+msgid "No payments yet"
+msgstr "Hələ ödəniş yoxdur"
+
+#: templates/customers/list.html:35
+msgid "Search customers"
+msgstr "Müştəriləri axtar"
+
+#: templates/customers/list.html:35
+msgid "Search by name, phone or FIN…"
+msgstr "Ad, telefon və ya FİN üzrə axtar…"
+
+#: templates/customers/list.html:38 templates/loans/list.html:44
+msgid "Sort"
+msgstr "Sırala"
+
+#: templates/customers/list.html:40
+msgid "Name"
+msgstr "Ad"
+
+#: templates/customers/list.html:41 templates/loans/list.html:45
+msgid "Newest"
+msgstr "Ən yeni"
+
+#: templates/customers/list.html:42
+msgid "Total loaned (high to low)"
+msgstr "Cəmi verilən kredit (çoxdan aza)"
+
+#: templates/customers/list.html:43 templates/loans/list.html:47
+msgid "Remaining (high to low)"
+msgstr "Qalıq (çoxdan aza)"
+
+#: templates/customers/list.html:46 templates/reports/index.html:22
+msgid "Apply"
+msgstr "Tətbiq et"
+
+#: templates/loans/_menu.html:3
+msgid "More actions"
+msgstr "Digər əməliyyatlar"
+
+#: templates/loans/_menu.html:7 templates/loans/detail.html:102
+msgid "Mark completed"
+msgstr "Tamamlanmış kimi qeyd et"
+
+#: templates/loans/_menu.html:8 templates/loans/detail.html:103
+msgid "Cancel loan"
+msgstr "Krediti ləğv et"
+
+#: templates/loans/_menu.html:10
+msgid "Reopen"
+msgstr "Yenidən aç"
+
+#: templates/loans/_menu.html:12
+msgid "Delete"
+msgstr "Sil"
+
+#: templates/loans/_note.html:5
+msgid "Add a note about this loan…"
+msgstr "Bu kredit haqqında qeyd əlavə edin…"
+
+#: templates/loans/_note.html:7
+msgid "Saved"
+msgstr "Yadda saxlanıldı"
+
+#: templates/loans/_note.html:8
+msgid "Save note"
+msgstr "Qeydi yadda saxla"
+
+#: templates/loans/_preview.html:3
+msgid "Live summary"
+msgstr "Canlı xülasə"
+
+#: templates/loans/_preview.html:11
+msgid "Markup"
+msgstr "Əlavə faiz"
+
+#: templates/loans/_preview.html:13
+msgid "First due"
+msgstr "İlk ödəniş"
+
+#: templates/loans/_preview.html:14
+msgid "Last due"
+msgstr "Son ödəniş"
+
+#: templates/loans/_preview.html:18
+msgid "Available AZN after this loan"
+msgstr "Bu kreditdən sonra mövcud AZN"
+
+#: templates/loans/_preview.html:23
+msgid ""
+"The principal is more than the available lending cash. You can still save "
+"the loan."
+msgstr "Əsas məbləğ krediti verməyə ayrılmış mövcud nağd puldan çoxdur. Krediti yenə də yadda saxlaya bilərsiniz."
+
+#: templates/loans/_preview.html:27
+msgid "Next installments"
+msgstr "Növbəti taksitlər"
+
+#: templates/loans/_preview.html:29 templates/loans/detail.html:84
+#, python-format
+msgid "Month %(n)s"
+msgstr "%(n)s-ci ay"
+
+#: templates/loans/_preview.html:34
+msgid "Enter the principal, term and monthly payment to see the totals."
+msgstr "Yekunları görmək üçün əsas məbləği, müddəti və aylıq ödənişi daxil edin."
+
+#: templates/loans/_results.html:25 templates/loans/detail.html:36
+msgid "Progress"
+msgstr "Gedişat"
+
+#: templates/loans/_results.html:65
+msgid "No loans match these filters."
+msgstr "Bu filtrlərə uyğun kredit yoxdur."
+
+#: templates/loans/_results.html:68 templates/reports/dashboard.html:112
+msgid "No loans yet. Create your first loan."
+msgstr "Hələ kredit yoxdur. İlk krediti yaradın."
+
+#: templates/loans/detail.html:6
+msgid "Download PDF"
+msgstr "PDF yüklə"
+
+#: templates/loans/detail.html:27
+#, python-format
+msgid "%(n)s installment is overdue."
+msgid_plural "%(n)s installments are overdue."
+msgstr[0] "%(n)s taksit gecikib."
+msgstr[1] "%(n)s taksit gecikib."
+
+#: templates/loans/detail.html:35
+#, python-format
+msgid "%(p)s of %(t)s months"
+msgstr "%(t)s aydan %(p)s-i"
+
+#: templates/loans/detail.html:61
+#, python-format
+msgid "%(d)s days after due"
+msgstr "%(d)s gün gecikmə ilə"
+
+#: templates/loans/detail.html:78
+msgid "Payment history"
+msgstr "Ödəniş tarixçəsi"
+
+#: templates/loans/detail.html:87
+msgid "Delete latest payment"
+msgstr "Son ödənişi sil"
+
+#: templates/loans/detail.html:93 templates/reports/dashboard.html:96
+msgid "No payments yet."
+msgstr "Hələ ödəniş yoxdur."
+
+#: templates/loans/detail.html:102
+msgid "Mark as completed?"
+msgstr "Tamamlanmış kimi qeyd edilsin?"
+
+#: templates/loans/detail.html:102
+msgid ""
+"The loan is closed without adding any payments. You can reopen it later."
+msgstr "Kredit heç bir ödəniş əlavə edilmədən bağlanır. Sonra yenidən aça bilərsiniz."
+
+#: templates/loans/detail.html:103
+msgid "Cancel this loan?"
+msgstr "Bu kredit ləğv edilsin?"
+
+#: templates/loans/detail.html:103
+msgid ""
+"The loan is kept in your history as cancelled. Recorded payments and cash "
+"movements are not changed."
+msgstr "Kredit tarixçədə ləğv edilmiş kimi saxlanılır. Qeyd edilmiş ödənişlər və pul hərəkətləri dəyişmir."
+
+#: templates/loans/detail.html:104
+msgid "Delete this loan?"
+msgstr "Bu kredit silinsin?"
+
+#: templates/loans/detail.html:104
+msgid "This permanently removes the loan and its disbursement from your cash."
+msgstr "Bu, krediti və onun nağd puldan çıxışını birdəfəlik silir."
+
+#: templates/loans/detail.html:104
+msgid "Delete loan"
+msgstr "Krediti sil"
+
+#: templates/loans/detail.html:106
+msgid "Delete the latest payment?"
+msgstr "Son ödəniş silinsin?"
+
+#: templates/loans/detail.html:106
+msgid "The payment and its cash entry are removed. This cannot be undone."
+msgstr "Ödəniş və onun nağd pul qeydi silinir. Bunu geri qaytarmaq olmaz."
+
+#: templates/loans/detail.html:106
+msgid "Delete payment"
+msgstr "Ödənişi sil"
+
+#: templates/loans/form.html:3
+msgid "Edit loan"
+msgstr "Krediti redaktə et"
+
+#: templates/loans/form.html:5
+#, python-format
+msgid "Edit loan %(c)s"
+msgstr "%(c)s krediti redaktə et"
+
+#: templates/loans/form.html:14
+msgid "Add one"
+msgstr "Əlavə et"
+
+#: templates/loans/form.html:34
+msgid "Create loan"
+msgstr "Kredit yarat"
+
+#: templates/loans/list.html:18 templates/reports/dashboard.html:38
+msgid "Due this month"
+msgstr "Bu ay ödənilməli"
+
+#: templates/loans/list.html:18
+msgid "Average markup"
+msgstr "Orta əlavə faiz"
+
+#: templates/loans/list.html:19
+#, python-format
+msgid "%(a)s remaining"
+msgstr "%(a)s qalıq"
+
+#: templates/loans/list.html:20 templates/reports/dashboard.html:40
+#, python-format
+msgid "%(r)s of %(e)s received"
+msgstr "%(e)s ödənişdən %(r)s-i alınıb"
+
+#: templates/loans/list.html:33
+msgid "Search loans"
+msgstr "Kreditləri axtar"
+
+#: templates/loans/list.html:33
+msgid "Search by code or customer…"
+msgstr "Kod və ya müştəri üzrə axtar…"
+
+#: templates/loans/list.html:37 templates/payments/list.html:25
+msgid "All customers"
+msgstr "Bütün müştərilər"
+
+#: templates/loans/list.html:40
+msgid "Year"
+msgstr "İl"
+
+#: templates/loans/list.html:41
+msgid "All years"
+msgstr "Bütün illər"
+
+#: templates/loans/list.html:46
+msgid "Principal (high to low)"
+msgstr "Əsas məbləğ (çoxdan aza)"
+
+#: templates/loans/list.html:48
+msgid "Next payment (soonest)"
+msgstr "Növbəti ödəniş (ən yaxın)"
+
+#: templates/payments/_form.html:12
+#, python-format
+msgid "Monthly payment %(a)s"
+msgstr "Aylıq ödəniş %(a)s"
+
+#: templates/payments/_form.html:36
+msgid "Confirm payment"
+msgstr "Ödənişi təsdiqlə"
+
+#: templates/payments/_preview.html:3
+msgid "After this payment"
+msgstr "Bu ödənişdən sonra"
+
+#: templates/payments/_preview.html:4 templates/payments/_results.html:19
+#: templates/payments/_results.html:34
+#, python-format
+msgid "Month %(n)s of %(t)s"
+msgstr "%(t)s aydan %(n)s-ci ay"
+
+#: templates/payments/_preview.html:4
+#, python-format
+msgid "due %(d)s"
+msgstr "%(d)s tarixinədək"
+
+#: templates/payments/_preview.html:6
+msgid "This payment completes the loan."
+msgstr "Bu ödəniş krediti tamamlayır."
+
+#: templates/payments/_results.html:2
+#, python-format
+msgid "%(n)s payments · %(t)s · %(l)s late"
+msgstr "%(n)s ödəniş · %(t)s · %(l)s gec"
+
+#: templates/payments/_results.html:42
+msgid "No payments match these filters."
+msgstr "Bu filtrlərə uyğun ödəniş yoxdur."
+
+#: templates/payments/_results.html:44
+msgid "No payments yet. Record the first one from a loan."
+msgstr "Hələ ödəniş yoxdur. İlk ödənişi kredit səhifəsindən qeyd edin."
+
+#: templates/payments/list.html:19
+msgid "Search payments"
+msgstr "Ödənişləri axtar"
+
+#: templates/payments/list.html:19
+msgid "Search by customer or loan code…"
+msgstr "Müştəri və ya kredit kodu üzrə axtar…"
+
+#: templates/reports/_chart_card.html:5
+msgid "Expand chart"
+msgstr "Qrafiki böyüt"
+
+#: templates/reports/dashboard.html:17
+msgid "Portfolio overview"
+msgstr "Portfelə baxış"
+
+#: templates/reports/dashboard.html:31 templates/treasury/index.html:39
+msgid "Refresh rates"
+msgstr "Məzənnələri yenilə"
+
+#: templates/reports/dashboard.html:38
+msgid "Remaining balance"
+msgstr "Qalıq məbləğ"
+
+#: templates/reports/dashboard.html:39
+#, python-format
+msgid "Across %(n)s active loans"
+msgstr "%(n)s aktiv kredit üzrə"
+
+#: templates/reports/dashboard.html:41
+msgid "A USD/EUR rate is missing, so foreign reserves are not counted."
+msgstr "USD/EUR məzənnəsi yoxdur, buna görə xarici valyuta ehtiyatları hesaba alınmır."
+
+#: templates/reports/dashboard.html:41
+msgid "Loans + cash + reserves"
+msgstr "Kreditlər + nağd + ehtiyatlar"
+
+#: templates/reports/dashboard.html:45 templates/treasury/index.html:28
+msgid "Ready to lend"
+msgstr "Kredit verməyə hazır"
+
+#: templates/reports/dashboard.html:50
+msgid "Reserves"
+msgstr "Ehtiyatlar"
+
+#: templates/reports/dashboard.html:58
+msgid "Move cash"
+msgstr "Pulu köçür"
+
+#: templates/reports/dashboard.html:62
+msgid "Monthly cash flow"
+msgstr "Aylıq pul axını"
+
+#: templates/reports/dashboard.html:62
+msgid "Payments received vs. expected, last 12 months"
+msgstr "Alınan və gözlənilən ödənişlər, son 12 ay"
+
+#: templates/reports/dashboard.html:65
+msgid "Due this week"
+msgstr "Bu həftə ödənilməli"
+
+#: templates/reports/dashboard.html:77
+msgid "Nothing is due in the next 7 days."
+msgstr "Növbəti 7 gün ərzində ödəniləcək heç nə yoxdur."
+
+#: templates/reports/dashboard.html:83
+msgid "Recent payments"
+msgstr "Son ödənişlər"
+
+#: templates/reports/dashboard.html:84 templates/reports/dashboard.html:100
+msgid "View all"
+msgstr "Hamısına bax"
+
+#: templates/reports/dashboard.html:99
+msgid "Top customers by remaining"
+msgstr "Qalığa görə ən böyük müştərilər"
+
+#: templates/reports/index.html:13
+msgid "Everything on record"
+msgstr "Bütün qeydlər"
+
+#: templates/reports/index.html:26
+msgid "On-time rate"
+msgstr "Vaxtında ödəniş faizi"
+
+#: templates/reports/index.html:26
+msgid "Net invested"
+msgstr "Xalis investisiya"
+
+#: templates/reports/index.html:26
+msgid "Average loan size"
+msgstr "Orta kredit məbləği"
+
+#: templates/reports/index.html:26
+msgid "Average term"
+msgstr "Orta müddət"
+
+#: templates/reports/index.html:27
+msgid "Right now"
+msgstr "Hazırda"
+
+#: templates/reports/index.html:28
+#, python-format
+msgid "%(n)s loans issued"
+msgstr "%(n)s kredit verilib"
+
+#: templates/reports/index.html:30
+#, python-format
+msgid "%(n)s payments"
+msgstr "%(n)s ödəniş"
+
+#: templates/reports/index.html:31
+msgid "No payments in this period"
+msgstr "Bu dövrdə ödəniş yoxdur"
+
+#: templates/reports/index.html:33
+msgid "Investments minus cash outs"
+msgstr "İnvestisiyalar minus nağd çıxarışlar"
+
+#: templates/reports/index.html:35
+#, python-format
+msgid "%(n)s mo"
+msgstr "%(n)s ay"
+
+#: templates/reports/index.html:39
+msgid "Total portfolio over time"
+msgstr "Ümumi portfel zamanla"
+
+#: templates/reports/index.html:39
+msgid "Remaining on loans plus cash at each month end"
+msgstr "Hər ayın sonunda kreditlər üzrə qalıq və nağd pul"
+
+#: templates/reports/index.html:40
+msgid "Revenue over time"
+msgstr "Gəlir zamanla"
+
+#: templates/reports/index.html:40
+msgid "Total repayable minus principal, by the month a loan started"
+msgstr "Ümumi ödəniləcək məbləğ minus əsas məbləğ, kreditin başladığı aya görə"
+
+#: templates/reports/index.html:41
+msgid "Monthly capital flow"
+msgstr "Aylıq kapital axını"
+
+#: templates/reports/index.html:41
+msgid "New loans disbursed vs payments collected"
+msgstr "Verilən yeni kreditlər və yığılan ödənişlər"
+
+#: templates/reports/index.html:42
+msgid "Cash per currency"
+msgstr "Valyuta üzrə nağd pul"
+
+#: templates/reports/index.html:42
+msgid "Reserves converted to AZN at the latest rate"
+msgstr "Ehtiyatlar son məzənnə ilə AZN-ə çevrilib"
+
+#: templates/reports/index.html:43
+msgid "Payments by status per month"
+msgstr "Aylar üzrə ödənişlər (status üzrə)"
+
+#: templates/reports/index.html:43
+msgid "On time vs paid late"
+msgstr "Vaxtında və gec ödənilənlər"
+
+#: templates/reports/index.html:52
+msgid "Activity, last 28 days"
+msgstr "Fəaliyyət, son 28 gün"
+
+#: templates/reports/index.html:53
+msgid "Payments received and loans issued per day"
+msgstr "Gündəlik alınan ödənişlər və verilən kreditlər"
+
+#: templates/reports/index.html:60
+msgid "Less"
+msgstr "Az"
+
+#: templates/reports/index.html:67
+msgid "Delayed watchlist"
+msgstr "Gecikənlərin siyahısı"
+
+#: templates/reports/index.html:68
+#, python-format
+msgid "%(n)s loan in arrears"
+msgid_plural "%(n)s loans in arrears"
+msgstr[0] "%(n)s kredit gecikmədədir"
+msgstr[1] "%(n)s kredit gecikmədədir"
+
+#: templates/reports/index.html:74
+#, python-format
+msgid "%(d)s days late"
+msgstr "%(d)s gün gecikib"
+
+#: templates/reports/index.html:74
+#, python-format
+msgid "%(n)s late payment"
+msgid_plural "%(n)s late payments"
+msgstr[0] "%(n)s gec ödəniş"
+msgstr[1] "%(n)s gec ödəniş"
+
+#: templates/reports/index.html:75
+msgid "past due"
+msgstr "gecikmiş məbləğ"
+
+#: templates/reports/index.html:79
+msgid "No delayed loans. Everything is on track."
+msgstr "Gecikən kredit yoxdur. Hər şey qaydasındadır."
+
+#: templates/reports/index.html:82
+msgid "Top earning loans"
+msgstr "Ən çox gəlir gətirən kreditlər"
+
+#: templates/reports/index.html:93
+msgid "No loans were issued in this period."
+msgstr "Bu dövrdə kredit verilməyib."
+
+#: templates/treasury/_form.html:23
+msgid "Flip rate"
+msgstr "Məzənnəni çevir"
+
+#: templates/treasury/_transfer_preview.html:3
+msgid "The receiving pot gets"
+msgstr "Qəbul edən hesaba keçəcək"
+
+#: templates/treasury/_transfer_preview.html:4
+msgid "Enter the amount and the rate to see what arrives."
+msgstr "Nə qədər çatacağını görmək üçün məbləğ və məzənnəni daxil edin."
+
+#: templates/treasury/index.html:27
+msgid "No rate yet"
+msgstr "Hələ məzənnə yoxdur"
+
+#: templates/treasury/index.html:28
+msgid "Savings"
+msgstr "Əmanət"
+
+#: templates/treasury/index.html:29
+msgid "below zero"
+msgstr "sıfırdan aşağı"
+
+#: templates/treasury/index.html:37
+msgid "Exchange rates"
+msgstr "Valyuta məzənnələri"
+
+#: templates/treasury/index.html:47
+msgid "older than today"
+msgstr "bugünkündən köhnədir"
+
+#: templates/treasury/index.html:48
+msgid "No rate yet. Refresh or enter one below."
+msgstr "Hələ məzənnə yoxdur. Yeniləyin və ya aşağıda daxil edin."
+
+#: templates/treasury/index.html:57
+msgid "Save rate"
+msgstr "Məzənnəni saxla"
+
+#: templates/treasury/index.html:63
+msgid "Ledger"
+msgstr "Kassa kitabı"
+
+#: templates/treasury/index.html:73
+msgid "Pot"
+msgstr "Hesab"
+
+#: templates/treasury/index.html:74
+msgid "Type"
+msgstr "Növ"
+
+#: templates/treasury/index.html:74
+msgid "Details"
+msgstr "Təfərrüatlar"
+
+#: templates/treasury/index.html:75
+msgid "Balance"
+msgstr "Qalıq"
+
+#: templates/treasury/index.html:102
+msgid "No cash movements yet. Add an investment to start."
+msgstr "Hələ pul hərəkəti yoxdur. Başlamaq üçün investisiya əlavə edin."
+

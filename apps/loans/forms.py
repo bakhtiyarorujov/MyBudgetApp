@@ -2,6 +2,7 @@ from django import forms
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from apps.core.forms import A11yFormMixin
 from apps.customers.models import Customer
 
 from .models import Loan
@@ -9,7 +10,7 @@ from .models import Loan
 TERM_CHOICES = [6, 10, 12, 18, 24]
 
 
-class LoanForm(forms.ModelForm):
+class LoanForm(A11yFormMixin, forms.ModelForm):
     customer = forms.ModelChoiceField(queryset=Customer.objects.none(), label=_("Customer"))
 
     class Meta:
@@ -23,12 +24,14 @@ class LoanForm(forms.ModelForm):
             "term_months": forms.NumberInput(attrs={"min": 1, "max": 60}),
         }
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, default_term=None, **kwargs):
         super().__init__(*args, **kwargs)
         keep = [self.instance.customer_id] if self.instance.pk else []
         self.fields["customer"].queryset = Customer.objects.filter(is_archived=False) | Customer.objects.filter(pk__in=keep)
         if not self.instance.pk:
             self.fields["start_date"].initial = timezone.localdate
+            if default_term:
+                self.fields["term_months"].initial = default_term
         for name, f in self.fields.items():
             f.widget.attrs["class"] = "field-input" + (" h-auto py-3" if name == "note" else "")
         self.fields["purpose"].widget.attrs["placeholder"] = _("e.g. car, salary, equipment")
@@ -41,7 +44,7 @@ class LoanForm(forms.ModelForm):
         return term
 
 
-class PaymentForm(forms.Form):
+class PaymentForm(A11yFormMixin, forms.Form):
     loan = forms.ModelChoiceField(queryset=Loan.objects.none(), label=_("Loan"), required=False)
     amount = forms.DecimalField(label=_("Amount"), max_digits=14, decimal_places=2, min_value=0.01,
                                 widget=forms.NumberInput(attrs={"step": "0.01", "inputmode": "decimal"}))

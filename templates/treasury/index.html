@@ -22,7 +22,7 @@
         <span class="font-label-md text-label-md text-on-surface-variant">{{ p.label }}</span>
         <span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm {% if p.currency == 'USD' %}bg-tertiary-container/20 text-tertiary{% elif p.currency == 'EUR' %}bg-secondary-fixed text-secondary{% else %}bg-primary/10 text-primary{% endif %}">{{ p.currency }}</span>
       </div>
-      <div class="font-headline-lg text-headline-lg-mobile desk:text-headline-lg money uppercase {% if p.negative %}text-error{% elif p.account == 'LENDING' %}text-primary-container{% else %}text-on-surface{% endif %}">{{ p.balance|pot_money:p.account }}</div>
+      <div class="font-headline-lg text-headline-lg-mobile desk:text-headline-lg money uppercase {% if p.negative %}text-error{% elif p.account == 'LENDING' %}text-primary{% else %}text-on-surface{% endif %}">{{ p.balance|pot_money:p.account }}</div>
       <div class="font-body-sm text-body-sm text-on-surface-variant money">
         {% if p.currency != "AZN" %}{% if p.azn_value is not None %}≈ {{ p.azn_value|azn }}{% else %}{% translate "No rate yet" %}{% endif %}
         {% elif p.account == "LENDING" %}{% translate "Ready to lend" %}{% else %}{% translate "Savings" %}{% endif %}
@@ -80,7 +80,7 @@
             <td class="py-3 px-4">{{ e.get_account_display }}</td>
             <td class="py-3 px-4">{{ e.get_kind_display }}</td>
             <td class="py-3 px-4 text-on-surface-variant">{% include "treasury/_entry_ref.html" %}</td>
-            <td class="py-3 px-4 text-right money font-semibold {% if e.amount < 0 %}text-error{% else %}text-success{% endif %}">{{ e.amount|signed_pot_money:e.account }}</td>
+            <td class="py-3 px-4 text-right money font-semibold {% if e.amount < 0 %}text-error{% else %}text-success-strong{% endif %}">{{ e.amount|signed_pot_money:e.account }}</td>
             <td class="py-3 px-5 text-right money {% if e.running < 0 %}text-error{% endif %}">{{ e.running|pot_money:e.account }}</td>
           </tr>
           {% endfor %}
@@ -92,7 +92,7 @@
       <div class="card p-4 flex items-center justify-between gap-3">
         <span class="flex flex-col min-w-0"><span class="font-semibold">{{ e.get_kind_display }} · {{ e.get_account_display }}</span>
           <span class="text-body-sm text-on-surface-variant">{{ e.date|date:"SHORT_DATE_FORMAT" }} · {% include "treasury/_entry_ref.html" %}</span></span>
-        <span class="flex flex-col items-end"><span class="money font-semibold {% if e.amount < 0 %}text-error{% else %}text-success{% endif %}">{{ e.amount|signed_pot_money:e.account }}</span>
+        <span class="flex flex-col items-end"><span class="money font-semibold {% if e.amount < 0 %}text-error{% else %}text-success-strong{% endif %}">{{ e.amount|signed_pot_money:e.account }}</span>
           <span class="text-body-sm money {% if e.running < 0 %}text-error{% else %}text-on-surface-variant{% endif %}">{{ e.running|pot_money:e.account }}</span></span>
       </div>
       {% endfor %}

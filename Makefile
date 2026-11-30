@@ -1,4 +1,4 @@
-.PHONY: css css-watch run test migrate
+.PHONY: css css-watch run test migrate messages
 
 TAILWIND = ./bin/tailwindcss
 PY = .venv/bin/python
@@ -17,3 +17,8 @@ migrate:
 
 test:
 	.venv/bin/pytest
+
+# Extract new strings into locale/az/LC_MESSAGES/django.po, then compile (needs GNU gettext: apt install gettext)
+messages:
+	$(PY) manage.py makemessages -l az --ignore=".venv/*" --ignore="design/*" --ignore="bin/*" --ignore="staticfiles/*" --no-obsolete
+	$(PY) manage.py compilemessages -l az --ignore=".venv"

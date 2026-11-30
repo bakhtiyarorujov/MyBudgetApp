@@ -25,7 +25,7 @@
   --c-on-primary: 255 255 255;
   --c-primary-container: 255 107 0;
   --c-on-primary-container: 87 32 0;
-  --c-on-action: 255 255 255;
+  --c-on-action: 43 15 0;
   --c-inverse-primary: 255 182 147;
   --c-secondary: 111 48 220;
   --c-on-secondary: 255 255 255;
@@ -40,6 +40,7 @@
   --c-error-container: 255 218 214;
   --c-on-error-container: 147 0 10;
   --c-success: 16 185 129;
+  --c-success-strong: 4 120 87;
   --c-success-container: 209 250 229;
   --c-on-success-container: 4 120 87;
   --c-info: 37 99 235;
@@ -95,6 +96,7 @@
   --c-error-container: 74 27 25;
   --c-on-error-container: 255 218 214;
   --c-success: 52 211 153;
+  --c-success-strong: 52 211 153;
   --c-success-container: 15 61 49;
   --c-on-success-container: 110 231 183;
   --c-info: 122 162 255;

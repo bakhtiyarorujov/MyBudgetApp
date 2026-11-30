@@ -3,5 +3,5 @@
   <p class="font-label-md text-label-md uppercase tracking-wider text-secondary">{% translate "After this payment" %}</p>
   <p>{% blocktranslate with n=p.number t=p.term %}Month {{ n }} of {{ t }}{% endblocktranslate %}{% if p.due_date %} · {% blocktranslate with d=p.due_date|date:"SHORT_DATE_FORMAT" %}due {{ d }}{% endblocktranslate %}{% endif %}</p>
   <p class="money">{% translate "Remaining" %}: <strong>{{ p.remaining_after|azn }}</strong></p>
-  {% if p.completes %}<p class="font-semibold text-success">{% translate "This payment completes the loan." %}</p>{% endif %}
+  {% if p.completes %}<p class="font-semibold text-success-strong">{% translate "This payment completes the loan." %}</p>{% endif %}
 </div>

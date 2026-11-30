@@ -86,7 +86,7 @@
         <li class="py-2.5 flex items-center justify-between gap-3">
           <a href="{{ l.get_absolute_url }}" class="flex flex-col min-w-0"><span class="font-semibold truncate">{{ l.customer.full_name }}</span>
             <span class="text-body-sm text-on-surface-variant money">{{ l.code }} · {{ l.principal|azn }}</span></a>
-          <span class="flex flex-col items-end"><span class="money font-semibold text-success">+{{ l.revenue|azn }}</span><span class="text-body-sm text-on-surface-variant money">{{ l.markup_pct|floatformat:1 }}%</span></span>
+          <span class="flex flex-col items-end"><span class="money font-semibold text-success-strong">+{{ l.revenue|azn }}</span><span class="text-body-sm text-on-surface-variant money">{{ l.markup_pct|floatformat:1 }}%</span></span>
         </li>
         {% endfor %}
       </ul>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Page not found" %}{% endblock %}
+{% block content %}
+  {% url 'dashboard' as home %}
+  {% include "components/empty_state.html" with icon="search_off" text=_("This page does not exist.") action_label=_("Back to dashboard") action_url=home %}
+{% endblock %}

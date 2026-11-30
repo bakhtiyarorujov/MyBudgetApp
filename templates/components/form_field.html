@@ -8,5 +8,5 @@
     {{ field }}
   {% endif %}
   {% if field.help_text %}<p class="mt-1 text-body-sm text-on-surface-variant">{{ field.help_text }}</p>{% endif %}
-  {% for e in field.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}
+  {% if field.errors %}<div id="{{ field.id_for_label }}-error">{% for e in field.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}</div>{% endif %}
 </div>

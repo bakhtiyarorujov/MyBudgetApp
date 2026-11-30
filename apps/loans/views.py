@@ -89,7 +89,7 @@ def loan_create(request):
     initial = {}
     if request.GET.get("customer", "").isdigit():
         initial["customer"] = request.GET["customer"]
-    form = LoanForm(request.POST or None, initial=initial)
+    form = LoanForm(request.POST or None, initial=initial, default_term=request.user.default_term)
     if request.method == "POST" and form.is_valid():
         loan = _save_loan_form(request, form)
         if loan:

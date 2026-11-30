@@ -4,7 +4,7 @@
   <label for="note-text" class="sr-only">{% translate "Note" %}</label>
   <textarea id="note-text" name="note" rows="3" placeholder="{% translate 'Add a note about this loan…' %}" class="field-input h-auto py-3">{{ loan.note }}</textarea>
   <div class="flex items-center justify-end gap-3">
-    {% if saved %}<span class="inline-flex items-center gap-1 text-body-sm text-success" role="status"><span class="material-symbols-outlined text-base" aria-hidden="true">check</span>{% translate "Saved" %}</span>{% endif %}
+    {% if saved %}<span class="inline-flex items-center gap-1 text-body-sm text-success-strong" role="status"><span class="material-symbols-outlined text-base" aria-hidden="true">check</span>{% translate "Saved" %}</span>{% endif %}
     {% translate "Save note" as nl %}{% include "components/button.html" with label=nl type="submit" variant="ghost" %}
   </div>
 </form>

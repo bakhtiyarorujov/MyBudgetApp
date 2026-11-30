@@ -7,9 +7,7 @@
     <form method="post" class="card p-6 flex flex-col gap-4">
       {% csrf_token %}
       <h2 class="font-headline-sm text-headline-sm">{% translate "Preferences" %}</h2>
-      {% for f in prefs %}
-        <div><label for="{{ f.id_for_label }}" class="field-label">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>
-      {% endfor %}
+      {% for f in prefs %}{% include "components/form_field.html" with field=f %}{% endfor %}
       <div>{% include "components/button.html" with label=_("Save") type="submit" %}</div>
     </form>
     <form method="post" class="card p-6 flex flex-col gap-4">

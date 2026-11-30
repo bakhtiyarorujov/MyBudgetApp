@@ -80,10 +80,10 @@ def test_language_switch_works_signed_out(client):
 
 
 def test_settings_saves_preferences(logged_in, user):
-    r = logged_in.post(reverse("accounts:settings"), {"language": "az", "theme": "light"})
+    r = logged_in.post(reverse("accounts:settings"), {"language": "az", "theme": "light", "default_term": "18"})
     assert r.status_code == 302
     user.refresh_from_db()
-    assert (user.language, user.theme) == ("az", "light")
+    assert (user.language, user.theme, user.default_term) == ("az", "light", 18)
 
 
 def test_password_change_keeps_session(logged_in, user):
@@ -100,3 +100,39 @@ def test_password_change_keeps_session(logged_in, user):
 def test_user_model_defaults(user):
     assert user.language == "en" and user.theme == "system" and not user.avatar
     assert user.initials == "TO"
+
+
+@pytest.mark.parametrize("bad", ["0", "61", "abc", ""])
+def test_default_term_validated(logged_in, user, bad):
+    r = logged_in.post(reverse("accounts:settings"), {"language": "en", "theme": "light", "default_term": bad})
+    assert r.status_code == 200
+    user.refresh_from_db()
+    assert user.default_term == 12
+
+
+def test_default_term_prefills_the_new_loan_form(logged_in, user):
+    user.default_term = 18
+    user.save()
+    assert logged_in.get(reverse("loans:create")).context["form"]["term_months"].value() == 18
+
+
+def test_form_errors_are_linked_for_screen_readers(logged_in):
+    html = logged_in.post(reverse("customers:create"), {"first_name": "", "last_name": "X"}).content.decode()
+    assert 'aria-invalid="true"' in html and 'aria-describedby="id_first_name-error"' in html and 'id="id_first_name-error"' in html
+
+
+def test_skip_link_and_landmarks(logged_in):
+    html = logged_in.get(reverse("dashboard")).content.decode()
+    assert 'href="#main"' in html and '<main id="main"' in html and 'aria-label="Main"' in html
+
+
+def test_404_page_uses_the_app_shell(logged_in):
+    r = logged_in.get("/no-such-page/")
+    assert r.status_code == 404 and "This page does not exist." in r.content.decode()
+
+
+def test_error_messages_are_announced_as_alerts(logged_in):
+    from apps.loans.tests.helpers import make_loan
+    loan = make_loan()
+    html = logged_in.post(reverse("loans:reopen", args=[loan.code]), follow=True).content.decode()
+    assert 'role="alert"' in html

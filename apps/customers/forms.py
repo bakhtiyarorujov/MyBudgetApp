@@ -3,10 +3,12 @@ import re
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
+from apps.core.forms import A11yFormMixin
+
 from .models import Customer
 
 
-class CustomerForm(forms.ModelForm):
+class CustomerForm(A11yFormMixin, forms.ModelForm):
     class Meta:
         model = Customer
         fields = ["first_name", "last_name", "fin", "phone", "city", "notes", "is_archived"]

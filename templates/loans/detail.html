@@ -37,7 +37,7 @@
       <dl class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3 text-body-md">
         <div><dt class="text-on-surface-variant">{% translate "Principal" %}</dt><dd class="money font-semibold">{{ loan.principal|azn }}</dd></div>
         <div><dt class="text-on-surface-variant">{% translate "Monthly payment" %}</dt><dd class="money font-semibold">{{ loan.monthly_payment|azn }}</dd></div>
-        <div><dt class="text-on-surface-variant">{% translate "Revenue" %}</dt><dd class="money font-semibold text-success">{{ loan.revenue|azn }} <span class="text-on-surface-variant font-normal">· {{ loan.markup_pct|floatformat:1 }}%</span></dd></div>
+        <div><dt class="text-on-surface-variant">{% translate "Revenue" %}</dt><dd class="money font-semibold text-success-strong">{{ loan.revenue|azn }} <span class="text-on-surface-variant font-normal">· {{ loan.markup_pct|floatformat:1 }}%</span></dd></div>
         <div><dt class="text-on-surface-variant">{% translate "Total repayable" %}</dt><dd class="money font-semibold">{{ loan.total_repayable|azn }}</dd></div>
         <div><dt class="text-on-surface-variant">{% translate "Start date" %}</dt><dd class="money font-semibold">{{ loan.start_date|date:"SHORT_DATE_FORMAT" }}</dd></div>
         <div><dt class="text-on-surface-variant">{% translate "Maturity" %}</dt><dd class="money font-semibold">{{ loan.maturity_date|date:"SHORT_DATE_FORMAT" }}</dd></div>

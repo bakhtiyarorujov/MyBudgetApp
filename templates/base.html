@@ -8,6 +8,7 @@
   {% block extra_head %}{% endblock %}
 </head>
 <body class="min-h-screen" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-primary-container focus:text-on-action">{% translate "Skip to content" %}</a>
 
   {# ───────── Sidebar (≥ 960px) ───────── #}
   <aside class="hidden desk:flex fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest z-40 flex-col justify-between p-5 shadow-card">
@@ -69,7 +70,7 @@
       </div>
     </header>
 
-    <main class="pt-16 pb-24 desk:pb-10">
+    <main id="main" tabindex="-1" class="pt-16 pb-24 desk:pb-10 focus:outline-none">
       <div class="px-4 desk:px-8 py-6 flex flex-col gap-6 max-w-[1400px]">
         {% block content %}{% endblock %}
       </div>

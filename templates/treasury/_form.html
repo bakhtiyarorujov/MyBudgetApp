@@ -13,7 +13,7 @@
       <div><label for="{{ form.to_account.id_for_label }}" class="field-label">{{ form.to_account.label }}</label>
         <select name="to_account" id="{{ form.to_account.id_for_label }}" class="field-input" hx-get="{{ reload_url }}" hx-trigger="change" hx-target="#modal-root" hx-include="{{ sync }},[name=rate_direction]">
           {% for v, l in form.fields.to_account.choices %}<option value="{{ v }}" {% if form.to_account.value == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
-        {% for e in form.to_account.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}</div>
+        {% if form.to_account.errors %}<div id="{{ form.to_account.id_for_label }}-error">{% for e in form.to_account.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}</div>{% endif %}</div>
     </div>
     {% include "components/form_field.html" with field=form.from_amount %}
     <input type="hidden" name="rate_direction" value="{{ direction }}">
@@ -23,7 +23,7 @@
         <button type="button" hx-get="{{ reload_url }}" hx-target="#modal-root" hx-include="{{ sync }}" hx-vals='{"rate_direction": "{% if direction == "inverse" %}forward{% else %}inverse{% endif %}"}' class="inline-flex items-center gap-1 text-label-md text-secondary hover:underline"><span class="material-symbols-outlined text-base" aria-hidden="true">swap_horiz</span>{% translate "Flip rate" %}</button>
       </div>
       {{ form.rate }}
-      {% for e in form.rate.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}
+      {% if form.rate.errors %}<div id="{{ form.rate.id_for_label }}-error">{% for e in form.rate.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}</div>{% endif %}
     </div>
     <div id="transfer-preview" hx-get="{{ reload_url }}?preview=1" hx-trigger="input from:#{{ form.from_amount.id_for_label }} delay:200ms, input from:#{{ form.rate.id_for_label }} delay:200ms" hx-include="[name=from_amount],[name=rate],[name=rate_direction],[name=to_account]" hx-target="this">
       {% include "treasury/_transfer_preview.html" with to_currency=to_cur %}

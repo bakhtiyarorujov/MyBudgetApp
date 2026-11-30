@@ -76,6 +76,24 @@
     charts[id] = new Chart(canvas, { type: cfg.type, data: { labels: cfg.labels, datasets: datasets }, options: options });
   }
 
+  // Screen-reader alternative: each canvas gets a hidden data table.
+  function addTable(id, cfg) {
+    var canvas = document.querySelector('canvas[data-chart="' + id + '"]');
+    if (!canvas || canvas.parentNode.querySelector("table")) return;
+    var t = document.createElement("table"); t.className = "sr-only";
+    var cap = document.createElement("caption"); cap.textContent = canvas.getAttribute("aria-label"); t.appendChild(cap);
+    var thead = t.createTHead().insertRow();
+    thead.appendChild(document.createElement("th"));
+    cfg.datasets.forEach(function (d) { var th = document.createElement("th"); th.scope = "col"; th.textContent = d.label; thead.appendChild(th); });
+    var body = t.createTBody();
+    cfg.labels.forEach(function (label, i) {
+      var tr = body.insertRow(), th = document.createElement("th"); th.scope = "row"; th.textContent = label; tr.appendChild(th);
+      cfg.datasets.forEach(function (d) { tr.insertCell().textContent = fmt(d.data[i], cfg.money); });
+    });
+    canvas.parentNode.appendChild(t);
+  }
+  Object.keys(configs).forEach(function (id) { addTable(id, configs[id]); });
+
   function buildAll() { Object.keys(configs).forEach(function (id) { build(id, configs[id]); }); }
   buildAll();
   document.addEventListener("themechange", buildAll);

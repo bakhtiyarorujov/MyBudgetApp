@@ -13,7 +13,7 @@
         <div class="flex items-end justify-between"><label for="{{ form.customer.id_for_label }}" class="field-label">{{ form.customer.label }}</label>
           <a href="{% url 'customers:create' %}" class="text-label-md text-secondary hover:underline mb-1">{% translate "Add one" %}</a></div>
         {{ form.customer }}
-        {% for e in form.customer.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}
+        {% if form.customer.errors %}<div id="{{ form.customer.id_for_label }}-error">{% for e in form.customer.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}</div>{% endif %}
       </div>
       {% include "components/form_field.html" with field=form.principal %}
       <div>
@@ -22,7 +22,7 @@
           {% for t in term_choices %}<button type="button" data-term="{{ t }}" class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-label-md text-on-surface-variant hover:text-on-surface data-[active=true]:bg-inverse-surface data-[active=true]:text-inverse-on-surface">{{ t }}</button>{% endfor %}
         </div>
         {{ form.term_months }}
-        {% for e in form.term_months.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}
+        {% if form.term_months.errors %}<div id="{{ form.term_months.id_for_label }}-error">{% for e in form.term_months.errors %}<p class="mt-1 text-body-sm text-error" role="alert">{{ e }}</p>{% endfor %}</div>{% endif %}
       </div>
       {% include "components/form_field.html" with field=form.monthly_payment %}
       {% include "components/form_field.html" with field=form.start_date %}

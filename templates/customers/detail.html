@@ -91,7 +91,7 @@
         <h2 class="font-headline-sm text-headline-sm">{% translate "Loan composition" %}</h2>
         {% include "components/progress_bar.html" with value=paid_pct label=_("Paid") detail=customer.total_paid|azn %}
         <dl class="text-body-md flex flex-col gap-1">
-          <div class="flex justify-between"><dt class="text-on-surface-variant">{% translate "Paid" %}</dt><dd class="money font-semibold text-success">{{ customer.total_paid|azn }}</dd></div>
+          <div class="flex justify-between"><dt class="text-on-surface-variant">{% translate "Paid" %}</dt><dd class="money font-semibold text-success-strong">{{ customer.total_paid|azn }}</dd></div>
           <div class="flex justify-between"><dt class="text-on-surface-variant">{% translate "Remaining" %}</dt><dd class="money font-semibold">{{ customer.remaining|azn }}</dd></div>
           <div class="flex justify-between"><dt class="text-on-surface-variant">{% translate "Revenue" %}</dt><dd class="money font-semibold">{{ customer.revenue|azn }}</dd></div>
         </dl>

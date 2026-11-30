@@ -89,7 +89,7 @@
           <a href="{{ p.loan.get_absolute_url }}" class="flex items-center gap-3 min-w-0">{% include "components/avatar.html" with name=p.loan.customer.full_name size="sm" %}
             <span class="flex flex-col min-w-0"><span class="font-semibold truncate">{{ p.loan.customer.full_name }}</span>
               <span class="text-body-sm text-on-surface-variant">{{ p.loan.code }} · {{ p.paid_on|date:"SHORT_DATE_FORMAT" }}</span></span></a>
-          <span class="flex flex-col items-end"><span class="money font-semibold text-success">{{ p.amount|azn }}</span>{% if p.is_late %}<span class="text-body-sm text-error">{% translate "Paid late" %}</span>{% endif %}</span>
+          <span class="flex flex-col items-end"><span class="money font-semibold text-success-strong">{{ p.amount|azn }}</span>{% if p.is_late %}<span class="text-body-sm text-error">{% translate "Paid late" %}</span>{% endif %}</span>
         </li>
         {% endfor %}
       </ul>
