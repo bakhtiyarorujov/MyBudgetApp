@@ -27,7 +27,7 @@ Settings: `config/settings/{base,dev,prod}.py` (default `dev`; the WSGI file def
 - `apps/core/tests/test_translations.py` fails on any untranslated/fuzzy entry or broken `%(placeholder)s`, and renders the main pages in Azerbaijani (those tests skip when msgfmt is missing).
 
 ## Tests
-`make test` (pytest + pytest-django + factory_boy). Every business rule in the spec gets a unit test; every page gets a logged-in 200 / logged-out redirect test. Run them before calling a phase done.
+`make test` (pytest + pytest-django + factory_boy). The Playwright end-to-end test (`apps/core/tests/test_e2e.py`) runs when `playwright` is installed (`pip install -r requirements-dev.txt`; set `E2E_CHROME=/path/to/chrome` if Playwright has no browser of its own) and is skipped otherwise. Every business rule in the spec gets a unit test; every page gets a logged-in 200 / logged-out redirect test. Run them before calling a phase done.
 
 ## Ground rules
 - Python 3.12, Django 5.2 LTS, SQLite. Apps under `apps/` (accounts, customers, loans, treasury, reports, core). Templates in `templates/`, reusable pieces in `templates/components/`.
@@ -40,7 +40,7 @@ Settings: `config/settings/{base,dev,prod}.py` (default `dev`; the WSGI file def
 - Don't invent features that aren't in the spec. If unclear, take the smallest reasonable choice and note it.
 
 ## Build plan
-1 Skeleton (done) · 2 Customers (done) · 3 Loans and payments (+PDF) (done) · 4 Treasury and rates (`fetch_rates`) (done) · 5 Dashboard and reports (done) · 6 Polish and AZ translations (done) · 7 `import_legacy`, PythonAnywhere files, `backup_db`. One phase at a time; commit and summarise at the end of each.
+1 Skeleton (done) · 2 Customers (done) · 3 Loans and payments (+PDF) (done) · 4 Treasury and rates (`fetch_rates`) (done) · 5 Dashboard and reports (done) · 6 Polish and AZ translations (done) · 7 `import_legacy`, PythonAnywhere files, `backup_db` (done). One phase at a time; commit and summarise at the end of each.
 
 ## Spec choices made so far (Phase 1)
 - Nav links for pages not built yet render disabled (see `apps/core/context_processors.py`) and light up automatically when their URL names exist.
@@ -91,3 +91,10 @@ Settings: `config/settings/{base,dev,prod}.py` (default `dev`; the WSGI file def
 - Accessibility, against the spec's 4.5:1 rule (checked by `apps/core/tests/test_contrast.py` for both themes): text on the orange primary button is now dark brown (`on-action` #2B0F00, 6.3:1) in both themes, because white on #FF6B00 is only 2.9:1. Orange text uses `primary` (#A04100), and green text uses a new `success-strong` token (#047857 light) instead of the bright `success` fill colour. Skip link, `<main id>`, form errors wired with `aria-invalid`/`aria-describedby`, error toasts as `role="alert"`, a hidden data table behind every chart.
 - Settings now has "Default loan term" (`User.default_term`, 1–60, default 12); it pre-fills the New loan form.
 - Mobile cards, empty states, toasts and confirm modals were already in place from earlier phases and were re-checked at 420px.
+
+## Phase 7 (import and deployment)
+- **Deployment files** are in `deploy/`: `pythonanywhere_wsgi.py` (paste into the Web tab's WSGI file), `release.sh` (pull, pip install, migrate, compilemessages, collectstatic, `check --deploy`, reload) and `README.md` (one-time setup, scheduled tasks, import steps). `ADMIN_URL` in `.env` moves the admin off `/admin/`.
+- **`manage.py backup_db`** uses SQLite's online backup API (consistent even while the site runs), writes `~/backups/db-YYYY-MM-DD.sqlite3`, and keeps the newest 30 (`--dest`, `--keep`, `--source`).
+- **`manage.py import_legacy --db old.sqlite3`** (`apps/core/legacy.py`) follows the spec's mapping table. Flags: `--schema` (print the old tables' columns), `--dry-run` (full import, print the summary, roll back), `--allow-non-empty`. It opens the old file read-only, runs in one transaction, refuses a non-empty new database, keeps the old 6-character loan IDs as codes, numbers payments by date, converts UTC timestamps to Baku dates, maps CSH to Available AZN, and adds one `adjustment` entry so LENDING equals the old `loan_availablecash.balance`.
+- **Assumption to verify:** the old app's code was not available, so the old column names are guesses from the spec (several likely names are tried per column, e.g. `surname`/`last_name`, `from_currency`/`from_account`). If a column is not found the command stops and prints the table's real columns; run `--schema` and `--dry-run` against a copy of the old database first and adjust `apps/core/legacy.py` if needed.
+- `check --deploy` reports only `security.W004` (HSTS), which was left off on purpose (not in the spec; switching to plain HTTP later would lock browsers out). Failed-login lockout (`django-axes`) is the spec's optional item and was not added.

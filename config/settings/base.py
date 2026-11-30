@@ -97,3 +97,6 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
+
+# Optional: move the admin off /admin/ (set ADMIN_URL=some-secret-path/ in .env)
+ADMIN_URL = os.environ.get("ADMIN_URL", "admin/").strip("/") + "/"
