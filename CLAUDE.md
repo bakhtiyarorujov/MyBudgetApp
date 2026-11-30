@@ -36,7 +36,7 @@ Settings: `config/settings/{base,dev,prod}.py` (default `dev`; the WSGI file def
 - Don't invent features that aren't in the spec. If unclear, take the smallest reasonable choice and note it.
 
 ## Build plan
-1 Skeleton (done) · 2 Customers (done) · 3 Loans and payments (+PDF) (done) · 4 Treasury and rates (`fetch_rates`) (done) · 5 Dashboard and reports · 6 Polish and AZ translations · 7 `import_legacy`, PythonAnywhere files, `backup_db`. One phase at a time; commit and summarise at the end of each.
+1 Skeleton (done) · 2 Customers (done) · 3 Loans and payments (+PDF) (done) · 4 Treasury and rates (`fetch_rates`) (done) · 5 Dashboard and reports (done) · 6 Polish and AZ translations · 7 `import_legacy`, PythonAnywhere files, `backup_db`. One phase at a time; commit and summarise at the end of each.
 
 ## Spec choices made so far (Phase 1)
 - Nav links for pages not built yet render disabled (see `apps/core/context_processors.py`) and light up automatically when their URL names exist.
@@ -70,3 +70,14 @@ Settings: `config/settings/{base,dev,prod}.py` (default `dev`; the WSGI file def
 - Rates: `treasury/rates.py`. CBAR first (Value ÷ Nominal), then open.er-api.com (inverted), else the last stored rate stays in use. A fetch saves both currencies or neither. One row per currency per day (`update_or_create`). `manage.py fetch_rates` exits with an error (visible in the PythonAnywhere task log) when both sources fail.
 - Manual rate entry is on the Treasury page (`treasury:manual_rate`, POST). It is not in the spec's URL map; the spec only says rates can be entered by hand there.
 - The ledger's running balance is a window sum per pot over (date, id); the pot filter keeps it correct. Selectors for Phase 5: `treasury.selectors.pots()`, `reserves_in_azn()`, `azn_per_unit()`.
+
+## Spec choices made in Phase 5 (Dashboard and reports)
+- All numbers come from `apps/reports/selectors.py` (read-only). Total portfolio = remaining on active loans + Available AZN + AZN reserve + USD × rate + EUR × rate. If a USD/EUR pot holds money but no rate is stored, foreign reserves are left out and the dashboard says so (no guessing).
+- "Due this week" lists unpaid next installments that are overdue or due within 7 days (overdue first) with a Record payment button. "Due this month" reuses `loans.selectors.monthly_due`.
+- Dashboard cash-flow chart: received = payments by the month they were paid; expected = installments by the month they fall due (paid ones at what was paid, unpaid ones at the monthly payment while the loan is active; cancelled loans and unpaid installments of manually completed loans are left out).
+- Report definitions: Revenue = total repayable − principal of non-cancelled loans that *started* in the period (this is the spec's revenue formula, not cash profit actually collected; Stitch's "profit collected" wording was not followed). On-time rate = payments not late ÷ payments paid in the period. Net invested = investments − cash outs in the period, USD/EUR converted at the stored rate of that day (nearest earlier rate). Average loan size and term are over loans started in the period. Total portfolio is "right now" regardless of period.
+- Time charts show the period's months, padded to at least 6 and capped at 36. Portfolio history at each month end = remaining on loans + ledger cash (foreign pots at that day's rate). A payment doesn't change it (cash up, remaining down); it moves when a loan starts (its revenue appears), cash is added, or a loan is closed.
+- "Cash per currency" is a doughnut of the four pots converted to AZN. The 28-day heatmap counts payments received plus loans issued per day.
+- Charts: `static/js/charts.js` reads colours from the CSS variables and redraws on `themechange`; series order orange, purple, gold, grey; tooltips show the change vs the previous month; the expand button makes a card full screen (Esc closes). Chart.js is vendored, no CDN.
+- The report CSV is the monthly table (month, revenue, disbursed, collected, on-time and late payment counts) for the chosen period.
+- Reports page has "Custom" with a from/to form; "Custom" with no dates starts from this month.

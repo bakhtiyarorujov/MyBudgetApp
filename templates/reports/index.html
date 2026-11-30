@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Reports" %}{% endblock %}
+{% block page_action %}
+  {% url 'reports:export' as export_base %}{% translate "Export CSV" as el %}
+  {% include "components/button.html" with label=el variant="ghost" icon="file_download" href=export_base|add:"?"|add:request.GET.urlencode %}
+{% endblock %}
+
+{% block content %}
+  <div class="flex flex-col desk:flex-row desk:items-end justify-between gap-4">
+    <div><h1 class="font-headline-lg text-headline-lg-mobile desk:text-headline-lg uppercase tracking-wider">{% translate "Reports" %}</h1>
+      <p class="text-body-md text-on-surface-variant mt-1">
+        {% if period.start or period.end %}{{ period.start|date:"SHORT_DATE_FORMAT"|default:"…" }} – {{ period.end|date:"SHORT_DATE_FORMAT"|default:"…" }}{% else %}{% translate "Everything on record" %}{% endif %}</p></div>
+    <div class="flex items-center gap-1 p-1 bg-surface-container-low rounded-xl overflow-x-auto max-w-full self-start">
+      {% for key, label in periods %}<a href="?period={{ key }}" {% if period.key == key %}aria-current="true"{% endif %} class="px-3.5 py-1.5 rounded-lg font-label-md text-label-md whitespace-nowrap {% if period.key == key %}bg-surface-container-lowest text-on-surface shadow-sm{% else %}text-on-surface-variant hover:text-on-surface{% endif %}">{{ label }}</a>{% endfor %}
+    </div>
+  </div>
+  <form method="get" class="flex flex-wrap items-end gap-3">
+    <input type="hidden" name="period" value="custom">
+    <label class="text-label-md text-on-surface-variant">{% translate "From" %}<input type="date" name="from" value="{{ period.start|date:'Y-m-d' }}" class="block mt-1 h-11 px-3 rounded-xl bg-surface-container-low text-on-surface"></label>
+    <label class="text-label-md text-on-surface-variant">{% translate "To" %}<input type="date" name="to" value="{{ period.end|date:'Y-m-d' }}" class="block mt-1 h-11 px-3 rounded-xl bg-surface-container-low text-on-surface"></label>
+    {% translate "Apply" as al %}{% include "components/button.html" with label=al variant="ghost" type="submit" %}
+  </form>
+
+  <div class="grid grid-cols-2 desk:grid-cols-3 gap-4">
+    {% translate "Total portfolio" as k1 %}{% translate "Revenue" as k2 %}{% translate "On-time rate" as k3 %}{% translate "Net invested" as k4 %}{% translate "Average loan size" as k5 %}{% translate "Average term" as k6 %}
+    {% include "components/stat_card.html" with label=k1 value=kpis.portfolio.total|azn icon="account_balance" hint=_("Right now") %}
+    {% blocktranslate with n=kpis.loans_count asvar h2 %}{{ n }} loans issued{% endblocktranslate %}
+    {% include "components/stat_card.html" with label=k2 value=kpis.revenue|azn icon="payments" hint=h2 %}
+    {% blocktranslate with n=kpis.payments_count asvar h3 %}{{ n }} payments{% endblocktranslate %}
+    {% if kpis.on_time_rate is None %}{% include "components/stat_card.html" with label=k3 value="–" icon="verified" hint=_("No payments in this period") %}
+    {% else %}{% include "components/stat_card.html" with label=k3 value=kpis.on_time_rate|floatformat:1|add:"%" icon="verified" hint=h3 progress=kpis.on_time_rate %}{% endif %}
+    {% include "components/stat_card.html" with label=k4 value=kpis.net_invested|azn icon="account_balance_wallet" hint=_("Investments minus cash outs") %}
+    {% if kpis.avg_loan is None %}{% include "components/stat_card.html" with label=k5 value="–" icon="data_usage" %}{% else %}{% include "components/stat_card.html" with label=k5 value=kpis.avg_loan|azn icon="data_usage" %}{% endif %}
+    {% if kpis.avg_term is None %}{% include "components/stat_card.html" with label=k6 value="–" icon="schedule" %}{% else %}{% blocktranslate with n=kpis.avg_term|floatformat:1 asvar tv %}{{ n }} mo{% endblocktranslate %}{% include "components/stat_card.html" with label=k6 value=tv icon="schedule" %}{% endif %}
+  </div>
+
+  <div class="grid grid-cols-1 desk:grid-cols-2 gap-6">
+    {% translate "Total portfolio over time" as t1 %}{% translate "Remaining on loans plus cash at each month end" as s1 %}
+    {% translate "Revenue over time" as t2 %}{% translate "Total repayable minus principal, by the month a loan started" as s2 %}
+    {% translate "Monthly capital flow" as t3 %}{% translate "New loans disbursed vs payments collected" as s3 %}
+    {% translate "Cash per currency" as t4 %}{% translate "Reserves converted to AZN at the latest rate" as s4 %}
+    {% translate "Payments by status per month" as t5 %}{% translate "On time vs paid late" as s5 %}
+    {% include "reports/_chart_card.html" with id="portfolio" title=t1 subtitle=s1 %}
+    {% include "reports/_chart_card.html" with id="revenue" title=t2 subtitle=s2 %}
+    {% include "reports/_chart_card.html" with id="flow" title=t3 subtitle=s3 %}
+    <div class="flex flex-col gap-3">
+      {% include "reports/_chart_card.html" with id="cash" title=t4 subtitle=s4 %}
+    </div>
+    {% include "reports/_chart_card.html" with id="status" title=t5 subtitle=s5 %}
+    <section class="card p-5 flex flex-col gap-3">
+      <div><h2 class="font-headline-sm text-headline-sm">{% translate "Activity, last 28 days" %}</h2>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">{% translate "Payments received and loans issued per day" %}</p></div>
+      <div class="grid grid-cols-7 gap-1.5">
+        {% for d in heatmap %}
+          <div title="{{ d.date|date:'SHORT_DATE_FORMAT' }}: {{ d.count }}" aria-label="{{ d.date|date:'SHORT_DATE_FORMAT' }}: {{ d.count }}" class="aspect-square rounded-md flex items-center justify-center text-label-sm
+            {% if d.level == 0 %}bg-surface-container-low text-on-surface-variant{% elif d.level == 1 %}bg-primary-container/25 text-on-surface{% elif d.level == 2 %}bg-primary-container/50 text-on-surface{% elif d.level == 3 %}bg-primary-container/75 text-on-action{% else %}bg-primary-container text-on-action{% endif %}">{{ d.date.day }}</div>
+        {% endfor %}
+      </div>
+      <p class="text-body-sm text-on-surface-variant flex items-center gap-2">{% translate "Less" %}
+        <span class="w-4 h-4 rounded bg-surface-container-low"></span><span class="w-4 h-4 rounded bg-primary-container/25"></span><span class="w-4 h-4 rounded bg-primary-container/50"></span><span class="w-4 h-4 rounded bg-primary-container/75"></span><span class="w-4 h-4 rounded bg-primary-container"></span>{% translate "More" %}</p>
+    </section>
+  </div>
+
+  <div class="grid grid-cols-1 desk:grid-cols-2 gap-6">
+    <section class="card p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between"><h2 class="font-headline-sm text-headline-sm">{% translate "Delayed watchlist" %}</h2>
+        <span class="text-label-md text-error">{% blocktranslate count n=watchlist|length %}{{ n }} loan in arrears{% plural %}{{ n }} loans in arrears{% endblocktranslate %}</span></div>
+      {% if watchlist %}
+      <ul class="divide-y divide-[var(--card-border)]">
+        {% for r in watchlist %}
+        <li class="py-2.5 flex items-center justify-between gap-3">
+          <a href="{{ r.loan.get_absolute_url }}" class="flex flex-col min-w-0"><span class="font-semibold truncate">{{ r.loan.customer.full_name }}</span>
+            <span class="text-body-sm text-on-surface-variant">{{ r.loan.code }}{% if r.days_late %} · {% blocktranslate with d=r.days_late %}{{ d }} days late{% endblocktranslate %}{% endif %}{% if r.late_payments %} · {% blocktranslate count n=r.late_payments %}{{ n }} late payment{% plural %}{{ n }} late payments{% endblocktranslate %}{% endif %}</span></a>
+          <span class="flex flex-col items-end"><span class="money font-semibold {% if r.past_due %}text-error{% endif %}">{{ r.past_due|azn }}</span><span class="text-body-sm text-on-surface-variant">{% translate "past due" %}</span></span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="text-body-md text-on-surface-variant">{% translate "No delayed loans. Everything is on track." %}</p>{% endif %}
+    </section>
+    <section class="card p-5 flex flex-col gap-3">
+      <h2 class="font-headline-sm text-headline-sm">{% translate "Top earning loans" %}</h2>
+      {% if top_loans %}
+      <ul class="divide-y divide-[var(--card-border)]">
+        {% for l in top_loans %}
+        <li class="py-2.5 flex items-center justify-between gap-3">
+          <a href="{{ l.get_absolute_url }}" class="flex flex-col min-w-0"><span class="font-semibold truncate">{{ l.customer.full_name }}</span>
+            <span class="text-body-sm text-on-surface-variant money">{{ l.code }} · {{ l.principal|azn }}</span></a>
+          <span class="flex flex-col items-end"><span class="money font-semibold text-success">+{{ l.revenue|azn }}</span><span class="text-body-sm text-on-surface-variant money">{{ l.markup_pct|floatformat:1 }}%</span></span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="text-body-md text-on-surface-variant">{% translate "No loans were issued in this period." %}</p>{% endif %}
+    </section>
+  </div>
+{% endblock %}
+{% block extra_js %}
+  {{ charts|json_script:"chart-data" }}
+  <script src="{% static 'vendor/chart.umd.min.js' %}"></script>
+  <script src="{% static 'js/charts.js' %}"></script>
+{% endblock %}

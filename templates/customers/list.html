@@ -23,7 +23,7 @@
     {% include "components/stat_card.html" with label=l1 value=summary.total icon="group" hint=h1 %}
     {% include "components/stat_card.html" with label=l2 value=summary.inflow|azn icon="schedule" %}
     {% if summary.collection_rate is None %}{% include "components/stat_card.html" with label=l3 value="–" icon="verified" hint=_("No payments yet") %}
-    {% else %}{% include "components/stat_card.html" with label=l3 value=summary.collection_rate icon="verified" %}{% endif %}
+    {% else %}{% include "components/stat_card.html" with label=l3 value=summary.collection_rate|floatformat:1|add:"%" icon="verified" progress=summary.collection_rate %}{% endif %}
     {% include "components/stat_card.html" with label=l4 value=summary.new_this_month icon="trending_up" %}
   </div>
 

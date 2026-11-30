@@ -1,65 +1,121 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block title %}{% translate "Dashboard" %}{% endblock %}
-
 {% block page_action %}
-  {% translate "New loan" as new_loan %}
-  {% include "components/button.html" with label=new_loan icon="add" extra='data-modal-open="demo-modal"' %}
+  {% url 'loans:create' as new_url %}{% translate "New loan" as nl %}
+  {% include "components/button.html" with label=nl icon="add" href=new_url %}
 {% endblock %}
 {% block fab %}
-  <button type="button" data-modal-open="demo-modal" aria-label="{% translate 'New loan' %}" class="desk:hidden fixed right-4 bottom-20 z-30 w-14 h-14 rounded-full bg-primary-container text-on-action shadow-glow-lg flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">add</span></button>
+  <a href="{% url 'loans:create' %}" aria-label="{% translate 'New loan' %}" class="desk:hidden fixed right-4 bottom-20 z-30 w-14 h-14 rounded-full bg-primary-container text-on-action shadow-glow-lg flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">add</span></a>
 {% endblock %}
 
 {% block content %}
-  <div>
-    <div class="flex items-center gap-2">
-      <span class="w-2.5 h-2.5 rounded-full bg-primary-container" aria-hidden="true"></span>
-      <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">{% translate "Portfolio overview" %}</span>
+  {% url 'payments:create' as pay_url %}{% url 'treasury:investment' as inv_url %}{% url 'treasury:cash_out' as out_url %}{% url 'treasury:transfer' as tr_url %}
+  <div class="flex flex-col desk:flex-row desk:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary-container" aria-hidden="true"></span>
+        <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">{% translate "Portfolio overview" %}</span></div>
+      <h1 class="font-headline-md text-headline-md">{% translate "Dashboard" %}</h1>
     </div>
-    <h1 class="font-headline-md text-headline-md">{% translate "Dashboard" %}</h1>
-  </div>
-
-  <div class="rounded-xl bg-secondary-fixed text-on-surface px-4 py-3 text-body-sm flex items-center gap-2">
-    <span class="material-symbols-outlined text-secondary" aria-hidden="true">info</span>
-    {% translate "Phase 1 preview: the numbers below are sample values to show the look in both themes. Real figures arrive in later phases." %}
+    <div class="flex flex-wrap items-center gap-2.5">
+      <div class="flex flex-wrap items-center p-1 rounded-xl bg-surface-container-low">
+        <button type="button" hx-get="{{ pay_url }}" hx-target="#modal-root" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-label-lg text-label-lg text-secondary hover:bg-surface-container-lowest"><span class="material-symbols-outlined text-lg" aria-hidden="true">payments</span>{% translate "Record payment" %}</button>
+        <button type="button" hx-get="{{ inv_url }}" hx-target="#modal-root" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-label-lg text-label-lg text-secondary hover:bg-surface-container-lowest"><span class="material-symbols-outlined text-lg" aria-hidden="true">trending_up</span>{% translate "Add investment" %}</button>
+      </div>
+      <div class="relative">
+        <button type="button" data-dropdown="more-actions" aria-haspopup="true" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container font-label-lg text-label-lg text-on-surface-variant">{% translate "More" %}<span class="material-symbols-outlined text-base" aria-hidden="true">expand_more</span></button>
+        <div id="more-actions" data-dropdown-menu class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-surface-container-lowest shadow-flyout p-1.5 z-30">
+          <button type="button" hx-get="{{ out_url }}" hx-target="#modal-root" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface hover:bg-surface-container"><span class="material-symbols-outlined text-base text-tertiary-container" aria-hidden="true">price_check</span>{% translate "Cash out" %}</button>
+          <button type="button" hx-get="{{ tr_url }}" hx-target="#modal-root" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface hover:bg-surface-container"><span class="material-symbols-outlined text-base text-primary-container" aria-hidden="true">currency_exchange</span>{% translate "Transfer" %}</button>
+          <form method="post" action="{% url 'treasury:refresh_rates' %}">{% csrf_token %}<input type="hidden" name="next" value="/">
+            <button type="submit" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface hover:bg-surface-container"><span class="material-symbols-outlined text-base text-secondary" aria-hidden="true">refresh</span>{% translate "Refresh rates" %}</button></form>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 desk:grid-cols-4 gap-4">
     {% translate "Total portfolio" as l1 %}{% translate "Remaining balance" as l2 %}{% translate "Due this month" as l3 %}{% translate "Available AZN" as l4 %}
-    {% include "components/stat_card.html" with label=l1 value=sample.portfolio|azn icon="account_balance" %}
-    {% include "components/stat_card.html" with label=l2 value=sample.remaining|azn icon="payments" %}
-    {% include "components/stat_card.html" with label=l3 value=sample.due|azn icon="event_upcoming" progress=67 hint=_("8 of 12 received") %}
-    {% include "components/stat_card.html" with label=l4 value=sample.available|azn icon="savings" accent=True %}
+    {% blocktranslate with n=portfolio.active_loans asvar h2 %}Across {{ n }} active loans{% endblocktranslate %}
+    {% blocktranslate with r=due.received_count e=due.expected_count asvar h3 %}{{ r }} of {{ e }} received{% endblocktranslate %}
+    {% if portfolio.rates_missing %}{% translate "A USD/EUR rate is missing, so foreign reserves are not counted." as h1 %}{% else %}{% translate "Loans + cash + reserves" as h1 %}{% endif %}
+    {% include "components/stat_card.html" with label=l1 value=portfolio.total|azn icon="account_balance" hint=h1 %}
+    {% include "components/stat_card.html" with label=l2 value=portfolio.remaining|azn icon="payments" hint=h2 %}
+    {% include "components/stat_card.html" with label=l3 value=due.expected_amount|azn icon="event_upcoming" hint=h3 progress=due_pct %}
+    {% include "components/stat_card.html" with label=l4 value=portfolio.available|azn icon="savings" accent=True hint=_("Ready to lend") %}
+  </div>
+
+  <div class="card px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-base" aria-hidden="true">account_balance_wallet</span>{% translate "Reserves" %}</span>
+      {% for c in portfolio.reserve_chips %}
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low">
+          <span class="px-1.5 py-0.5 rounded-full font-label-sm text-label-sm {% if c.currency == 'USD' %}bg-tertiary-container/20 text-tertiary{% elif c.currency == 'EUR' %}bg-secondary-fixed text-secondary{% else %}bg-primary/10 text-primary{% endif %}">{{ c.currency }}</span>
+          <span class="font-headline-sm text-headline-sm money {% if c.balance < 0 %}text-error{% endif %}">{{ c.balance|pot_money:c.account }}</span>
+        </div>
+      {% endfor %}
+    </div>
+    <a href="{% url 'treasury:index' %}" class="inline-flex items-center gap-1 font-label-lg text-label-lg text-primary hover:underline">{% translate "Move cash" %}<span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
   </div>
 
   <div class="grid grid-cols-1 desk:grid-cols-12 gap-6">
-    <section class="card p-6 desk:col-span-7 flex flex-col gap-4">
-      <h2 class="font-headline-sm text-headline-sm">{% translate "Components" %}</h2>
-      <div class="flex flex-wrap gap-2">
-        {% translate "Primary" as b1 %}{% translate "Secondary" as b2 %}{% translate "Ghost" as b3 %}{% translate "Danger" as b4 %}
-        {% include "components/button.html" with label=b1 %}
-        {% include "components/button.html" with label=b2 variant="secondary" %}
-        {% include "components/button.html" with label=b3 variant="ghost" %}
-        {% include "components/button.html" with label=b4 variant="danger" extra='data-modal-open="demo-confirm"' %}
-      </div>
-      <div class="flex flex-wrap gap-2">
-        {% for s in statuses %}{% include "components/status_pill.html" with status=s %}{% endfor %}
-      </div>
-      {% include "components/progress_bar.html" with value=58 label=_("Months paid") detail="7 / 12" %}
-      <div class="flex items-center gap-3">
-        {% include "components/avatar.html" with name="Aysel Mammadova" size="lg" %}
-        {% include "components/avatar.html" with name="Rashad Aliyev" %}
-        {% include "components/avatar.html" with name=user.display_name size="sm" image=user.avatar %}
-        <span class="money text-on-surface font-bold">{{ sample.portfolio|azn }} · {{ 1250.5|azn }} · {{ -300|azn }}</span>
-      </div>
+    <div class="desk:col-span-8">{% translate "Monthly cash flow" as t %}{% translate "Payments received vs. expected, last 12 months" as st %}
+      {% include "reports/_chart_card.html" with id="cashflow" title=t subtitle=st %}</div>
+    <section class="desk:col-span-4 card p-5 flex flex-col gap-3">
+      <h2 class="font-headline-sm text-headline-sm">{% translate "Due this week" %}</h2>
+      {% if due_week %}
+      <ul class="divide-y divide-[var(--card-border)]">
+        {% for r in due_week %}
+        <li class="py-2.5 flex items-center justify-between gap-2">
+          <a href="{{ r.loan.get_absolute_url }}" class="flex flex-col min-w-0"><span class="font-semibold truncate">{{ r.loan.customer.full_name }}</span>
+            <span class="text-body-sm text-on-surface-variant money">{{ r.loan.code }} · {{ r.due|date:"SHORT_DATE_FORMAT" }} · {{ r.amount|azn }}</span></a>
+          <span class="flex items-center gap-2 shrink-0">{% include "components/status_pill.html" with status=r.status %}
+            <button type="button" hx-get="{{ pay_url }}?loan={{ r.loan.code }}" hx-target="#modal-root" aria-label="{% translate 'Record payment' %}" class="p-1 rounded-lg text-secondary hover:bg-surface-container"><span class="material-symbols-outlined text-xl" aria-hidden="true">payments</span></button></span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="text-body-md text-on-surface-variant">{% translate "Nothing is due in the next 7 days." %}</p>{% endif %}
     </section>
-    <div class="desk:col-span-5">
-      {% include "components/empty_state.html" with icon="request_quote" text=_("No loans yet. Create your first loan.") action_label=_("New loan") action_url="#" %}
-    </div>
+  </div>
+
+  <div class="grid grid-cols-1 desk:grid-cols-2 gap-6">
+    <section class="card p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between"><h2 class="font-headline-sm text-headline-sm">{% translate "Recent payments" %}</h2>
+        <a href="{% url 'payments:list' %}" class="text-label-lg text-primary hover:underline">{% translate "View all" %}</a></div>
+      {% if recent %}
+      <ul class="divide-y divide-[var(--card-border)]">
+        {% for p in recent %}
+        <li class="py-2.5 flex items-center justify-between gap-3">
+          <a href="{{ p.loan.get_absolute_url }}" class="flex items-center gap-3 min-w-0">{% include "components/avatar.html" with name=p.loan.customer.full_name size="sm" %}
+            <span class="flex flex-col min-w-0"><span class="font-semibold truncate">{{ p.loan.customer.full_name }}</span>
+              <span class="text-body-sm text-on-surface-variant">{{ p.loan.code }} · {{ p.paid_on|date:"SHORT_DATE_FORMAT" }}</span></span></a>
+          <span class="flex flex-col items-end"><span class="money font-semibold text-success">{{ p.amount|azn }}</span>{% if p.is_late %}<span class="text-body-sm text-error">{% translate "Paid late" %}</span>{% endif %}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="text-body-md text-on-surface-variant">{% translate "No payments yet." %}</p>{% endif %}
+    </section>
+    <section class="card p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between"><h2 class="font-headline-sm text-headline-sm">{% translate "Top customers by remaining" %}</h2>
+        <a href="{% url 'customers:list' %}" class="text-label-lg text-primary hover:underline">{% translate "View all" %}</a></div>
+      {% if top_customers %}
+      <ol class="divide-y divide-[var(--card-border)]">
+        {% for c in top_customers %}
+        <li class="py-2.5 flex items-center justify-between gap-3">
+          <a href="{{ c.get_absolute_url }}" class="flex items-center gap-3 min-w-0">{% include "components/avatar.html" with name=c.full_name size="sm" %}<span class="font-semibold truncate">{{ c.full_name }}</span></a>
+          <span class="money font-semibold">{{ c.remaining|azn }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+        {% url 'loans:create' as create_url %}
+        {% include "components/empty_state.html" with icon="request_quote" text=_("No loans yet. Create your first loan.") action_label=_("New loan") action_url=create_url %}
+      {% endif %}
+    </section>
   </div>
 {% endblock %}
-
-{% block modals %}
-  {% include "components/modal.html" with id="demo-modal" title=_("Modal preview") body_template="reports/_demo_modal_body.html" %}
-  {% include "components/confirm_modal.html" with id="demo-confirm" title=_("Delete this?") message=_("This is a preview of the confirm dialog. Nothing is deleted.") action="#" confirm_label=_("Delete") danger=True %}
+{% block extra_js %}
+  {{ charts|json_script:"chart-data" }}
+  <script src="{% static 'vendor/chart.umd.min.js' %}"></script>
+  <script src="{% static 'js/charts.js' %}"></script>
 {% endblock %}

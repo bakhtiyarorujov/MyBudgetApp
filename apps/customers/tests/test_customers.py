@@ -198,3 +198,12 @@ def test_export_csv_respects_filter_and_neutralises_formulas(logged_in):
     assert r["Content-Type"].startswith("text/csv")
     rows = list(csv.reader(io.StringIO(r.content.decode("utf-8-sig"))))
     assert len(rows) == 2 and rows[1][0] == "'=HYPERLINK()"
+
+
+def test_collection_rate_is_formatted_on_the_list(logged_in):
+    from apps.loans.tests.helpers import make_loan, pay
+    loan = make_loan(term=6, months_ago=3)
+    pay(loan, 2)
+    pay(loan, 1, is_late=True)
+    html = logged_in.get(reverse("customers:list")).content.decode()
+    assert "66.7%" in html and "66.666" not in html

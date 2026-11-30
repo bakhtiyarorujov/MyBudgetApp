@@ -79,3 +79,12 @@ def ledger(account: str | None = None):
         qs = qs.filter(account=account)
     qs = qs.annotate(running=Window(Sum("amount"), partition_by=[F("account")], order_by=[F("date").asc(), F("id").asc()]))
     return qs.order_by("-date", "-id")
+
+
+def rate_as_of(currency: str, on) -> Decimal | None:
+    """Stored rate on or before a date; the earliest stored one if the date predates all of them."""
+    if currency == "AZN":
+        return Decimal(1)
+    qs = ExchangeRate.objects.filter(currency=currency)
+    r = qs.filter(date__lte=on).order_by("-date", "-updated_at").first() or qs.order_by("date", "-updated_at").first()
+    return r.azn_per_unit if r else None
